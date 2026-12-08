@@ -5,6 +5,7 @@ export default function Hero() {
         <source src="/video/hero2.mp4" type="video/mp4" />
       </video>
       <div className="absolute inset-0 -z-10 bg-gradient-to-b from-black/55 via-black/40 to-[#080808]" />
+      <div aria-hidden="true" className="texture-grain-dark pointer-events-none absolute inset-0 -z-10" />
       <div className="pointer-events-none absolute -right-32 top-[18%] h-64 w-64 rounded-full border-[45px] border-[#2896a4]/50 blur-[1px] animate-float sm:h-[360px] sm:w-[360px] sm:border-[65px]" aria-hidden="true" />
       <div className="pointer-events-none absolute bottom-[14%] -left-20 h-44 w-44 rounded-full bg-[#d13439]/20 blur-[70px]" aria-hidden="true" />
 
