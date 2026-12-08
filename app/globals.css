@@ -28,3 +28,25 @@ a, button { -webkit-tap-highlight-color: transparent; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* Pruebas comparativas de fondos: A = Hero, B = Proyectos, C = Sobre mí. */
+.texture-grain-dark {
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22180%22%20height%3D%22180%22%3E%3Cfilter%20id%3D%22n%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.85%22%20numOctaves%3D%223%22%20stitchTiles%3D%22stitch%22%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23ffffff%22%20filter%3D%22url(%23n)%22%20opacity%3D%22.22%22%2F%3E%3C%2Fsvg%3E");
+  background-size: 180px 180px;
+  opacity: .23;
+}
+.texture-tech {
+  background-color: #090909;
+  background-image:
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22180%22%20height%3D%22180%22%3E%3Cfilter%20id%3D%22n%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.85%22%20numOctaves%3D%223%22%20stitchTiles%3D%22stitch%22%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23ffffff%22%20filter%3D%22url(%23n)%22%20opacity%3D%22.22%22%2F%3E%3C%2Fsvg%3E"),
+    radial-gradient(ellipse 55% 35% at 93% 16%, rgba(40, 150, 164, .19), transparent 80%),
+    radial-gradient(ellipse 42% 42% at 6% 86%, rgba(209, 52, 57, .12), transparent 85%);
+  background-size: 180px 180px, auto, auto;
+}
+.texture-paper {
+  background-color: #f3f2ee;
+  background-image:
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22180%22%20height%3D%22180%22%3E%3Cfilter%20id%3D%22n%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.8%22%20numOctaves%3D%223%22%20stitchTiles%3D%22stitch%22%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23202020%22%20filter%3D%22url(%23n)%22%20opacity%3D%22.15%22%2F%3E%3C%2Fsvg%3E"),
+    linear-gradient(115deg, rgba(255,255,255,.45), transparent 48%, rgba(165,157,143,.06));
+  background-size: 180px 180px, auto;
+}
