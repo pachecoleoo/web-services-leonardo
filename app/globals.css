@@ -1,5 +1,10 @@
 @import "tailwindcss";
 
+@theme inline {
+  --font-sans: var(--font-space-grotesk), Arial, sans-serif;
+}
+
+
 :root {
   --turquesa: #2896a4;
   --rojo: #d13439;
@@ -8,7 +13,7 @@
   --blanco: #ffffff;
 }
 html { scroll-behavior: smooth; scroll-padding-top: 88px; }
-body { margin: 0; background: #080808; color: #080808; -webkit-font-smoothing: antialiased; }
+body { margin: 0; background: #080808; color: #080808; font-family: var(--font-space-grotesk), Arial, sans-serif; -webkit-font-smoothing: antialiased; }
 * { box-sizing: border-box; }
 ::selection { background: #2896a4; color: white; }
 a, button { -webkit-tap-highlight-color: transparent; }
