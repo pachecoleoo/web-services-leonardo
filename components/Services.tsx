@@ -29,12 +29,12 @@ export default function Services() {
       className="bg-[#f3f2ee] px-6 py-24 text-[#080808] md:px-10 md:py-32 lg:px-16 lg:py-40"
     >
       <div className="mx-auto max-w-[1500px]">
-        <div className="flex items-start gap-4">
-          <span className="text-xs font-black text-[#2896a4]">03</span>
-
-          <p className="text-xs font-black uppercase tracking-[0.18em]">
-            Servicios
-          </p>
+        <div className="relative inline-flex items-center">
+          <div aria-hidden="true" className="absolute inset-0 translate-x-[5px] translate-y-[5px] -skew-x-12 bg-[#ea743c]/35" />
+          <div className="relative inline-flex -skew-x-12 items-center gap-4 border border-black/10 bg-[#080808] px-6 py-3 text-white transition-transform duration-300 hover:-translate-y-1">
+            <span className="skew-x-12 border-r border-white/30 pr-4 text-xs font-black text-[#65c3ce]">03</span>
+            <span className="skew-x-12 text-xs font-black uppercase tracking-[0.18em]">Servicios</span>
+          </div>
         </div>
 
         <div className="mt-14 grid items-end gap-10 lg:grid-cols-[1fr_0.55fr]">
