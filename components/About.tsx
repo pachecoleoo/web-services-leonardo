@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useState, type CSSProperties } from "react";
 
 const qualities = [
   {
@@ -30,36 +30,8 @@ const qualities = [
 ];
 
 export default function About() {
-  const cardsRef = useRef<HTMLDivElement>(null);
   const [openedCards, setOpenedCards] = useState<number[]>([]);
 
-  useEffect(() => {
-    const cards = cardsRef.current?.querySelectorAll<HTMLElement>("[data-quality-card]");
-    if (!cards) return;
-
-    if (
-      typeof IntersectionObserver === "undefined" ||
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
-      cards.forEach((card) => card.classList.add("quality-visible"));
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("quality-visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12, rootMargin: "0px 0px -6% 0px" },
-    );
-
-    cards.forEach((card) => observer.observe(card));
-    return () => observer.disconnect();
-  }, []);
 
   return (
     <section
@@ -90,20 +62,18 @@ export default function About() {
             proyecto.
           </p>
 
-          <div ref={cardsRef} className="mt-20 grid border-t border-black/15 md:grid-cols-3">
+          <div className="mt-20 grid border-t border-black/15 md:grid-cols-3">
             {qualities.map((quality, index) => {
               const expanded = openedCards.includes(index);
               const panelId = `quality-description-${quality.number}`;
               const variables = {
                 "--quality-color": quality.color,
                 "--quality-glow": quality.glow,
-                "--quality-delay": `${index * 110}ms`,
               } as CSSProperties;
 
               return (
                 <article
                   key={quality.number}
-                  data-quality-card
                   className={`quality-card relative isolate min-h-[330px] overflow-hidden border-b border-black/15 md:min-h-[390px] md:border-b-0 md:border-r md:last:border-r-0 ${expanded ? "quality-expanded" : ""}`}
                   style={variables}
                 >
@@ -150,16 +120,6 @@ export default function About() {
       </div>
 
       <style jsx>{`
-        .quality-card {
-          opacity: 0;
-          transform: translateY(65px);
-          transition: opacity 750ms ease, transform 850ms cubic-bezier(.18,.75,.2,1);
-          transition-delay: var(--quality-delay);
-        }
-        .quality-card.quality-visible {
-          opacity: 1;
-          transform: translateY(0);
-        }
         .quality-mist {
           background: linear-gradient(to top, var(--quality-glow) 0%, var(--quality-glow) 25%, transparent 93%);
           opacity: 0;
@@ -207,7 +167,6 @@ export default function About() {
           .quality-card, .quality-mist, .quality-glow, .quality-copy, .quality-title, .quality-description, .quality-hint {
             transition: none !important;
           }
-          .quality-card { opacity: 1; transform: none; }
         }
       `}</style>
     </section>
