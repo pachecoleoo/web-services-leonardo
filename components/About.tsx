@@ -32,19 +32,17 @@ const qualities = [
 export default function About() {
   const [openedCards, setOpenedCards] = useState<number[]>([]);
 
-
   return (
     <section
       id="sobre-mi"
       className="texture-paper overflow-hidden px-6 pt-24 text-[#080808] md:px-10 md:pt-32 lg:px-16 lg:pt-40"
     >
-      <div className="mx-auto grid max-w-[1500px] gap-16 lg:grid-cols-[180px_1fr] lg:gap-20">
-        <div className="flex items-start gap-4">
-          <span className="text-xs font-black text-[#2896a4]">01</span>
-          <p className="text-xs font-black uppercase tracking-[0.18em]">Sobre mí</p>
-        </div>
-
+      <div className="mx-auto w-full max-w-[1180px]">
         <div>
+          <div className="mb-14 inline-flex -rotate-2 items-center gap-4 rounded-md border border-[#080808]/15 bg-[#080808] px-5 py-3 text-[#f3f2ee] shadow-[5px_5px_0_rgba(40,150,164,0.22)] transition-transform duration-300 hover:rotate-0 md:mb-20 md:px-6">
+            <span className="border-r border-white/30 pr-4 text-xs font-bold text-[#67c4cd]">01</span>
+            <span className="text-xs font-black uppercase tracking-[0.2em]">Sobre mí</span>
+          </div>
           <p className="mb-2 text-lg font-bold md:text-xl">Hola, soy</p>
           <h2 className="text-[20vw] font-black leading-[0.82] tracking-[-0.08em] sm:text-[17vw] lg:text-[145px]">
             Leonardo<span className="text-[#ea743c]">.</span>
