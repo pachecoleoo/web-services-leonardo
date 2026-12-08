@@ -5,7 +5,14 @@ export default function Contact() {
       <div className="pointer-events-none absolute -bottom-32 -left-16 h-72 w-72 rounded-full bg-[#d13439]/30 blur-[75px]" aria-hidden="true" />
       <div className="relative mx-auto max-w-[1500px]">
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/35 pb-5 text-[11px] font-black uppercase tracking-[.2em]">
-          <span>06 / Contacto</span><span>Tu próximo proyecto empieza acá ↗</span>
+          <div className="relative inline-flex items-center">
+            <div aria-hidden="true" className="absolute inset-0 translate-x-[5px] translate-y-[5px] -skew-x-12 bg-[#ea743c]/60" />
+            <div className="relative inline-flex -skew-x-12 items-center gap-4 bg-[#080808] px-6 py-3 text-white transition-transform duration-300 hover:-translate-y-1">
+              <span className="skew-x-12 border-r border-white/30 pr-4 text-[#67c4cd]">06</span>
+              <span className="skew-x-12">Contacto</span>
+            </div>
+          </div>
+          <span>Tu próximo proyecto empieza acá ↗</span>
         </div>
         <h2 className="mt-16 max-w-[1240px] text-[clamp(3.5rem,11vw,11rem)] font-black uppercase leading-[.82] tracking-[-.08em]">Hagamos <span className="block text-[#080808]">algo grande<span className="text-[#ea743c]">.</span></span></h2>
         <div className="mt-12 grid gap-9 border-t border-white/30 pt-8 lg:grid-cols-[1fr_auto] lg:items-end">
