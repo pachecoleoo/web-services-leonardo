@@ -39,36 +39,9 @@ export default function About() {
     >
       <div className="mx-auto w-full max-w-[1180px]">
         <div>
-          <div className="relative mb-14 inline-flex min-h-[75px] items-center px-7 py-5 md:mb-20 md:px-9">
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 260 95"
-              preserveAspectRatio="none"
-              className="pointer-events-none absolute inset-0 h-full w-full overflow-visible"
-            >
-              <path
-                d="M16 29 C31 5 67 15 90 7 C121 -4 142 14 170 10 C205 5 222 19 236 35 C253 54 242 73 214 78 C182 86 154 77 132 87 C101 100 78 85 51 86 C20 86 2 66 10 48 C12 41 11 35 16 29Z"
-                fill="#2896a4"
-                fillOpacity=".24"
-              />
-              <path
-                d="M24 33 C41 15 67 19 96 13 C125 8 148 22 173 18 C205 12 225 27 233 42 C242 58 223 75 197 75 C174 75 157 80 131 83 C98 87 78 77 51 79 C29 80 14 64 19 48 C20 42 20 38 24 33Z"
-                fill="#d6a58e"
-                fillOpacity=".18"
-              />
-              <path
-                d="M35 76 C74 82 95 73 131 79 C160 84 190 76 210 72"
-                fill="none"
-                stroke="#2896a4"
-                strokeOpacity=".55"
-                strokeWidth="2"
-                strokeLinecap="round"
-              />
-            </svg>
-            <span className="relative inline-flex items-center gap-4">
-              <span className="border-r border-[#080808]/30 pr-4 text-xs font-black text-[#168795]">01</span>
-              <span className="text-xs font-black uppercase tracking-[0.2em] text-[#080808]">Sobre mí</span>
-            </span>
+          <div className="mb-14 inline-flex -rotate-2 items-center gap-4 rounded-md border border-[#080808]/15 bg-[#080808] px-5 py-3 text-[#f3f2ee] shadow-[5px_5px_0_rgba(40,150,164,0.22)] transition-transform duration-300 hover:rotate-0 md:mb-20 md:px-6">
+            <span className="border-r border-white/30 pr-4 text-xs font-bold text-[#67c4cd]">01</span>
+            <span className="text-xs font-black uppercase tracking-[0.2em]">Sobre mí</span>
           </div>
           <p className="mb-2 text-lg font-bold md:text-xl">Hola, soy</p>
           <h2 className="text-[20vw] font-black leading-[0.82] tracking-[-0.08em] sm:text-[17vw] lg:text-[145px]">
