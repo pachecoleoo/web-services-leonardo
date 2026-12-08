@@ -36,7 +36,7 @@ export default function About() {
   return (
     <section
       id="sobre-mi"
-      className="overflow-hidden bg-[#f3f2ee] px-6 pt-24 text-[#080808] md:px-10 md:pt-32 lg:px-16 lg:pt-40"
+      className="texture-paper overflow-hidden px-6 pt-24 text-[#080808] md:px-10 md:pt-32 lg:px-16 lg:pt-40"
     >
       <div className="mx-auto grid max-w-[1500px] gap-16 lg:grid-cols-[180px_1fr] lg:gap-20">
         <div className="flex items-start gap-4">
