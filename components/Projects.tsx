@@ -20,7 +20,7 @@ const projects = [
 
 export default function Projects() {
   return (
-    <section id="proyectos" className="bg-[#090909] px-6 py-24 text-white sm:px-10 md:py-32 lg:px-16 lg:py-40">
+    <section id="proyectos" className="texture-tech px-6 py-24 text-white sm:px-10 md:py-32 lg:px-16 lg:py-40">
       <div className="mx-auto max-w-[1500px]">
         <div className="flex flex-wrap items-center justify-between gap-5 border-b border-white/20 pb-5">
           <p className="flex items-center gap-4 text-xs font-black uppercase tracking-[.22em]"><span className="text-[#2896a4]">02 /</span> Trabajo seleccionado</p>
