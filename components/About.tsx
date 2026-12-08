@@ -84,7 +84,7 @@ export default function About() {
                     type="button"
                     aria-expanded={expanded}
                     aria-controls={panelId}
-                    onClick={() => setOpenedCards((current) => current.includes(index) ? current : [...current, index])}
+                    onClick={() => setOpenedCards((current) => current.includes(index) ? current.filter((card) => card !== index) : [...current, index])}
                     className="quality-trigger flex h-full min-h-[330px] w-full flex-col items-start px-5 pb-10 pt-8 text-left md:min-h-[390px] md:px-7"
                   >
                     <span className="flex w-full items-center justify-between">
@@ -92,7 +92,7 @@ export default function About() {
                         {quality.number}
                       </span>
                       <span className="text-lg font-light text-black/50" aria-hidden="true">
-                        {expanded ? "✓" : "+"}
+                        {expanded ? "−" : "+"}
                       </span>
                     </span>
 
@@ -108,7 +108,7 @@ export default function About() {
                         <span className="block pt-4">{quality.description}</span>
                       </span>
                       <span className="quality-hint mt-4 block text-[10px] font-medium uppercase tracking-[.14em] text-black/40">
-                        {expanded ? "Información visible" : "Descubrir más"}
+                        {expanded ? "Cerrar" : "Descubrir más"}
                       </span>
                     </span>
                   </button>
