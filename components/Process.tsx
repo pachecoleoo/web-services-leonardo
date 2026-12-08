@@ -33,12 +33,9 @@ export default function Process() {
   return (
     <section id="proceso" className="bg-[#080808] px-6 py-24 text-white md:px-10 md:py-32 lg:px-16 lg:py-40">
       <div className="mx-auto max-w-[1500px]">
-        <div className="flex items-start gap-4">
-          <span className="text-xs font-black text-[#2896a4]">04</span>
-
-          <p className="text-xs font-black uppercase tracking-[0.18em]">
-            Proceso
-          </p>
+        <div className="inline-flex -rotate-2 items-center gap-4 rounded-md border border-white/15 bg-[#f3f2ee] px-5 py-3 text-[#080808] shadow-[5px_5px_0_rgba(40,150,164,0.38)] transition-transform duration-300 hover:rotate-0 md:px-6">
+          <span className="border-r border-black/20 pr-4 text-xs font-black text-[#168795]">04</span>
+          <span className="text-xs font-black uppercase tracking-[0.18em]">Proceso</span>
         </div>
 
         <div className="mt-14 grid gap-10 lg:grid-cols-[1fr_0.55fr] lg:items-end">
