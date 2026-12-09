@@ -3,17 +3,17 @@ const projects = [
   {
     number: "01", title: "360 Construcciones", category: "Desarrollo web · Real estate",
     description: "Una experiencia corporativa bilingüe para mostrar arquitectura, desarrollos y visión de marca.",
-    image: "https://image.thum.io/get/width/1200/crop/850/noanimate/https://360-construcciones.vercel.app/", gradient: "from-[#062a47] via-[#104463] to-[#2896a4]", tag: "Sitio corporativo", url: "https://360-construcciones.vercel.app/",
+    image: "/Portadas/360.png", gradient: "from-[#062a47] via-[#104463] to-[#2896a4]", tag: "Sitio corporativo", url: "https://360-construcciones.vercel.app/",
   },
   {
     number: "02", title: "Anfitrión Café", category: "Landing page · Experiencia de marca",
     description: "Una presencia digital que traduce el universo de una marca en una experiencia atractiva y cercana.",
-    image: "https://image.thum.io/get/width/1200/crop/850/noanimate/https://anfitrion-nu.vercel.app/", gradient: "from-[#302018] via-[#6c4630] to-[#c38b5f]", tag: "Brand experience", url: "https://anfitrion-nu.vercel.app/",
+    image: "/Portadas/anfitrion.png", gradient: "from-[#302018] via-[#6c4630] to-[#c38b5f]", tag: "Brand experience", url: "https://anfitrion-nu.vercel.app/",
   },
   {
     number: "03", title: "ACSA", category: "Web corporativa · Talento",
     description: "Comunicación de servicios y una experiencia de postulaciones pensada para conectar personas y oportunidades.",
-    image: "https://image.thum.io/get/width/1200/crop/850/noanimate/https://www.acsasa.com/", gradient: "from-[#401518] via-[#842c33] to-[#d13439]", tag: "Solución digital", url: "https://www.acsasa.com/",
+    image: "/Portadas/acsa.png", gradient: "from-[#401518] via-[#842c33] to-[#d13439]", tag: "Solución digital", url: "https://www.acsasa.com/",
   },
 ];
 
@@ -76,7 +76,7 @@ export default function Projects() {
             </article>
           ))}
         </div>
-        <p className="mt-7 text-xs text-white/40">Las vistas previas se generan a partir de los sitios publicados. Si alguna no carga, podés abrir el sitio desde «Ver sitio».</p>
+        <p className="mt-7 text-xs text-white/40"></p>
       </div>
       <SectionNext href="#servicios" title="Servicios" number="03" light />
     </section>
