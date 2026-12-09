@@ -61,30 +61,24 @@ export default function Technologies() {
   const board = useRef<HTMLDivElement>(null);
 
   const selectedPiece = pieces.find((piece) => piece.id === selected);
-  const solution = pieces.find((piece) => piece.id === "idea");
-  const solved = solution?.x === 1 && solution?.y === 3;
 
   const move = (id: string, dx: number, dy: number, distance = 1) => {
     if (won) return;
+    let next = pieces;
     let movedCount = 0;
-    let reachedExit = false;
-    setPieces((previous) => {
-      let next = previous;
-      for (let step = 0; step < distance; step++) {
-        const piece = next.find((item) => item.id === id);
-        if (!piece || !canMove(next, piece, dx, dy)) break;
-        next = next.map((item) => item.id === id ? { ...item, x: item.x + dx, y: item.y + dy } : item);
-        movedCount += 1;
-        const goal = next.find((item) => item.id === "idea");
-        if (goal?.x === 1 && goal.y === 3) {
-          reachedExit = true;
-          break;
-        }
-      }
-      return next;
-    });
-    if (movedCount) setMoves((count) => count + movedCount);
-    if (reachedExit) setWon(true);
+    for (let step = 0; step < distance; step++) {
+      const piece = next.find((item) => item.id === id);
+      if (!piece || !canMove(next, piece, dx, dy)) break;
+      next = next.map((item) => item.id === id ? { ...item, x: item.x + dx, y: item.y + dy } : item);
+      movedCount++;
+      const goal = next.find((item) => item.id === "idea");
+      if (goal?.x === 1 && goal.y === 3) break;
+    }
+    if (movedCount) {
+      setPieces(next);
+      setMoves((count) => count + movedCount);
+      if (next.find((item) => item.id === "idea")?.y === 3) setWon(true);
+    }
   };
 
   const reset = () => {
