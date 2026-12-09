@@ -1,3 +1,7 @@
+"use client";
+
+import { useState } from "react";
+
 const steps = [
   {
     number: "01",
@@ -32,6 +36,8 @@ const steps = [
 import SectionNext from "./SectionNext";
 
 export default function Process() {
+  const [visibleSteps, setVisibleSteps] = useState(1);
+
   return (
     <section id="proceso" className="texture-tech px-6 py-24 text-white md:px-10 md:py-32 lg:px-16 lg:py-40">
       <div className="mx-auto max-w-[1500px]">
@@ -57,45 +63,87 @@ export default function Process() {
           </p>
         </div>
 
-        <div className="mt-20 grid border-t border-white/20 md:grid-cols-2 lg:mt-28 lg:grid-cols-4">
-          {steps.map((step) => (
-            <article
-              key={step.number}
-              className="group relative min-h-[300px] overflow-hidden border-b border-white/20 p-7 md:border-r lg:min-h-[390px] lg:border-b-0"
-            >
-              <div
-                className="absolute inset-x-0 bottom-0 h-1 transition-all duration-500 group-hover:h-full"
-                style={{ backgroundColor: step.color }}
-              />
+        <style>{`
+          @keyframes process-reveal {
+            from { opacity: 0; transform: translateY(25px) scale(.97); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+          }
+          @media (prefers-reduced-motion: reduce) {
+            .process-reveal { animation: none !important; }
+          }
+        `}</style>
 
-              <div className="relative z-10 flex h-full flex-col">
-                <div className="flex items-center justify-between">
-                  <span
-                    className="text-sm font-black transition-colors group-hover:text-white"
-                    style={{ color: step.color }}
-                  >
+        <div className="mt-20 flex flex-wrap items-center justify-between gap-4 lg:mt-28">
+          <p className="text-xs font-bold uppercase tracking-[.17em] text-white/45">
+            Explorá cada etapa del proceso
+          </p>
+          <span className="text-xs font-black tabular-nums tracking-[.15em] text-[#67c4cd]">
+            {String(visibleSteps).padStart(2, "0")} / 04
+          </span>
+        </div>
+
+        <div className="mt-5 grid border-l border-t border-white/20 md:grid-cols-2 lg:grid-cols-4" aria-label="Etapas del proceso">
+          {steps.slice(0, visibleSteps).map((step, index) => {
+            const isNewest = index === visibleSteps - 1;
+            const hasNext = index < steps.length - 1;
+            const canAdvance = isNewest && hasNext;
+
+            return (
+              <button
+                key={step.number}
+                type="button"
+                disabled={!canAdvance}
+                onClick={() => setVisibleSteps((value) => Math.min(value + 1, steps.length))}
+                aria-label={canAdvance ? `Descubrir la siguiente etapa después de ${step.title}` : undefined}
+                className={`process-reveal group relative flex min-h-[300px] flex-col overflow-hidden border-b border-r border-white/20 p-7 text-left transition-colors lg:min-h-[390px] ${canAdvance ? "cursor-pointer focus-visible:outline-offset-[-4px]" : "cursor-default"}`}
+                style={{ animation: "process-reveal 550ms cubic-bezier(.22,1,.36,1) both" }}
+              >
+                <div
+                  aria-hidden="true"
+                  className={`absolute inset-x-0 bottom-0 h-1 transition-[height] duration-[850ms] ease-[cubic-bezier(.22,1,.36,1)] ${canAdvance ? "group-hover:h-full group-focus-visible:h-full" : ""}`}
+                  style={{ backgroundColor: step.color }}
+                />
+
+                <div className="relative z-10 flex w-full items-center justify-between">
+                  <span className="text-sm font-black transition-colors duration-500 group-hover:text-white" style={{ color: step.color }}>
                     {step.number}
                   </span>
-
-                  <span
-                    className="h-2.5 w-2.5 transition-transform duration-300 group-hover:rotate-45 group-hover:bg-white"
-                    style={{ backgroundColor: step.color }}
-                  />
+                  {canAdvance ? (
+                    <span className="flex h-10 w-10 items-center justify-center rounded-full border border-white/40 text-white transition-transform duration-300 group-hover:translate-x-1 group-hover:border-white" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5">
+                        <path d="M4 12h15m-6-6 6 6-6 6" />
+                      </svg>
+                    </span>
+                  ) : (
+                    <span className="h-2.5 w-2.5" style={{ backgroundColor: step.color }} aria-hidden="true" />
+                  )}
                 </div>
 
-                <div className="mt-auto pt-24">
-                  <h3 className="text-2xl font-black tracking-[-0.035em] lg:text-3xl">
-                    {step.title}
-                  </h3>
-
-                  <p className="mt-5 text-sm leading-relaxed text-white/50 transition-colors group-hover:text-white/80">
+                <div className="relative z-10 mt-auto pt-24">
+                  <h3 className="text-2xl font-black tracking-[-0.035em] lg:text-3xl">{step.title}</h3>
+                  <p className="mt-5 text-sm leading-relaxed text-white/50 transition-colors duration-500 group-hover:text-white/80">
                     {step.description}
                   </p>
+                  {canAdvance && (
+                    <p className="mt-7 text-[10px] font-black uppercase tracking-[.16em] text-white/65 transition-colors group-hover:text-white">
+                      Click para continuar →
+                    </p>
+                  )}
                 </div>
-              </div>
-            </article>
-          ))}
+              </button>
+            );
+          })}
         </div>
+
+        {visibleSteps === steps.length && (
+          <button
+            type="button"
+            onClick={() => setVisibleSteps(1)}
+            className="mt-6 text-xs font-bold uppercase tracking-[.15em] text-[#67c4cd] underline decoration-[#67c4cd]/40 underline-offset-8 transition-colors hover:text-white"
+          >
+            ↺ Volver a empezar
+          </button>
+        )}
 
         <div className="mt-14 flex items-center gap-4">
           <div className="h-[2px] w-12 bg-[#2896a4]" />
