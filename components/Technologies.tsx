@@ -167,10 +167,13 @@ export default function Technologies() {
   return (
     <section id="tecnologias" className="bg-[#f3f2ee] px-6 py-24 text-[#080808] md:px-10 md:py-32 lg:px-16 lg:py-40">
       <div className="mx-auto max-w-[1500px]">
-        <div className="inline-flex -rotate-2 items-center gap-4 rounded-md border border-[#080808]/15 bg-[#080808] px-5 py-3 text-[#f3f2ee] shadow-[5px_5px_0_rgba(40,150,164,0.22)] transition-transform duration-300 hover:rotate-0 md:px-6">
-          <span className="border-r border-white/30 pr-4 text-xs font-black text-[#67c4cd]">05</span>
-          <span className="text-xs font-black uppercase tracking-[0.18em]">Tecnologías</span>
-        </div>
+        <div className="relative inline-flex items-center">
+            <div aria-hidden="true" className="absolute inset-0 translate-x-[5px] translate-y-[5px] -skew-x-12 bg-[#ea743c]/35" />
+            <div className="relative inline-flex -skew-x-12 items-center gap-4 border border-black/10 bg-[#080808] px-6 py-3 text-white transition-transform duration-300 hover:-translate-y-1">
+              <span className="skew-x-12 border-r border-white/30 pr-4 text-xs font-black text-[#65c3ce]">05</span>
+              <span className="skew-x-12 text-xs font-black uppercase tracking-[0.18em]">Tecnologías</span>
+            </div>
+          </div>
 
         <p className="mt-8 text-[11px] font-medium tracking-[.08em] text-black/50">
           Arrastrá una tecnología sobre otra para intercambiarlas. En celular, tocá dos piezas.
