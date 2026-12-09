@@ -12,7 +12,6 @@ export default function Contact() {
               <span className="skew-x-12 text-xs font-black uppercase tracking-[0.18em]">Contacto</span>
             </div>
           </div>
-          </div>
           <span>Tu próximo proyecto empieza acá ↗</span>
         </div>
         <h2 className="mt-16 max-w-[1240px] text-[clamp(3.5rem,11vw,11rem)] font-black uppercase leading-[.82] tracking-[-.08em]">Hagamos <span className="block text-[#080808]">algo grande<span className="text-[#ea743c]">.</span></span></h2>
