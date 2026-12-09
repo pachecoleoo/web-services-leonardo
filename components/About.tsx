@@ -29,6 +29,8 @@ const qualities = [
   },
 ];
 
+import SectionNext from "./SectionNext";
+
 export default function About() {
   const [openedCards, setOpenedCards] = useState<number[]>([]);
 
@@ -167,6 +169,7 @@ export default function About() {
           }
         }
       `}</style>
+      <SectionNext href="#proyectos" title="Trabajo seleccionado" number="02" />
     </section>
   );
 }
