@@ -29,6 +29,8 @@ const steps = [
   },
 ];
 
+import SectionNext from "./SectionNext";
+
 export default function Process() {
   return (
     <section id="proceso" className="bg-[#080808] px-6 py-24 text-white md:px-10 md:py-32 lg:px-16 lg:py-40">
@@ -99,6 +101,7 @@ export default function Process() {
           </p>
         </div>
       </div>
+      <SectionNext href="#tecnologias" title="Tecnologías" number="05" light />
     </section>
   );
 }
