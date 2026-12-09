@@ -31,7 +31,7 @@ export default function Hero() {
 
       <div className="mx-auto flex w-full max-w-[1600px] items-center justify-between border-t border-white/15 px-6 py-5 text-[10px] font-bold uppercase tracking-[.2em] text-white/45 sm:px-10 lg:px-16">
         <span>Leonardo Web Services © 2026</span>
-        <a href="#sobre-mi" className="flex items-center gap-3 transition-colors hover:text-white">Deslizá para descubrir <span className="text-lg text-[#2896a4]" aria-hidden="true">↓</span></a>
+        <a href="#sobre-mi" className="group flex items-center gap-3 text-white/70 transition-colors hover:text-white"><span>01 / Sobre mí</span><span className="flex h-9 w-9 items-center justify-center rounded-full border border-white/30 text-lg text-[#67c4cd] transition-all duration-300 group-hover:translate-y-1 group-hover:border-[#2896a4] group-hover:bg-[#2896a4] group-hover:text-white" aria-hidden="true">↓</span></a>
       </div>
     </section>
   );
