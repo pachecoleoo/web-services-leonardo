@@ -18,6 +18,8 @@ const projects = [
   },
 ];
 
+import SectionNext from "./SectionNext";
+
 export default function Projects() {
   return (
     <section id="proyectos" className="texture-tech px-6 py-24 text-white sm:px-10 md:py-32 lg:px-16 lg:py-40">
@@ -59,6 +61,7 @@ export default function Projects() {
         </div>
         <p className="mt-7 text-xs text-white/40">Las capturas reales de los proyectos se incorporarán próximamente.</p>
       </div>
+      <SectionNext href="#servicios" title="Servicios" number="03" light />
     </section>
   );
 }
