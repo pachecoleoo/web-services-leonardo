@@ -56,40 +56,37 @@ export default function SectionProgress() {
   return (
     <>
       <nav
-        aria-label="Progreso y navegación por la página"
-        className="fixed right-3 top-1/2 z-40 hidden -translate-y-1/2 lg:block xl:right-6"
+        aria-label="Avance entre secciones"
+        className={`fixed right-4 top-1/2 z-40 hidden -translate-y-1/2 flex-col items-center gap-3 transition-colors duration-500 lg:flex xl:right-7 ${onDark ? "text-white" : "text-[#080808]"}`}
       >
-        <div className="relative h-40 w-6">
-          <div
+        <span
+          aria-live="off"
+          className="text-[11px] font-bold tracking-[.14em] tabular-nums"
+          title={sections[activeIndex].label}
+        >
+          <span className="text-[#2896a4]">{String(activeIndex + 1).padStart(2, "0")}</span>
+          <span className={onDark ? "text-white/45" : "text-black/40"}> / 07</span>
+        </span>
+        <span aria-hidden="true" className={`h-9 w-px ${onDark ? "bg-white/30" : "bg-black/25"}`} />
+        <a
+          href={activeIndex === sections.length - 1 ? "#inicio" : `#${sections[activeIndex + 1].id}`}
+          aria-label={activeIndex === sections.length - 1 ? "Volver al inicio" : `Ir a ${sections[activeIndex + 1].label}`}
+          title={activeIndex === sections.length - 1 ? "Volver al inicio" : `Siguiente: ${sections[activeIndex + 1].label}`}
+          className="flex h-8 w-8 items-center justify-center rounded-full transition-transform duration-300 hover:translate-y-1 focus-visible:translate-y-1"
+        >
+          <svg
             aria-hidden="true"
-            className={`pointer-events-none absolute left-1/2 top-0 h-full w-px -translate-x-1/2 transition-colors duration-500 ${onDark ? "bg-white/25" : "bg-black/25"}`}
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute left-1/2 top-0 w-[2px] -translate-x-1/2 bg-[#2896a4] transition-[height] duration-150"
-            style={{ height: `${progress}%` }}
-          />
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute left-1/2 h-[6px] w-[6px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#2896a4] shadow-[0_0_12px_rgba(40,150,164,.45)] transition-[top] duration-150"
-            style={{ top: `${progress}%` }}
-          />
-          {sections.map((section, index) => (
-            <a
-              key={section.id}
-              href={`#${section.id}`}
-              aria-label={`Ir a ${section.label}`}
-              aria-current={index === activeIndex ? "location" : undefined}
-              title={section.label}
-              className="group absolute left-1/2 flex h-5 w-6 -translate-x-1/2 -translate-y-1/2 items-center justify-center"
-              style={{ top: `${(index / (sections.length - 1)) * 100}%` }}
-            >
-              <span
-                className={`h-[3px] w-[3px] rounded-full transition-all duration-300 group-hover:h-[6px] group-hover:w-[6px] group-focus-visible:h-[6px] group-focus-visible:w-[6px] ${index === activeIndex ? "bg-[#2896a4]" : onDark ? "bg-white/55" : "bg-black/50"}`}
-              />
-            </a>
-          ))}
-        </div>
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className={`h-[18px] w-[18px] ${activeIndex === sections.length - 1 ? "rotate-180" : ""}`}
+          >
+            <path d="M12 4v16m0 0-5-5m5 5 5-5" />
+          </svg>
+        </a>
       </nav>
       <div aria-hidden="true" className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-[2px] lg:hidden">
         <div className="h-full bg-[#2896a4] transition-[width] duration-150" style={{ width: `${progress}%` }} />
