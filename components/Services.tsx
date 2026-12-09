@@ -22,6 +22,8 @@ const services = [
   },
 ];
 
+import SectionNext from "./SectionNext";
+
 export default function Services() {
   return (
     <section
@@ -102,6 +104,7 @@ export default function Services() {
           </a>
         </div>
       </div>
+      <SectionNext href="#proceso" title="Proceso" number="04" />
     </section>
   );
 }
