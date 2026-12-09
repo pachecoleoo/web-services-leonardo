@@ -1,20 +1,19 @@
-import Image from "next/image";
 
 const projects = [
   {
     number: "01", title: "360 Construcciones", category: "Desarrollo web · Real estate",
     description: "Una experiencia corporativa bilingüe para mostrar arquitectura, desarrollos y visión de marca.",
-    image: "", gradient: "from-[#062a47] via-[#104463] to-[#2896a4]", tag: "Sitio corporativo", url: "https://360-construcciones.vercel.app/",
+    image: "https://image.thum.io/get/width/1200/crop/850/noanimate/https://360-construcciones.vercel.app/", gradient: "from-[#062a47] via-[#104463] to-[#2896a4]", tag: "Sitio corporativo", url: "https://360-construcciones.vercel.app/",
   },
   {
     number: "02", title: "Anfitrión Café", category: "Landing page · Experiencia de marca",
     description: "Una presencia digital que traduce el universo de una marca en una experiencia atractiva y cercana.",
-    image: "", gradient: "from-[#302018] via-[#6c4630] to-[#c38b5f]", tag: "Brand experience", url: "https://anfitrion-nu.vercel.app/",
+    image: "https://image.thum.io/get/width/1200/crop/850/noanimate/https://anfitrion-nu.vercel.app/", gradient: "from-[#302018] via-[#6c4630] to-[#c38b5f]", tag: "Brand experience", url: "https://anfitrion-nu.vercel.app/",
   },
   {
     number: "03", title: "ACSA", category: "Web corporativa · Talento",
     description: "Comunicación de servicios y una experiencia de postulaciones pensada para conectar personas y oportunidades.",
-    image: "", gradient: "from-[#401518] via-[#842c33] to-[#d13439]", tag: "Solución digital", url: "https://www.acsasa.com/",
+    image: "https://image.thum.io/get/width/1200/crop/850/noanimate/https://www.acsasa.com/", gradient: "from-[#401518] via-[#842c33] to-[#d13439]", tag: "Solución digital", url: "https://www.acsasa.com/",
   },
 ];
 
@@ -36,17 +35,21 @@ export default function Projects() {
           {projects.map((project, index) => (
             <article key={project.number} className={"group overflow-hidden border border-white/15 bg-[#131313] " + (index === 0 ? "lg:col-span-2" : "")}>
               <div className={"relative isolate overflow-hidden bg-gradient-to-br " + project.gradient + (index === 0 ? " aspect-[16/10] sm:aspect-[2.35/1]" : " aspect-[16/11]")}>
-                {project.image ? (
-                  <Image src={project.image} alt={"Vista del proyecto " + project.title} fill sizes={index === 0 ? "100vw" : "(max-width: 1024px) 100vw, 50vw"} className="object-cover transition duration-700 group-hover:scale-105" />
-                ) : (
-                  <>
-                    <div className="absolute -right-16 -top-24 h-72 w-72 rounded-full border-[55px] border-white/10 transition duration-700 group-hover:rotate-45 sm:h-96 sm:w-96" aria-hidden="true" />
-                    <div className="absolute inset-0 flex flex-col justify-between p-6 sm:p-10">
-                      <span className="w-fit rounded-full border border-white/30 bg-black/10 px-4 py-2 text-[10px] font-bold uppercase tracking-[.18em] backdrop-blur-md">{project.tag}</span>
-                      <span className="max-w-[90%] break-words text-[clamp(2.4rem,6vw,7rem)] font-black uppercase leading-[.85] tracking-[-.065em]">{project.title}</span>
-                    </div>
-                  </>
-                )}
+                <div
+                  className="absolute inset-0 bg-cover bg-top bg-no-repeat transition-transform duration-700 group-hover:scale-[1.025]"
+                  style={{ backgroundImage: `url("${project.image}")` }}
+                  role="img"
+                  aria-label={`Vista previa de la página web de ${project.title}`}
+                />
+                <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-black/75" />
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] p-6 sm:p-10">
+                  <span className="mb-4 inline-block rounded-full border border-white/30 bg-black/35 px-4 py-2 text-[10px] font-bold uppercase tracking-[.18em] text-white backdrop-blur-md">
+                    {project.tag}
+                  </span>
+                  <h3 className="max-w-[90%] text-[clamp(2.1rem,5vw,5.5rem)] font-black uppercase leading-[.9] tracking-[-.065em] text-white drop-shadow-lg">
+                    {project.title}
+                  </h3>
+                </div>
                 <a
                   href={project.url}
                   target="_blank"
@@ -73,7 +76,7 @@ export default function Projects() {
             </article>
           ))}
         </div>
-        <p className="mt-7 text-xs text-white/40">Las imágenes de las tarjetas son ilustrativas; podés abrir cada sitio con «Ver sitio».</p>
+        <p className="mt-7 text-xs text-white/40">Las vistas previas se generan a partir de los sitios publicados. Si alguna no carga, podés abrir el sitio desde «Ver sitio».</p>
       </div>
       <SectionNext href="#servicios" title="Servicios" number="03" light />
     </section>
