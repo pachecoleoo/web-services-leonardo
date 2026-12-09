@@ -165,7 +165,7 @@ export default function Technologies() {
   );
 
   return (
-    <section id="tecnologias" className="bg-[#f3f2ee] px-6 py-24 text-[#080808] md:px-10 md:py-32 lg:px-16 lg:py-40">
+    <section id="tecnologias" className="texture-paper px-6 py-24 text-[#080808] md:px-10 md:py-32 lg:px-16 lg:py-40">
       <div className="mx-auto max-w-[1500px]">
         <div className="relative inline-flex items-center">
             <div aria-hidden="true" className="absolute inset-0 translate-x-[5px] translate-y-[5px] -skew-x-12 bg-[#ea743c]/35" />
