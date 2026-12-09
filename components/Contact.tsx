@@ -6,11 +6,12 @@ export default function Contact() {
       <div className="relative mx-auto max-w-[1500px]">
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/35 pb-5 text-[11px] font-black uppercase tracking-[.2em]">
           <div className="relative inline-flex items-center">
-            <div aria-hidden="true" className="absolute inset-0 translate-x-[5px] translate-y-[5px] -skew-x-12 bg-[#ea743c]/60" />
-            <div className="relative inline-flex -skew-x-12 items-center gap-4 bg-[#080808] px-6 py-3 text-white transition-transform duration-300 hover:-translate-y-1">
-              <span className="skew-x-12 border-r border-white/30 pr-4 text-[#67c4cd]">06</span>
-              <span className="skew-x-12">Contacto</span>
+            <div aria-hidden="true" className="absolute inset-0 translate-x-[5px] translate-y-[5px] -skew-x-12 bg-[#ea743c]/35" />
+            <div className="relative inline-flex -skew-x-12 items-center gap-4 border border-black/10 bg-[#080808] px-6 py-3 text-white transition-transform duration-300 hover:-translate-y-1">
+              <span className="skew-x-12 border-r border-white/30 pr-4 text-xs font-black text-[#65c3ce]">06</span>
+              <span className="skew-x-12 text-xs font-black uppercase tracking-[0.18em]">Contacto</span>
             </div>
+          </div>
           </div>
           <span>Tu próximo proyecto empieza acá ↗</span>
         </div>
