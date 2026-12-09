@@ -68,8 +68,22 @@ const technologies = [
 
 import SectionNext from "./SectionNext";
 
-const initialOrder = [1, 2, 0, 6, 3, 8, 9, 4, 7, 5];
-const wideSlots = new Set([4, 9]);
+const initialOrder = [1, 2, 0, 3, 8, 9, 4, 7, 6, 5];
+const wideSlots = new Set([2, 3, 8, 9]);
+// Distribución geométrica fija: las piezas pueden intercambiar contenido sin desarmar el mosaico.
+const slotPlacement = [
+  "lg:col-start-3 lg:row-start-1",
+  "lg:col-start-4 lg:row-start-1",
+  "lg:col-start-3 lg:row-start-2",
+  "lg:col-start-1 lg:row-start-3",
+  "lg:col-start-3 lg:row-start-3",
+  "lg:col-start-4 lg:row-start-3",
+  "lg:col-start-1 lg:row-start-4",
+  "lg:col-start-2 lg:row-start-4",
+  "lg:col-start-3 lg:row-start-4",
+  "lg:col-start-1 lg:row-start-5",
+];
+const accentSlots = new Set([1, 4, 8]);
 
 export default function Technologies() {
   const [order, setOrder] = useState(initialOrder);
@@ -147,6 +161,8 @@ export default function Technologies() {
       technology={technologies[order[slot]]}
       index={order[slot]}
       wide={wideSlots.has(slot)}
+      placement={slotPlacement[slot]}
+      accent={accentSlots.has(slot)}
       selected={selectedSlot === slot}
       dragging={draggingSlot === slot}
       over={overSlot === slot && draggingSlot !== slot}
@@ -198,19 +214,17 @@ export default function Technologies() {
           }
         `}</style>
 
-        {/* El título permanece fijo; las diez piezas se intercambian sin dejar huecos. */}
-        <div className="mt-14 grid grid-cols-2 gap-px overflow-hidden border border-black/15 bg-black/15 lg:grid-cols-4 lg:auto-rows-[240px]">
-          <div className="col-span-2 flex min-w-0 flex-col justify-center bg-[#f3f2ee] px-6 py-12 sm:px-9 lg:row-span-2 lg:px-10 lg:py-8">
-            <h2 className="max-w-3xl break-words text-[clamp(2.9rem,7vw,5.2rem)] font-black uppercase leading-[0.88] tracking-[-0.075em] lg:text-[clamp(3.2rem,4.9vw,5.2rem)]">
+        {/* Composición geométrica Bauhaus: líneas gruesas y piezas horizontales / verticales. */}
+        <div className="mt-12 grid grid-cols-2 gap-[5px] bg-[#080808] p-[5px] shadow-[12px_12px_0_rgba(234,116,60,.15)] sm:gap-[8px] sm:p-[8px] lg:grid-cols-4 lg:auto-rows-[190px]">
+          <div className="col-span-2 flex min-w-0 flex-col justify-center bg-[#ebe8e1] px-6 py-12 sm:px-9 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:px-9 lg:py-8">
+            <h2 className="max-w-3xl break-words text-[clamp(2.9rem,7vw,5.2rem)] font-black uppercase leading-[0.88] tracking-[-0.075em] lg:text-[clamp(2.7rem,4.3vw,4.9rem)]">
               Herramientas para crear soluciones que{" "}
               <span className="text-[#ea743c]">funcionan.</span>
             </h2>
-
             <p className="mt-7 max-w-xl text-base leading-relaxed text-black/55 md:text-lg">
               Selecciono las tecnologías adecuadas de acuerdo con las
               necesidades, características y objetivos de cada proyecto.
             </p>
-
             <div className="mt-9 flex items-center gap-4">
               <div className="h-[2px] w-12 shrink-0 bg-[#2896a4]" />
               <p className="text-xs font-black uppercase tracking-[0.16em]">
@@ -219,8 +233,12 @@ export default function Technologies() {
             </div>
           </div>
 
-          {/* Las posiciones mantienen su geometría; se intercambia su contenido. */}
           {Array.from({ length: 10 }, (_, slot) => renderCard(slot))}
+
+          <div aria-hidden="true" className="col-span-2 flex items-center justify-between overflow-hidden bg-[#e3b52d] px-6 py-8 lg:col-start-3 lg:row-start-5">
+            <span className="text-[clamp(2.5rem,5vw,5rem)] font-black uppercase leading-none tracking-[-.08em] text-[#080808]">CREAR</span>
+            <span className="text-[clamp(3rem,6vw,6rem)] font-black leading-none text-[#080808]">↗</span>
+          </div>
         </div>
       </div>
       <SectionNext href="#contacto" title="Contacto" number="06" />
@@ -234,6 +252,8 @@ type CardProps = {
   technology: Technology;
   index: number;
   wide: boolean;
+  placement: string;
+  accent: boolean;
   selected: boolean;
   dragging: boolean;
   over: boolean;
@@ -250,6 +270,8 @@ function TechnologyCard({
   technology,
   index,
   wide,
+  placement,
+  accent,
   selected,
   dragging,
   over,
@@ -276,21 +298,21 @@ function TechnologyCard({
       onDragLeave={onDragLeave}
       onDrop={onDrop}
       onDragEnd={onDragEnd}
-      className={`group relative flex min-h-[168px] cursor-grab select-none flex-col justify-between overflow-hidden bg-[#f3f2ee] p-5 transition-[opacity,box-shadow] duration-200 active:cursor-grabbing sm:min-h-[195px] sm:p-7 lg:min-h-0 ${wide ? "col-span-2" : ""} ${selected || over ? "z-10 ring-2 ring-inset ring-[#2896a4] shadow-[inset_0_0_0_1px_#2896a4]" : ""} ${dragging ? "opacity-40" : ""}`}
+      className={`group relative flex min-h-[168px] cursor-grab select-none flex-col justify-between overflow-hidden p-5 transition-[opacity,box-shadow] duration-200 active:cursor-grabbing sm:min-h-[195px] sm:p-7 lg:min-h-0 ${wide ? "col-span-2" : ""} ${placement} ${accent ? "bg-[#2896a4] text-white" : "bg-[#ebe8e1] text-[#080808]"} ${selected || over ? "z-10 ring-4 ring-inset ring-[#e3b52d]" : ""} ${dragging ? "opacity-40" : ""}`}
     >
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 origin-bottom scale-y-0 transition-transform duration-[850ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-y-100"
-        style={{ backgroundColor: technology.color }}
+        style={{ backgroundColor: accent ? "#080808" : technology.color }}
       />
 
       <div className="pointer-events-none relative z-10 flex items-center justify-between">
-        <span className="text-[10px] font-black text-black/35 transition-colors duration-500 group-hover:text-white/60">
+        <span className={`text-[10px] font-black transition-colors duration-500 group-hover:text-white/60 ${accent ? "text-white/75" : "text-black/35"}`}>
           {String(index + 1).padStart(2, "0")}
         </span>
         <span
           className="h-2.5 w-2.5 transition-transform duration-300 group-hover:rotate-45 group-hover:bg-white"
-          style={{ backgroundColor: technology.color }}
+          style={{ backgroundColor: accent ? "#ffffff" : technology.color }}
         />
       </div>
 
@@ -303,14 +325,14 @@ function TechnologyCard({
             aria-hidden="true"
             loading="lazy"
             draggable={false}
-            className="h-10 w-10 object-contain transition-[filter,transform] duration-[850ms] ease-out group-hover:scale-105 group-hover:brightness-0 group-hover:invert sm:h-12 sm:w-12"
+            className={`h-10 w-10 object-contain transition-[filter,transform] duration-[850ms] ease-out group-hover:scale-105 group-hover:brightness-0 group-hover:invert sm:h-12 sm:w-12 ${accent ? "brightness-0 invert" : ""}`}
           />
         </div>
         <div>
           <h3 className="text-lg font-black tracking-tight transition-colors duration-500 group-hover:text-white sm:text-2xl">
             {technology.name}
           </h3>
-          <p className="mt-1 text-[10px] font-bold uppercase tracking-[0.13em] text-black/40 transition-colors duration-500 group-hover:text-white/65">
+          <p className={`mt-1 text-[10px] font-bold uppercase tracking-[0.13em] transition-colors duration-500 group-hover:text-white/65 ${accent ? "text-white/70" : "text-black/40"}`}>
             {technology.category}
           </p>
         </div>
