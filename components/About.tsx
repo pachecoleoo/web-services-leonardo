@@ -41,10 +41,13 @@ export default function About() {
     >
       <div className="mx-auto w-full max-w-[1180px]">
         <div>
-          <div className="mb-14 inline-flex -rotate-2 items-center gap-4 rounded-md border border-[#080808]/15 bg-[#080808] px-5 py-3 text-[#f3f2ee] shadow-[5px_5px_0_rgba(40,150,164,0.22)] transition-transform duration-300 hover:rotate-0 md:mb-20 md:px-6">
-            <span className="border-r border-white/30 pr-4 text-xs font-bold text-[#67c4cd]">01</span>
-            <span className="text-xs font-black uppercase tracking-[0.2em]">Sobre mí</span>
-          </div>
+          <div className="mb-14 md:mb-20"><div className="relative inline-flex items-center">
+            <div aria-hidden="true" className="absolute inset-0 translate-x-[5px] translate-y-[5px] -skew-x-12 bg-[#ea743c]/35" />
+            <div className="relative inline-flex -skew-x-12 items-center gap-4 border border-black/10 bg-[#080808] px-6 py-3 text-white transition-transform duration-300 hover:-translate-y-1">
+              <span className="skew-x-12 border-r border-white/30 pr-4 text-xs font-black text-[#65c3ce]">01</span>
+              <span className="skew-x-12 text-xs font-black uppercase tracking-[0.18em]">Sobre mí</span>
+            </div>
+          </div></div>
           <p className="mb-2 text-lg font-bold md:text-xl">Hola, soy</p>
           <h2 className="text-[20vw] font-black leading-[0.82] tracking-[-0.08em] sm:text-[17vw] lg:text-[145px]">
             Leonardo<span className="text-[#ea743c]">.</span>
