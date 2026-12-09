@@ -24,7 +24,13 @@ export default function Projects() {
     <section id="proyectos" className="texture-tech px-6 py-24 text-white sm:px-10 md:py-32 lg:px-16 lg:py-40">
       <div className="mx-auto max-w-[1500px]">
         <div className="flex flex-wrap items-center justify-between gap-5 border-b border-white/20 pb-5">
-          <p className="flex items-center gap-4 text-xs font-black uppercase tracking-[.22em]"><span className="text-[#2896a4]">02 /</span> Trabajo seleccionado</p>
+          <div className="relative inline-flex items-center">
+            <div aria-hidden="true" className="absolute inset-0 translate-x-[5px] translate-y-[5px] -skew-x-12 bg-[#ea743c]/35" />
+            <div className="relative inline-flex -skew-x-12 items-center gap-4 border border-black/10 bg-[#080808] px-6 py-3 text-white transition-transform duration-300 hover:-translate-y-1">
+              <span className="skew-x-12 border-r border-white/30 pr-4 text-xs font-black text-[#65c3ce]">02</span>
+              <span className="skew-x-12 text-xs font-black uppercase tracking-[0.18em]">Trabajo seleccionado</span>
+            </div>
+          </div>
           <span className="text-[10px] uppercase tracking-[.18em] text-white/40">Proyectos con identidad</span>
         </div>
         <div className="grid gap-8 py-14 lg:grid-cols-[1.5fr_.5fr] lg:items-end">
