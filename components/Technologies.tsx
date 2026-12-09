@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, type DragEvent, type KeyboardEvent } from "react";
+import { flushSync } from "react-dom";
 
 const technologies = [
   {
@@ -79,11 +80,25 @@ export default function Technologies() {
 
   const swap = (source: number, destination: number) => {
     if (source === destination) return;
-    setOrder((current) => {
-      const updated = [...current];
-      [updated[source], updated[destination]] = [updated[destination], updated[source]];
-      return updated;
-    });
+
+    const updatePositions = () => {
+      setOrder((current) => {
+        const updated = [...current];
+        [updated[source], updated[destination]] = [updated[destination], updated[source]];
+        return updated;
+      });
+    };
+
+    // View Transitions anima el movimiento real de cada pieza entre casilleros.
+    // En navegadores sin soporte, el intercambio sigue funcionando.
+    const transitionDocument = document as Document & {
+      startViewTransition?: (update: () => void) => { finished: Promise<void> };
+    };
+    if (transitionDocument.startViewTransition && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      transitionDocument.startViewTransition(() => flushSync(updatePositions));
+    } else {
+      updatePositions();
+    }
   };
 
   const chooseSlot = (slot: number) => {
@@ -161,6 +176,25 @@ export default function Technologies() {
           Arrastrá una tecnología sobre otra para intercambiarlas. En celular, tocá dos piezas.
         </p>
 
+        <style>{`
+          ::view-transition-group(tech-0),
+          ::view-transition-group(tech-1),
+          ::view-transition-group(tech-2),
+          ::view-transition-group(tech-3),
+          ::view-transition-group(tech-4),
+          ::view-transition-group(tech-5),
+          ::view-transition-group(tech-6),
+          ::view-transition-group(tech-7),
+          ::view-transition-group(tech-8),
+          ::view-transition-group(tech-9) {
+            animation-duration: 620ms;
+            animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+          }
+          @media (prefers-reduced-motion: reduce) {
+            ::view-transition-group(*) { animation-duration: 0.01ms; }
+          }
+        `}</style>
+
         {/* El título permanece fijo; las diez piezas se intercambian sin dejar huecos. */}
         <div className="mt-14 grid grid-cols-2 gap-px overflow-hidden border border-black/15 bg-black/15 lg:grid-cols-4 lg:auto-rows-[240px]">
           <div className="col-span-2 flex min-w-0 flex-col justify-center bg-[#f3f2ee] px-6 py-12 sm:px-9 lg:row-span-2 lg:px-10 lg:py-8">
@@ -231,6 +265,7 @@ function TechnologyCard({
       aria-label={`${technology.name}. Seleccionar para intercambiar su posición con otra tecnología.`}
       aria-pressed={selected}
       draggable
+      style={{ viewTransitionName: `tech-${index}` }}
       onClick={onSelect}
       onKeyDown={onKeyDown}
       onDragStart={onDragStart}
