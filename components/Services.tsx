@@ -79,33 +79,29 @@ export default function Services() {
                 }}
               />
 
-              {/* Capa oscura para mejorar la lectura */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 -z-20 bg-[#080808]/65"
-              />
-
-              {/* Color difuminado que avanza con hover */}
-              <div
+      
+{/* Capa oscura para mantener la legibilidad */}
+<div
   aria-hidden="true"
-  className="pointer-events-none absolute inset-0 -z-10 origin-left scale-x-0 transition-transform duration-[750ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100"
->
-  {/* Base del color */}
-  <div
-    className="absolute inset-0 opacity-70"
-    style={{
-      backgroundImage: `linear-gradient(90deg, ${service.color}ee 0%, ${service.color}c9 68%, ${service.color}88 100%)`,
-    }}
-  />
+  className="pointer-events-none absolute inset-0 -z-20 bg-[#080808]/65"
+/>
 
-  {/* Cola difuminada tipo humo */}
-  <div
-    className="absolute right-[-42px] top-0 h-full w-[130px] blur-3xl opacity-75"
-    style={{
-      backgroundColor: service.color,
-    }}
-  />
-</div>
+{/* Color que avanza de izquierda a derecha y termina difuminado */}
+<div
+  aria-hidden="true"
+  className="pointer-events-none absolute inset-0 -z-10 origin-left scale-x-0 transition-transform duration-[850ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100"
+  style={{
+    backgroundImage: `linear-gradient(
+      90deg,
+      ${service.color}d9 0%,
+      ${service.color}bd 45%,
+      ${service.color}80 68%,
+      ${service.color}30 86%,
+      ${service.color}00 100%
+    )`,
+  }}
+/>
+
 
               <span className="relative z-10 text-xs font-black text-white/85 transition-colors duration-300 group-hover:text-white">
                 {service.number}
