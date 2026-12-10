@@ -20,7 +20,7 @@ export default function Navbar() {
           <a href="#inicio" onClick={closeMenu} aria-label="Leonardo Web Services, ir al inicio" className="flex shrink-0 items-center">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/Fotos/leonardo_recto_sinfondo.png"
+              src="/Fotos/leonardo_recto_nuevo.svg"
               alt=""
               className="block h-auto w-[120px] object-contain object-left sm:w-[140px] lg:w-[155px]"
             />
