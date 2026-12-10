@@ -147,7 +147,7 @@ export default function Technologies() {
   ];
 
   return (
-    <section id="tecnologias" className="texture-paper px-5 py-20 text-[#080808] md:px-10 md:py-24 lg:px-16 lg:py-24">
+    <section id="tecnologias" className="texture-tech px-5 py-20 text-white" md:px-10 md:py-24 lg:px-16 lg:py-24">
       <div className="mx-auto max-w-[1150px]">
         <div className="relative inline-flex items-center">
           <div aria-hidden="true" className="absolute inset-0 translate-x-[5px] translate-y-[5px] -skew-x-12 bg-[#ea743c]/35" />
@@ -165,24 +165,24 @@ export default function Technologies() {
             <h2 className="text-[clamp(3.1rem,7vw,6.7rem)] font-black uppercase leading-[.86] tracking-[-.075em] lg:text-[clamp(3.8rem,6.2vw,6.7rem)]">
               DE LA IDEA<br />A LA<br /><span className="text-[#ea743c]">SOLUCIÓN.</span>
             </h2>
-            <p className="mt-6 max-w-lg text-base leading-relaxed text-black/60">
-              Cada proyecto es un desafío de ingenio. <strong className="text-[#080808]">Mové las piezas, liberá el camino y encontrá la solución.</strong>
+            <p className="mt-6 max-w-lg text-base leading-relaxed text-white/65">
+              Cada proyecto es un desafío de ingenio. <strong className="text-white">Mové las piezas, liberá el camino y encontrá la solución.</strong>
             </p>
 
-            <div className="mt-7 flex max-w-lg items-center gap-4 border-t border-black/20 pt-4">
-              <div className="h-8 w-8 shrink-0 bg-[#e6b72e] text-center text-xl font-black leading-8">↘</div>
-              <p className="text-xs leading-relaxed text-black/60">
+            <div className="mt-7 flex max-w-lg items-center gap-4 border-t border-white/20 pt-4">
+              <div className="h-8 w-8 shrink-0 bg-[#e6b72e] text-[#080808] text-center text-xl font-black leading-8">↘</div>
+              <p className="text-xs leading-relaxed text-white/65">
                 Llevá el cuadrado amarillo con la lamparita hasta la salida de abajo. Ninguna pieza puede atravesar otra.
               </p>
             </div>
-            <p className="mt-6 text-[10px] font-black uppercase tracking-[.18em] text-black/40">
+            <p className="mt-6 text-[10px] font-black uppercase tracking-[.18em] text-white/45">
               Diseño / Estrategia / Desarrollo
             </p>
           </div>
 
           <div className="mx-auto w-full max-w-[410px] lg:mr-0 lg:ml-0">
             <div className="mb-2 flex items-center justify-between gap-4">
-              <span className="text-[10px] font-black uppercase tracking-[.16em] text-black/65">
+              <span className="text-[10px] font-black uppercase tracking-[.16em] text-white/75">
                 {won ? "¡Idea desbloqueada!" : "Deslizá para resolver"}
               </span>
               <span aria-live="polite" className="text-[10px] font-black tabular-nums tracking-[.14em] text-[#2896a4]">
@@ -250,12 +250,12 @@ export default function Technologies() {
               </div>
             </div>
 
-            <div className="mx-auto flex w-1/2 items-center justify-center border-x-[5px] border-b-[5px] border-[#080808] bg-[#e6b72e] px-2 py-1.5 sm:border-x-[7px] sm:border-b-[7px]">
+            <div className="mx-auto flex w-1/2 items-center justify-center text-[#080808] border-x-[5px] border-b-[5px] border-[#080808] bg-[#e6b72e] px-2 py-1.5 sm:border-x-[7px] sm:border-b-[7px]">
               <span className="text-[10px] font-black uppercase tracking-[.17em]">↓ SALIDA</span>
             </div>
 
             <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
-              <p className="text-[10px] font-bold text-black/55">Arrastrá o seleccioná una pieza.</p>
+              <p className="text-[10px] font-bold text-white/60">Arrastrá o seleccioná una pieza.</p>
               <div className="flex items-center gap-1">
                 {controls.map((control) => (
                   <button
@@ -264,12 +264,12 @@ export default function Technologies() {
                     aria-label={control.label}
                     disabled={!selectedPiece || won || !canMove(pieces, selectedPiece, control.dx, control.dy)}
                     onClick={() => { if (selectedPiece) move(selectedPiece.id, control.dx, control.dy); }}
-                    className="flex h-8 w-8 items-center justify-center border border-[#080808]/30 bg-[#f0e7d6] text-sm font-black transition-colors hover:bg-[#080808] hover:text-white disabled:cursor-not-allowed disabled:opacity-25"
+                    className="flex h-8 w-8 items-center justify-center border border-white/30 bg-[#f0e7d6] text-[#080808] text-sm font-black transition-colors hover:bg-[#080808] hover:text-white disabled:cursor-not-allowed disabled:opacity-25"
                   >
                     {control.symbol}
                   </button>
                 ))}
-                <button type="button" onClick={reset} className="ml-2 border-b border-black/35 py-1 text-[10px] font-black uppercase tracking-[.1em] hover:border-[#d44836] hover:text-[#d44836]">
+                <button type="button" onClick={reset} className="ml-2 border-b border-white/35 py-1 text-[10px] font-black uppercase tracking-[.1em] hover:border-[#d44836] hover:text-[#d44836]">
                   Reiniciar
                 </button>
               </div>
@@ -278,10 +278,10 @@ export default function Technologies() {
         </div>
 
         {/* Franja continua de tecnologías: dos copias para desplazamiento sin cortes. */}
-        <div className="mt-12 border-y border-black/15 py-3 sm:mt-16 sm:py-4">
+        <div className="mt-12 border-y border-white/15 py-3 sm:mt-16 sm:py-4">
           <div className="mb-3 flex items-center gap-3">
             <span className="h-[2px] w-5 bg-[#2896a4]" />
-            <p className="text-[10px] font-black uppercase tracking-[.2em] text-black/45">Stack tecnológico</p>
+            <p className="text-[10px] font-black uppercase tracking-[.2em] text-white/50">Stack tecnológico</p>
           </div>
           <div className="relative overflow-hidden" aria-label="Tecnologías utilizadas">
             <div className="tech-ticker-track flex w-max items-center">
@@ -291,7 +291,7 @@ export default function Technologies() {
                     <div key={technology.name} className="flex shrink-0 items-center gap-2.5 whitespace-nowrap">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img src={technology.icon} alt="" draggable={false} loading="lazy" className="h-6 w-6 object-contain sm:h-7 sm:w-7" />
-                      <span className="text-xs font-bold tracking-[-.02em] text-black/55 sm:text-sm">{technology.name}</span>
+                      <span className="text-xs font-bold tracking-[-.02em] text-white/60 sm:text-sm">{technology.name}</span>
                     </div>
                   ))}
                 </div>
