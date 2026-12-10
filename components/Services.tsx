@@ -128,7 +128,7 @@ export default function Services() {
         <div className="mt-12 flex justify-end">
           <a
             href="#contacto"
-            className="bauhaus-detach [--detach-color:#2896a4] group flex items-center gap-10 rounded-full bg-[#080808] px-7 py-4 text-sm font-bold text-white transition-all hover:-translate-y-1 hover:bg-[#2896a4]"
+            className="bauhaus-detach [--detach-color:#2896a4] [--detach-ink:#ffffff] group inline-flex items-center gap-8 rounded-full px-7 py-4 text-sm font-bold"
           >
             Consultar por un proyecto
             <span
