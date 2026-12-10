@@ -7,7 +7,7 @@ const qualities = [
   {
     number: "01",
     title: "Diseño",
-    image: "/Fotos/diseño.jpeg",
+    image: "/Fotos/estrategia.png",
     description: "Experiencias claras, atractivas y coherentes con la identidad de cada marca.",
     color: "#2896a4",
     eyebrow: "IDENTIDAD / EXPERIENCIA",
