@@ -56,53 +56,49 @@ export default function Services() {
           </p>
         </div>
 
-        <div className="mt-20 grid gap-5 lg:mt-28 lg:gap-6">
+        <div className="mt-20 border-t border-black/15 lg:mt-28">
           {services.map((service) => (
-            <div key={service.number} className="group relative pb-[7px] pr-[7px]">
-              {/* Sombra desplazada: mismo recorte que la franja y color de cada servicio. */}
+            <article
+              key={service.number}
+              className="group relative isolate grid min-h-[180px] items-center gap-5 overflow-hidden border-b border-black/15 px-6 py-9 text-white sm:px-8 lg:min-h-[195px] lg:grid-cols-[90px_1fr_0.8fr_50px] lg:gap-10 lg:px-10"
+            >
+              {/* Foto original: visible mientras no hay hover. */}
               <div
                 aria-hidden="true"
-                className="absolute inset-x-0 top-0 bottom-[7px] translate-x-[7px] translate-y-[7px] opacity-45 transition-transform duration-500 group-hover:translate-x-[9px] group-hover:translate-y-[9px]"
-                style={{
-                  backgroundColor: service.color,
-                  clipPath: "polygon(2.5% 0, 100% 0, 97.5% 100%, 0 100%)",
-                }}
+                className="pointer-events-none absolute inset-0 -z-30 bg-cover bg-center bg-no-repeat transition-transform duration-700 group-hover:scale-[1.025]"
+                style={{ backgroundImage: `url("${service.image}")` }}
+              />
+              {/* Oscurecimiento fijo para legibilidad sobre cualquier fotografía. */}
+              <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-20 bg-[#080808]/65" />
+
+              {/* Recuperamos el relleno original de izquierda a derecha. */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 -z-10 origin-left scale-x-0 transition-transform duration-[750ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100"
+                style={{ backgroundColor: service.color }}
               />
 
-              <article
-                className="relative isolate grid min-h-[175px] items-center gap-4 overflow-hidden bg-[#080808] px-8 py-7 text-white transition-transform duration-500 group-hover:-translate-y-1 sm:px-12 lg:min-h-[195px] lg:grid-cols-[64px_1fr_0.85fr_32px] lg:gap-8 lg:px-16"
-                style={{ clipPath: "polygon(2.5% 0, 100% 0, 97.5% 100%, 0 100%)" }}
+              <span
+                className="relative z-10 text-xs font-black text-white/85 transition-colors duration-300 group-hover:text-white"
               >
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0 -z-20 bg-cover bg-center bg-no-repeat opacity-85 transition-transform duration-700 group-hover:scale-[1.04]"
-                  style={{ backgroundImage: `url("${service.image}")` }}
-                />
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0 -z-10 bg-gradient-to-r from-[#080808]/90 via-[#080808]/70 to-[#080808]/75"
-                />
+                {service.number}
+              </span>
 
-                <span className="relative z-10 text-xs font-black" style={{ color: service.color }}>
-                  {service.number}
-                </span>
+              <h3 className="relative z-10 text-3xl font-black tracking-[-0.045em] md:text-4xl lg:text-5xl">
+                {service.title}
+              </h3>
 
-                <h3 className="relative z-10 text-3xl font-black tracking-[-0.045em] md:text-4xl lg:text-5xl">
-                  {service.title}
-                </h3>
+              <p className="relative z-10 max-w-lg text-sm leading-relaxed text-white/85 md:text-base">
+                {service.description}
+              </p>
 
-                <p className="relative z-10 max-w-lg text-sm leading-relaxed text-white/85 md:text-base">
-                  {service.description}
-                </p>
-
-                <span
-                  aria-hidden="true"
-                  className="relative z-10 hidden text-3xl transition-transform duration-300 group-hover:translate-x-1 group-hover:translate-y-1 lg:block"
-                >
-                  ↘
-                </span>
-              </article>
-            </div>
+              <span
+                aria-hidden="true"
+                className="relative z-10 hidden text-3xl transition-transform duration-300 group-hover:rotate-45 lg:block"
+              >
+                ↘
+              </span>
+            </article>
           ))}
         </div>
 
