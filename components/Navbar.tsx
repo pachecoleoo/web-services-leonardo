@@ -18,9 +18,12 @@ export default function Navbar() {
       <div className="mx-auto max-w-[1600px] overflow-visible rounded-[24px] border border-white/10 bg-[#080808]/95 shadow-[0_18px_50px_rgba(0,0,0,.22)] backdrop-blur-xl sm:rounded-[28px]">
         <div className="flex h-[76px] items-center justify-between gap-5 px-5 sm:px-8 lg:h-[88px] lg:px-11">
           <a href="#inicio" onClick={closeMenu} aria-label="Leonardo Web Services, ir al inicio" className="flex shrink-0 items-center">
-            <span className="whitespace-nowrap text-[26px] font-black leading-none tracking-[-.075em] text-white sm:text-[30px] lg:text-[33px]">
-              Leonardo<span className="text-[#ea743c]">.</span>
-            </span>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/Fotos/leonardo_recto_sinfondo.png"
+              alt=""
+              className="block h-auto w-[120px] object-contain object-left sm:w-[140px] lg:w-[155px]"
+            />
           </a>
 
           <nav aria-label="Navegación principal" className="hidden items-center gap-1 lg:flex xl:gap-3">
