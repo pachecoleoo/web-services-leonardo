@@ -235,7 +235,7 @@ export default function Technologies() {
                                 src={piece.icon}
                                 alt=""
                                 aria-hidden="true"
-                                className="mb-1.5 h-7 w-7 object-contain sm:h-8 sm:w-8"
+                                className="mb-1.5 h-7 w-7 object-contain grayscale sm:h-8 sm:w-8"
                               />
                             )}
                             <span className="max-w-full break-words px-1 text-[10px] font-black leading-tight tracking-[-.02em] sm:text-[11px]">{piece.title}</span>
