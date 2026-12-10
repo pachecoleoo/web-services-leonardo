@@ -47,7 +47,9 @@ export default function Projects() {
                   role="img"
                   aria-label={`Vista previa de la página web de ${project.title}`}
                 />
-                <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-black/75" />
+                {/* Una veladura negra uniforme integra visualmente las tres portadas. */}
+                <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-black/30 transition-colors duration-700 group-hover:bg-black/15" />
+                <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/65" />
                 <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] p-6 transition-transform duration-700 ease-out motion-reduce:transition-none group-hover:-translate-y-1 sm:p-10">
                   <span className="mb-4 inline-block rounded-full border border-white/30 bg-black/35 px-4 py-2 text-[10px] font-bold uppercase tracking-[.18em] text-white backdrop-blur-md">
                     {project.tag}
