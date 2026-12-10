@@ -1,7 +1,7 @@
 /**
  * Geometría Bauhaus de bajo contraste sobre el lienzo continuo.
- * Los motivos combinan cuadrados, escaleras diagonales, cuartos de círculo
- * y sombras desplazadas, sin introducir tarjetas ni cortes entre secciones.
+ * Motivos pequeños de cuadrados, escaleras, cuartos de círculo y arcos modulares.
+ * Sin redondeles gigantes ni fondos repetidos por sección.
  */
 const steps = [
   { x: 0, y: 0, color: "#d13439" },
@@ -68,15 +68,46 @@ function DiagonalPattern() {
   );
 }
 
+
+/** Cuartos de círculo y anillos segmentados, como los módulos del afiche de referencia. */
+function CurvedPattern() {
+  const palette = ["#2896a4", "#ea743c", "#e6b72e", "#d13439", "#627044"];
+  const cells = [
+    [0, 0, 0], [1, 0, 1], [2, 0, 2], [3, 0, 3],
+    [0, 1, 4], [1, 1, 2], [2, 1, 0], [3, 1, 1],
+    [0, 2, 3], [1, 2, 0], [2, 2, 4], [3, 2, 2],
+    [0, 3, 1], [1, 3, 3], [2, 3, 2], [3, 3, 0],
+  ];
+  return (
+    <svg viewBox="0 0 240 240" className="h-full w-full" fill="none" aria-hidden="true">
+      {cells.map(([x, y, tone], index) => {
+        const rotation = (index % 4) * 90;
+        const color = palette[tone];
+        return (
+          <g key={index} transform={`translate(${x * 60} ${y * 60}) rotate(${rotation} 30 30)`}>
+            {index % 5 === 0 ? (
+              <circle cx="30" cy="30" r="26" fill={color} />
+            ) : index % 3 === 0 ? (
+              <>
+                <path d="M0 60A60 60 0 0 1 60 0V60Z" fill={color} />
+                <path d="M21 60A39 39 0 0 1 60 21V60Z" fill="#090909" />
+              </>
+            ) : (
+              <>
+                <path d="M0 60A60 60 0 0 1 60 0V60Z" fill={color} />
+                <path d="M0 0A60 60 0 0 1 60 60H0Z" fill={palette[(tone + 2) % palette.length]} fillOpacity=".48" />
+              </>
+            )}
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
 export default function BackgroundOrnaments() {
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
-      {/* Arcos existentes: mantienen el ritmo curvo del fondo. */}
-      <div className="absolute -right-[155px] top-[16%] h-[360px] w-[360px] rounded-full border-[42px] border-[#2896a4]/[0.075] sm:-right-[185px] sm:h-[480px] sm:w-[480px] sm:border-[55px]" />
-      <div className="absolute -left-[155px] top-[34%] h-[340px] w-[340px] rounded-full border-[43px] border-[#ea743c]/[0.055] sm:-left-[205px] sm:h-[440px] sm:w-[440px] sm:border-[58px]" />
-      <div className="absolute -right-[140px] top-[62%] h-[300px] w-[300px] rotate-[-28deg] rounded-full border-[36px] border-l-transparent border-b-transparent border-[#2896a4]/[0.095] sm:-right-[190px] sm:h-[440px] sm:w-[440px] sm:border-[52px]" />
-      <div className="absolute -left-[155px] top-[87%] h-[320px] w-[320px] rounded-full border-[44px] border-[#d13439]/[0.06] sm:-left-[210px] sm:h-[450px] sm:w-[450px] sm:border-[60px]" />
-
       {/* Motivos editoriales pequeños. Colocados cerca de los márgenes. */}
       <div className="absolute -left-7 top-[24%] h-[160px] w-[160px] -rotate-6 opacity-[0.19] sm:left-[1.5%] sm:h-[195px] sm:w-[195px]">
         <SteppedPattern />
@@ -94,9 +125,16 @@ export default function BackgroundOrnaments() {
         <SteppedPattern />
       </div>
 
+      {/* Módulos curvos pequeños: arcos, cuartos de círculo y discos dentro de una grilla. */}
+      <div className="absolute -right-8 top-[18%] h-[165px] w-[165px] rotate-[8deg] opacity-[0.18] sm:right-[2%] sm:h-[210px] sm:w-[210px]">
+        <CurvedPattern />
+      </div>
+      <div className="absolute -left-10 top-[69%] h-[150px] w-[150px] -rotate-[9deg] opacity-[0.16] sm:left-[1%] sm:h-[185px] sm:w-[185px]">
+        <CurvedPattern />
+      </div>
+
       {/* Acentos lineales del diseño anterior. */}
       <div className="absolute right-[9%] top-[53%] h-[165px] w-px rotate-[16deg] bg-gradient-to-b from-transparent via-white/[0.10] to-transparent" />
-      <div className="absolute left-[10%] top-[73%] h-5 w-5 rounded-full border-[5px] border-[#ea743c]/20" />
       <div className="absolute left-[13%] top-[74%] h-px w-28 -rotate-[15deg] bg-white/[0.075]" />
     </div>
   );
