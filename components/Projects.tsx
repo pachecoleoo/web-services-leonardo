@@ -39,16 +39,16 @@ export default function Projects() {
         </div>
         <div className="grid gap-7 lg:grid-cols-2">
           {projects.map((project, index) => (
-            <article key={project.number} className={"group overflow-hidden border border-white/15 bg-[#131313] " + (index === 0 ? "lg:col-span-2" : "")}>
+            <article key={project.number} className={"group relative overflow-hidden border border-white/20 bg-[#101010] transition-[border-color,box-shadow] duration-500 hover:border-white/45 hover:shadow-[0_24px_70px_rgba(0,0,0,.22)] focus-within:border-white/45 " + (index === 0 ? "lg:col-span-2" : "")}>
               <div className={"relative isolate overflow-hidden bg-gradient-to-br " + project.gradient + (index === 0 ? " aspect-[16/10] sm:aspect-[2.35/1]" : " aspect-[16/11]")}>
                 <div
-                  className="absolute inset-0 bg-cover bg-top bg-no-repeat transition-transform duration-700 group-hover:scale-[1.025]"
+                  className="absolute inset-0 bg-cover bg-top bg-no-repeat transition-transform duration-[900ms] ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:transition-none group-hover:scale-[1.065]"
                   style={{ backgroundImage: `url("${project.image}")` }}
                   role="img"
                   aria-label={`Vista previa de la página web de ${project.title}`}
                 />
                 <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-black/75" />
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] p-6 sm:p-10">
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] p-6 transition-transform duration-700 ease-out motion-reduce:transition-none group-hover:-translate-y-1 sm:p-10">
                   <span className="mb-4 inline-block rounded-full border border-white/30 bg-black/35 px-4 py-2 text-[10px] font-bold uppercase tracking-[.18em] text-white backdrop-blur-md">
                     {project.tag}
                   </span>
@@ -61,16 +61,16 @@ export default function Projects() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`Abrir sitio web de ${project.title}`}
-                  className="absolute right-5 top-5 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-white/35 bg-black/40 text-xl text-white backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-white hover:bg-white hover:text-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:right-8 sm:top-8"
+                  className="absolute right-5 top-5 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-white/50 bg-[#080808]/75 text-xl text-white backdrop-blur-sm transition-[background-color,color,transform,border-color] duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:border-white group-hover:bg-white group-hover:text-[#080808] hover:bg-white hover:text-[#080808] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:right-8 sm:top-8"
                 >
                   ↗
                 </a>
-                <span className="absolute bottom-0 left-0 h-1 w-0 bg-[#ea743c] transition-[width] duration-700 group-hover:w-full" aria-hidden="true" />
+                <span aria-hidden="true" className="pointer-events-none absolute inset-4 border border-white/0 transition-[inset,border-color] duration-700 ease-out group-hover:inset-5 group-hover:border-white/30 sm:inset-6 sm:group-hover:inset-7" />
               </div>
-              <div className="grid gap-5 p-6 sm:p-9 lg:grid-cols-[1fr_.85fr] lg:gap-8">
+              <div className="grid gap-5 border-t border-white/20 p-6 transition-colors duration-500 group-hover:bg-[#161616] sm:p-9 lg:grid-cols-[1fr_.85fr] lg:gap-8">
                 <div>
                   <p className="mb-3 text-[10px] font-bold uppercase tracking-[.2em] text-[#2896a4]">{project.category}</p>
-                  <h3 className="text-3xl font-black tracking-[-.05em] sm:text-4xl">{project.title}</h3>
+                  <h3 className="text-3xl font-black tracking-[-.05em] transition-colors duration-500 group-hover:text-white sm:text-4xl">{project.title}</h3>
                 </div>
                 <div className="flex flex-col items-start gap-5">
                   <p className="text-sm leading-relaxed text-white/55 sm:text-base">{project.description}</p>
@@ -82,7 +82,6 @@ export default function Projects() {
             </article>
           ))}
         </div>
-        <p className="mt-7 text-xs text-white/40"></p>
       </div>
       <SectionNext href="#servicios" title="Servicios" number="03" light />
     </section>
