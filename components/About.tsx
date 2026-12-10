@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type KeyboardEvent } from "react";
+import { useState } from "react";
 import SectionNext from "./SectionNext";
 
 const qualities = [
@@ -18,7 +18,7 @@ const qualities = [
     description: "Ideas convertidas en productos reales: tecnología sólida, rendimiento y soluciones que funcionan.",
     color: "#d13439",
     eyebrow: "CÓDIGO / FUNCIONALIDAD",
-    images: ["/Fotos/desarrollo.png", "/Fotos/desarrollo.webp", "/Fotos/desarrollo.jpeg", "/Fotos/desarrollo.jpg", "/Fotos/desarrollo.JPG"],
+    images: ["/Fotos/programacion.png", "/Fotos/programacion.jpeg", "/Fotos/programacion.webp", "/Fotos/programacionfondo.png", "/Fotos/programacionChat.png", "/Fotos/desarrollo.png", "/Fotos/desarrollo.jpeg"],
   },
   {
     number: "03",
@@ -30,17 +30,14 @@ const qualities = [
   },
 ];
 
-/** Prueba formatos habituales: los mockups pueden estar guardados como PNG, WebP o JPEG. */
 function Mockup({ images, title }: { images: string[]; title: string }) {
   const [candidate, setCandidate] = useState(0);
+
   if (candidate >= images.length) {
     return (
-      <div className="flex h-full w-full items-center justify-center" aria-label={`Imagen de ${title} pendiente`}>
-        <div className="flex flex-col items-center gap-3 text-black/25">
-          <span className="text-[clamp(3rem,8vw,7rem)] font-black uppercase tracking-[-.09em]">{title}</span>
-          <span className="text-[10px] font-black uppercase tracking-[.2em]">Mockup por incorporar</span>
-        </div>
-      </div>
+      <span className="text-[11px] font-bold uppercase tracking-[.18em] text-black/25">
+        {title}
+      </span>
     );
   }
 
@@ -49,27 +46,15 @@ function Mockup({ images, title }: { images: string[]; title: string }) {
     <img
       src={images[candidate]}
       alt={`Mockup de ${title}`}
-      draggable={false}
       loading="lazy"
+      draggable={false}
       onError={() => setCandidate((i) => i + 1)}
-      className="h-full w-full select-none object-contain"
+      className="h-full w-full object-contain"
     />
   );
 }
 
 export default function About() {
-  const [active, setActive] = useState(0);
-  const touchX = useRef<number | null>(null);
-  const change = (next: number) => setActive((next + qualities.length) % qualities.length);
-  const previous = (active + qualities.length - 1) % qualities.length;
-  const next = (active + 1) % qualities.length;
-  const current = qualities[active];
-
-  const handleKeys = (event: KeyboardEvent<HTMLDivElement>) => {
-    if (event.key === "ArrowLeft") { event.preventDefault(); change(active - 1); }
-    if (event.key === "ArrowRight") { event.preventDefault(); change(active + 1); }
-  };
-
   return (
     <section id="sobre-mi" className="texture-paper overflow-hidden px-6 pt-24 text-[#080808] md:px-10 md:pt-32 lg:px-16 lg:pt-40">
       <div className="mx-auto w-full max-w-[1180px]">
@@ -98,86 +83,48 @@ export default function About() {
         </div>
       </div>
 
-      {/* Presentación editorial: sin tarjetas ni bordes alrededor de los mockups. */}
-      <div className="relative mx-auto mt-20 w-full max-w-[1450px] border-t border-black/15 pt-6 md:mt-28">
-        <div className="flex items-center justify-between gap-4">
-          <span className="text-[10px] font-black uppercase tracking-[.22em] text-black/45">LO QUE GUÍA CADA PROYECTO</span>
-          <span className="text-[11px] font-black tabular-nums tracking-[.2em] text-black/40">{current.number} <span className="text-black/25">/ 03</span></span>
+      <div className="mx-auto mt-16 w-full max-w-[1280px] md:mt-24">
+        <div className="flex items-center justify-between border-b border-black/15 pb-4">
+          <p className="text-[10px] font-black uppercase tracking-[.2em] text-black/45">
+            Tres pilares. Una misma visión.
+          </p>
+          <span className="text-[10px] font-bold tracking-[.12em] text-black/35">01 — 03</span>
         </div>
 
-        <div
-          role="region"
-          aria-label="Carrusel de diseño, desarrollo y estrategia"
-          aria-roledescription="carrusel"
-          tabIndex={0}
-          onKeyDown={handleKeys}
-          onTouchStart={(event) => { touchX.current = event.touches[0]?.clientX ?? null; }}
-          onTouchEnd={(event) => {
-            if (touchX.current === null) return;
-            const delta = event.changedTouches[0]?.clientX - touchX.current;
-            if (delta !== undefined && Math.abs(delta) > 50) change(active + (delta < 0 ? 1 : -1));
-            touchX.current = null;
-          }}
-          className="relative mt-5 h-[290px] outline-none sm:h-[420px] lg:h-[490px]"
-        >
-          {qualities.map((quality, index) => {
-            const side = index === active ? 0 : index === next ? 1 : -1;
-            const selected = side === 0;
-            return (
-              <button
-                key={quality.number}
-                type="button"
-                onClick={() => { if (!selected) change(index); }}
-                aria-label={selected ? `${quality.title}: elemento activo` : `Mostrar ${quality.title}`}
-                aria-current={selected ? "true" : undefined}
-                tabIndex={selected ? -1 : 0}
-                className="absolute left-1/2 top-0 h-full w-[min(88vw,800px)] appearance-none border-0 bg-transparent p-0 outline-offset-[-6px] transition-[transform,opacity,filter] duration-700 ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:transition-none sm:w-[min(76vw,800px)]"
-                style={{
-                  transform: `translateX(calc(-50% + ${side * 78}%)) scale(${selected ? 1 : .7})`,
-                  opacity: selected ? 1 : .23,
-                  filter: selected ? "none" : "saturate(.7) blur(1px)",
-                  zIndex: selected ? 20 : 10,
-                  cursor: selected ? "default" : "pointer",
-                }}
-              >
-                <Mockup images={quality.images} title={quality.title} />
-              </button>
-            );
-          })}
-        </div>
+        <div>
+          {qualities.map((quality) => (
+            <article
+              key={quality.number}
+              className="group relative grid items-center gap-5 border-b border-black/15 py-7 md:grid-cols-[58px_minmax(0,1fr)_minmax(0,1.05fr)] md:gap-8 md:py-9"
+            >
+              <span className="self-start pt-1 text-xs font-black md:self-center" style={{ color: quality.color }}>
+                {quality.number}
+              </span>
 
-        <div className="relative z-30 mx-auto mt-3 flex w-full max-w-[1080px] flex-col gap-6 border-t border-black/20 pt-6 sm:mt-0 sm:flex-row sm:items-end sm:justify-between sm:gap-10">
-          <div className="min-w-0 flex-1">
-            <div className="flex items-center gap-3">
-              <span className="text-xs font-black" style={{ color: current.color }}>{current.number}</span>
-              <span className="h-px w-9 bg-black/20" />
-              <span className="text-[10px] font-black uppercase tracking-[.17em] text-black/45">{current.eyebrow}</span>
-            </div>
-            <h3 aria-live="polite" className="mt-3 text-[clamp(2.6rem,5vw,5rem)] font-black leading-[.95] tracking-[-.065em]">{current.title}<span style={{ color: current.color }}>.</span></h3>
-            <p className="mt-4 max-w-xl text-sm leading-relaxed text-black/60 sm:text-base">{current.description}</p>
-          </div>
-          <div className="flex shrink-0 items-center justify-between gap-5 sm:justify-end">
-            <button type="button" onClick={() => change(previous)} aria-label={`Anterior: ${qualities[previous].title}`} className="flex h-12 w-12 items-center justify-center rounded-full border border-black/25 text-xl transition-colors hover:border-black hover:bg-[#080808] hover:text-white">←</button>
-            <div className="flex items-center gap-2.5">
-              {qualities.map((quality, index) => (
-                <button
-                  key={quality.number}
-                  type="button"
-                  onClick={() => change(index)}
-                  aria-label={`Ver ${quality.title}`}
-                  aria-current={active === index ? "true" : undefined}
-                  className={`h-[3px] transition-all duration-300 ${active === index ? "w-9" : "w-4 bg-black/20 hover:bg-black/45"}`}
-                  style={active === index ? { backgroundColor: quality.color } : undefined}
+              <div className="relative z-10 max-w-[480px]">
+                <p className="mb-3 text-[10px] font-bold uppercase tracking-[.17em] text-black/40">
+                  {quality.eyebrow}
+                </p>
+                <h3 className="text-[clamp(2.5rem,4vw,4.5rem)] font-black leading-[.92] tracking-[-.065em]">
+                  {quality.title}<span style={{ color: quality.color }}>.</span>
+                </h3>
+                <p className="mt-4 max-w-sm text-sm leading-relaxed text-black/55 md:text-base">
+                  {quality.description}
+                </p>
+              </div>
+
+              <div className="relative flex h-[170px] w-full items-center justify-center overflow-visible sm:h-[225px] md:h-[250px]">
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-x-[23%] bottom-[12%] h-16 rounded-full opacity-[.09] blur-[42px] transition-opacity duration-500 group-hover:opacity-[.17]"
+                  style={{ backgroundColor: quality.color }}
                 />
-              ))}
-            </div>
-            <button type="button" onClick={() => change(next)} aria-label={`Siguiente: ${qualities[next].title}`} className="flex h-12 w-12 items-center justify-center rounded-full border border-black/25 text-xl transition-colors hover:border-black hover:bg-[#080808] hover:text-white">→</button>
-          </div>
-        </div>
-        <div className="mx-auto mt-7 flex max-w-[1080px] justify-between border-t border-black/10 py-4 text-[10px] font-bold uppercase tracking-[.13em] text-black/35">
-          <button type="button" onClick={() => change(previous)} className="transition-colors hover:text-[#080808]">← {qualities[previous].title}</button>
-          <span className="hidden sm:inline">DESLIZÁ O EXPLORÁ</span>
-          <button type="button" onClick={() => change(next)} className="transition-colors hover:text-[#080808]">{qualities[next].title} →</button>
+                <div className="relative h-full w-full transition-transform duration-700 ease-out motion-reduce:transition-none group-hover:-translate-y-1.5">
+                  <Mockup images={quality.images} title={quality.title} />
+                </div>
+              </div>
+            </article>
+          ))}
         </div>
       </div>
       <SectionNext href="#proyectos" title="Trabajo seleccionado" number="02" />
