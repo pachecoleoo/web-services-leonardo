@@ -148,14 +148,23 @@ export default function Contact() {
               <p className="max-w-xs text-xs leading-relaxed text-white/40">
                 Tus datos se utilizarán únicamente para responder a tu consulta.
               </p>
-              <button
-                type="submit"
-                disabled={status === "sending"}
-                className="group inline-flex min-h-14 w-full items-center justify-between gap-10 rounded-full bg-[#ea743c] px-7 py-4 text-sm font-black uppercase tracking-[.08em] text-[#080808] transition-transform duration-300 hover:-translate-y-1 hover:bg-white disabled:cursor-wait disabled:opacity-60 sm:w-auto"
-              >
-                {status === "sending" ? "Enviando..." : "Enviar consulta"}
-                <span aria-hidden="true" className="text-xl transition-transform group-hover:translate-x-1">↗</span>
-              </button>
+              <div className="flex w-full shrink-0 justify-end sm:w-[340px]">
+                <button
+                  type="submit"
+                  disabled={status === "sending"}
+                  className="group relative inline-flex min-h-14 w-full items-center justify-between gap-7 overflow-hidden rounded-full bg-[#ea743c] px-7 py-4 text-sm font-black uppercase tracking-[.08em] text-[#080808] transition-[width,background-color,box-shadow] duration-500 ease-[cubic-bezier(.22,1,.36,1)] hover:bg-[#f38a4c] hover:shadow-[0_10px_30px_rgba(234,116,60,.18)] disabled:cursor-wait disabled:opacity-60 motion-reduce:transition-none sm:w-[260px] sm:hover:w-full"
+                >
+                  <span className="relative z-10 whitespace-nowrap">
+                    {status === "sending" ? "Enviando..." : "Enviar consulta"}
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="relative z-10 shrink-0 text-xl transition-transform duration-500 ease-out group-hover:translate-x-1.5 motion-reduce:transition-none"
+                  >
+                    ↗
+                  </span>
+                </button>
+              </div>
             </div>
             <p role="status" aria-live="polite" className={`mt-5 min-h-5 text-sm ${status === "sent" ? "text-[#65c3ce]" : "text-white/70"}`}>
               {feedback}
