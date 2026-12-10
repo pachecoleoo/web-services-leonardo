@@ -21,7 +21,7 @@ import SectionNext from "./SectionNext";
 
 export default function Projects() {
   return (
-    <section id="proyectos" className="texture-tech px-6 py-24 text-white sm:px-10 md:py-32 lg:px-16 lg:py-40">
+    <section id="proyectos" className=" px-6 py-24 text-white sm:px-10 md:py-32 lg:px-16 lg:py-40">
       <div className="mx-auto max-w-[1500px]">
         <div className="flex flex-wrap items-center justify-between gap-5 border-b border-white/20 pb-5">
           <div className="relative inline-flex items-center">
