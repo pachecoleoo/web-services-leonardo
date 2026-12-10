@@ -35,7 +35,7 @@ function Mockup({ images, title }: { images: string[]; title: string }) {
 
   if (candidate >= images.length) {
     return (
-      <span className="text-[11px] font-bold uppercase tracking-[.18em] text-black/25">
+      <span className="text-[11px] font-bold uppercase tracking-[.18em] text-white/30">
         {title}
       </span>
     );
@@ -84,7 +84,7 @@ function QualityRow({ quality, index }: { quality: (typeof qualities)[number]; i
   return (
     <article
       ref={rowRef}
-      className="group relative grid min-h-[265px] items-center gap-5 overflow-hidden border-b border-black/15 py-8 sm:min-h-[310px] md:min-h-[365px] md:grid-cols-[58px_minmax(0,1fr)_minmax(0,1.05fr)] md:gap-8 md:py-12"
+      className="group relative grid min-h-[265px] items-center gap-5 overflow-hidden border-b border-white/15 py-8 sm:min-h-[310px] md:min-h-[365px] md:grid-cols-[58px_minmax(0,1fr)_minmax(0,1.05fr)] md:gap-8 md:py-12"
     >
       <span
         className={`self-start pt-1 text-xs font-black transition-all duration-700 ease-out motion-reduce:transform-none motion-reduce:opacity-100 md:self-center ${visible ? "translate-y-0 opacity-100" : "translate-y-5 opacity-0"}`}
@@ -94,13 +94,13 @@ function QualityRow({ quality, index }: { quality: (typeof qualities)[number]; i
       </span>
 
       <div className={`relative z-10 max-w-[480px] transition-all duration-700 ease-out motion-reduce:transform-none motion-reduce:opacity-100 ${visible ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"}`}>
-        <p className="mb-3 text-[10px] font-bold uppercase tracking-[.17em] text-black/40">
+        <p className="mb-3 text-[10px] font-bold uppercase tracking-[.17em] text-white/45">
           {quality.eyebrow}
         </p>
         <h3 className="text-[clamp(2.5rem,4vw,4.5rem)] font-black leading-[.92] tracking-[-.065em]">
           {quality.title}<span style={{ color: quality.color }}>.</span>
         </h3>
-        <p className="mt-4 max-w-sm text-sm leading-relaxed text-black/55 md:text-base">
+        <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/65 md:text-base">
           {quality.description}
         </p>
       </div>
@@ -121,7 +121,7 @@ function QualityRow({ quality, index }: { quality: (typeof qualities)[number]; i
 
 export default function About() {
   return (
-    <section id="sobre-mi" className="texture-paper overflow-hidden px-6 pt-24 text-[#080808] md:px-10 md:pt-32 lg:px-16 lg:pt-40">
+    <section id="sobre-mi" className="texture-tech overflow-hidden px-6 pt-24 text-white" md:px-10 md:pt-32 lg:px-16 lg:pt-40">
       <div className="mx-auto w-full max-w-[1180px]">
         <div className="relative inline-flex items-center">
           <div aria-hidden="true" className="absolute inset-0 translate-x-[5px] translate-y-[5px] -skew-x-12 bg-[#ea743c]/35" />
@@ -149,11 +149,11 @@ export default function About() {
       </div>
 
       <div className="mx-auto mt-16 w-full max-w-[1280px] md:mt-24">
-        <div className="flex items-center justify-between border-b border-black/15 pb-4">
+        <div className="flex items-center justify-between border-b border-white/15 pb-4">
           <p className="text-[10px] font-black uppercase tracking-[.2em] text-black/45">
             Tres pilares. Una misma visión.
           </p>
-          <span className="text-[10px] font-bold tracking-[.12em] text-black/35">01 — 03</span>
+          <span className="text-[10px] font-bold tracking-[.12em] text-white/40">01 — 03</span>
         </div>
 
         <div>
