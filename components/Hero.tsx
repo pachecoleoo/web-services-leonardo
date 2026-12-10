@@ -9,7 +9,7 @@ export default function Hero() {
       <div className="pointer-events-none absolute -right-32 top-[18%] h-64 w-64 rounded-full border-[45px] border-[#2896a4]/50 blur-[1px] animate-float sm:h-[360px] sm:w-[360px] sm:border-[65px]" aria-hidden="true" />
       <div className="pointer-events-none absolute bottom-[14%] -left-20 h-44 w-44 rounded-full bg-[#d13439]/20 blur-[70px]" aria-hidden="true" />
 
-      <div className="mx-auto flex w-full max-w-[1600px] flex-1 flex-col justify-center px-6 pb-20 pt-40 sm:px-10 lg:px-16 lg:pt-48">
+      <div className="mx-auto flex w-full max-w-[1150px] flex-1 flex-col justify-center px-5 pb-20 pt-40 md:px-10 lg:px-16 lg:pt-48">
         <div className="animate-reveal flex flex-wrap items-center gap-3">
           <span className="inline-block h-2 w-2 rounded-full bg-[#2896a4] shadow-[0_0_20px_#2896a4]" />
           <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-white/70 sm:text-xs">Diseño · Desarrollo · Estrategia digital</p>
@@ -29,7 +29,7 @@ export default function Hero() {
         </div>
       </div>
 
-      <div className="mx-auto flex w-full max-w-[1600px] items-center justify-between border-t border-white/15 px-6 py-5 text-[10px] font-bold uppercase tracking-[.2em] text-white/45 sm:px-10 lg:px-16">
+      <div className="mx-auto flex w-full max-w-[1600px] items-center justify-between border-t border-white/15 px-5 py-5 text-[10px] font-bold uppercase tracking-[.2em] text-white/45 md:px-10 lg:px-16">
         <span>Leonardo Web Services © 2026</span>
         <a href="#sobre-mi" className="group flex items-center gap-3 text-white/70 transition-colors hover:text-white"><span>01 / Sobre mí</span><span className="flex h-9 w-9 items-center justify-center rounded-full border border-white/30 text-lg text-[#67c4cd] transition-all duration-300 group-hover:translate-y-1 group-hover:border-[#2896a4] group-hover:bg-[#2896a4] group-hover:text-white" aria-hidden="true">↓</span></a>
       </div>
