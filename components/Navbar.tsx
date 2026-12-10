@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 
 const navLinks = [
   { label: "Proyectos", href: "#proyectos", color: "#2896a4", ink: "#ffffff" },
@@ -49,7 +49,7 @@ export default function Navbar() {
                 />
                 <span
                   className="relative z-10 font-normal transition-[color,transform] duration-300 ease-out group-hover:-translate-x-[3px] group-hover:-translate-y-[3px] group-hover:font-semibold group-focus-visible:font-semibold"
-                  style={{ ["--hover-ink" as string]: link.ink }}
+                  style={{ "--hover-ink": link.ink } as CSSProperties}
                 >
                   <span className="group-hover:text-[var(--hover-ink)] group-focus-visible:text-[var(--hover-ink)]">
                     {link.label}
