@@ -138,9 +138,9 @@ export default function About() {
             {/* Logo horizontal original, sin fondo ni modificaciones gráficas. */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/Fotos/leonardo_recto_sinfondo.png"
+              src="/Fotos/leonardo_recto_nuevo.svg"
               alt=""
-              className="block h-auto w-full max-w-[850px] object-contain object-left"
+              className="block h-auto w-[min(90vw,850px)] max-w-full object-contain object-left"
             />
           </h2>
           <p className="mt-12 max-w-5xl text-2xl font-semibold leading-[1.15] tracking-[-0.035em] sm:text-3xl md:text-4xl lg:text-5xl">
