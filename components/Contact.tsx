@@ -47,7 +47,7 @@ export default function Contact() {
   return (
     <section
       id="contacto"
-      className="relative px-5 pb-14 pt-28 text-white md:px-10 md:pb-16 md:pt-36 lg:px-16 lg:pt-44"
+      className="relative px-5 pb-12 pt-16 text-white md:px-10 md:pb-14 md:pt-20 lg:px-16 lg:pt-24"
     >
       <div data-section-enter className="relative mx-auto w-full max-w-[1150px]">
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/20 pb-5">
