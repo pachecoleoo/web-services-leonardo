@@ -1,11 +1,12 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+
 const footerLinks = [
   { label: "Inicio", href: "#inicio" },
   { label: "Proyectos", href: "#proyectos" },
   { label: "Servicios", href: "#servicios" },
+  { label: "Proceso", href: "#proceso" },
   { label: "Sobre mí", href: "#sobre-mi" },
   { label: "Contacto", href: "#contacto" },
 ];
@@ -24,206 +25,83 @@ const socialLinks = [
 ];
 
 export default function Footer() {
-  const footerRef = useRef<HTMLElement>(null);
-  const [scrollProgress, setScrollProgress] = useState(0);
-
-  useEffect(() => {
-    let animationFrame = 0;
-
-    const updateProgress = () => {
-      if (!footerRef.current) return;
-
-      const footerTop = footerRef.current.offsetTop;
-      const viewportHeight = window.innerHeight;
-      const pageHeight = document.documentElement.scrollHeight;
-
-      // Empieza cuando el footer entra por abajo.
-      const animationStart = footerTop - viewportHeight;
-
-      // Termina cuando llegamos al final real de la página.
-      const animationEnd = pageHeight - viewportHeight;
-
-      const totalDistance = Math.max(animationEnd - animationStart, 1);
-      const currentDistance = window.scrollY - animationStart;
-
-      const progress = Math.min(
-        Math.max(currentDistance / totalDistance, 0),
-        1,
-      );
-
-      setScrollProgress(progress);
-    };
-
-    const handleScroll = () => {
-      cancelAnimationFrame(animationFrame);
-      animationFrame = requestAnimationFrame(updateProgress);
-    };
-
-    updateProgress();
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    window.addEventListener("resize", handleScroll);
-
-    return () => {
-      cancelAnimationFrame(animationFrame);
-      window.removeEventListener("scroll", handleScroll);
-      window.removeEventListener("resize", handleScroll);
-    };
-  }, []);
   return (
-    <footer
-      ref={footerRef}
-      className="relative overflow-hidden rounded-t-[1.25rem] px-5 pb-8 pt-20 text-white md:px-10 lg:px-16"
-    >
-      {/* Fondo animado por scroll */}
-      <div className="pointer-events-none absolute inset-0 overflow-hidden bg-black">
-        {/* Celeste */}
-        <div
-          className="absolute -left-[20%] -top-48 h-[520px] w-[65%] rounded-full bg-[#2896a4] blur-[90px] will-change-transform"
-          style={{
-            opacity: 0.18 + scrollProgress * 0.62,
-            transform: `
-        translate3d(
-          ${scrollProgress * 160}px,
-          ${scrollProgress * 150}px,
-          0
-        )
-        scale(${0.85 + scrollProgress * 0.5})
-      `,
-          }}
-        />
+    <footer className="relative px-3 pb-3 pt-16 text-white sm:px-6 sm:pb-5 lg:px-8">
+      {/* El lienzo global sigue visible alrededor: misma envolvente que el Navbar. */}
+      <div className="relative mx-auto max-w-[1600px] overflow-hidden rounded-[24px] border border-white/10 bg-[#080808]/95 shadow-[0_18px_50px_rgba(0,0,0,.22)] backdrop-blur-xl sm:rounded-[28px]">
+        {/* Resplandor contenido, sin crear un fondo nuevo para la página. */}
+        <div aria-hidden="true" className="pointer-events-none absolute -right-32 -top-48 h-72 w-72 rounded-full bg-[#2896a4]/[0.09] blur-[90px]" />
+        <div aria-hidden="true" className="pointer-events-none absolute -bottom-52 left-1/4 h-72 w-72 rounded-full bg-[#d13439]/[0.06] blur-[100px]" />
 
-        {/* Rojo */}
-        <div
-          className="absolute left-[20%] -top-56 h-[560px] w-[65%] rounded-full bg-[#d13439] blur-[100px] will-change-transform"
-          style={{
-            opacity: 0.15 + scrollProgress * 0.58,
-            transform: `
-        translate3d(
-          ${scrollProgress * 80}px,
-          ${scrollProgress * 190}px,
-          0
-        )
-        scale(${0.8 + scrollProgress * 0.55})
-      `,
-          }}
-        />
+        <div data-section-enter className="relative mx-auto w-full max-w-[1150px] px-5 pb-8 pt-12 md:px-10 md:pt-16 lg:px-0">
+          <div className="grid gap-12 pb-12 md:grid-cols-[1fr_auto] md:items-end">
+            <div>
+              <a
+                href="#inicio"
+                aria-label="Leonardo Web Services, volver al inicio"
+                className="inline-flex transition-opacity duration-300 hover:opacity-70"
+              >
+                <Image
+                  src="/logo-blanco.png"
+                  alt="Leonardo Web Services"
+                  width={130}
+                  height={100}
+                  className="h-auto w-24 object-contain md:w-28"
+                />
+              </a>
+              <p className="mt-6 max-w-md text-sm leading-7 text-white/60 md:text-base">
+                Diseño y desarrollo soluciones digitales que ayudan a marcas y
+                negocios a crecer.
+              </p>
+              <div className="mt-7 flex items-center gap-3">
+                {socialLinks.map((social) => (
+                  <a
+                    key={social.label}
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={social.label}
+                    className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-white/65 transition-all duration-300 hover:-translate-y-1 hover:border-white/50 hover:bg-white hover:text-black"
+                  >
+                    {social.icon}
+                  </a>
+                ))}
+              </div>
+            </div>
 
-        {/* Naranja */}
-        <div
-          className="absolute -right-[20%] -top-44 h-[500px] w-[60%] rounded-full bg-[#ea743c] blur-[90px] will-change-transform"
-          style={{
-            opacity: 0.16 + scrollProgress * 0.6,
-            transform: `
-        translate3d(
-          ${scrollProgress * -170}px,
-          ${scrollProgress * 130}px,
-          0
-        )
-        scale(${0.85 + scrollProgress * 0.45})
-      `,
-          }}
-        />
-
-        {/* Difuminado glass */}
-        <div className="absolute inset-0 backdrop-blur-[12px]" />
-
-        {/* El negro aparece solamente al final del recorrido */}
-        <div
-          className="absolute inset-0 bg-black will-change-[opacity]"
-          style={{
-            opacity: Math.min(Math.max((scrollProgress - 0.72) / 0.28, 0), 1),
-          }}
-        />
-
-        {/* Oscurecimiento progresivo hacia abajo */}
-        <div className="absolute inset-0 bg-gradient-to-b from-black/5 via-black/25 to-black/90" />
-
-        {/* Reflejo superior */}
-        <div
-          className="absolute inset-x-[10%] top-0 h-px bg-gradient-to-r from-transparent via-white/50 to-transparent"
-          style={{
-            opacity: 0.25 + scrollProgress * 0.75,
-          }}
-        />
-      </div>
-      <div data-section-enter className="relative z-10 mx-auto w-full max-w-[1150px]">
-        <div className="grid gap-14 pb-16 md:grid-cols-[1fr_auto] md:items-end">
-          {/* Marca */}
-          <div>
-            <a
-              href="#inicio"
-              aria-label="Volver al inicio"
-              className="inline-flex transition-opacity duration-300 hover:opacity-70"
+            <nav
+              aria-label="Navegación del pie de página"
+              className="grid grid-cols-2 gap-x-9 gap-y-5 sm:grid-cols-3 md:grid-cols-2"
             >
-              <Image
-                src="/logo-blanco.png"
-                alt="Leonardo Web Services"
-                width={130}
-                height={100}
-                className="h-auto w-24 object-contain md:w-28"
-              />
-            </a>
-
-            <p className="mt-7 max-w-md text-sm leading-7 text-white/60 md:text-base">
-              Diseño y desarrollo soluciones digitales que ayudan a marcas y
-              negocios a crecer.
-            </p>
-
-            {/* Redes sociales */}
-            <div className="mt-8 flex items-center gap-3">
-              {socialLinks.map((social) => (
+              {footerLinks.map((link) => (
                 <a
-                  key={social.label}
-                  href={social.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={social.label}
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-black/15 text-white/65 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-white/40 hover:bg-white hover:text-black"
+                  key={link.href}
+                  href={link.href}
+                  className="group flex items-center gap-2 text-[11px] font-medium tracking-[-.01em] text-white/65 transition-colors duration-300 hover:text-white"
                 >
-                  {social.icon}
+                  <span className="h-px w-0 bg-[#2896a4] transition-all duration-300 group-hover:w-3" />
+                  {link.label}
                 </a>
               ))}
-            </div>
+            </nav>
           </div>
 
-          {/* Navegación */}
-          <nav
-            aria-label="Navegación del pie de página"
-            className="grid grid-cols-2 gap-x-12 gap-y-5 sm:grid-cols-3 md:grid-cols-2"
-          >
-            {footerLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="group flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-white/55 transition-colors duration-300 hover:text-white"
-              >
-                <span className="h-px w-0 bg-white transition-all duration-300 group-hover:w-4" />
+          <div className="h-px bg-white/10" />
 
-                {link.label}
-              </a>
-            ))}
-          </nav>
-        </div>
-
-        {/* Separador */}
-        <div className="h-px bg-white/10" />
-
-        {/* Cierre */}
-        <div className="flex flex-col gap-5 pt-7 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-[9px] font-medium uppercase tracking-[0.18em] text-white/30 sm:text-[10px]">
-            © {new Date().getFullYear()} Leonardo Web Services
-          </p>
-
-          <a
-            href="#inicio"
-            className="group flex w-fit items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-white/35 transition-colors hover:text-white"
-          >
-            Volver arriba
-            <span className="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 transition-all duration-300 group-hover:-translate-y-1 group-hover:bg-white group-hover:text-black">
-              ↑
-            </span>
-          </a>
+          <div className="flex flex-col gap-5 pt-6 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-[10px] font-medium tracking-[.06em] text-white/35">
+              © {new Date().getFullYear()} Leonardo Web Services
+            </p>
+            <a
+              href="#inicio"
+              className="group inline-flex w-fit items-center gap-3 text-[11px] font-medium text-white/55 transition-colors hover:text-white"
+            >
+              Volver arriba
+              <span className="flex h-9 w-9 items-center justify-center rounded-full border border-white/25 transition-all duration-300 group-hover:-translate-y-1 group-hover:bg-white group-hover:text-black">
+                ↑
+              </span>
+            </a>
+          </div>
         </div>
       </div>
     </footer>
