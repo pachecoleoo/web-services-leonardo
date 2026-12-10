@@ -16,7 +16,7 @@ export default function Navbar() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 text-white sm:px-6 sm:pt-5 lg:px-8">
-      <div className="mx-auto max-w-[1600px] overflow-hidden rounded-[24px] border border-white/10 bg-[#080808]/95 shadow-[0_18px_50px_rgba(0,0,0,.22)] backdrop-blur-xl sm:rounded-[28px]">
+      <div className="mx-auto max-w-[1600px] overflow-visible rounded-[24px] border border-white/10 bg-[#080808]/95 shadow-[0_18px_50px_rgba(0,0,0,.22)] backdrop-blur-xl sm:rounded-[28px]">
         <div className="flex h-[76px] items-center justify-between gap-5 px-5 sm:px-8 lg:h-[88px] lg:px-11">
           <a href="#inicio" onClick={closeMenu} aria-label="Leonardo Web Services, ir al inicio" className="flex shrink-0 items-center">
             <Image
