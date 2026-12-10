@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useState, type CSSProperties } from "react";
 
 const navLinks = [
@@ -19,14 +18,9 @@ export default function Navbar() {
       <div className="mx-auto max-w-[1600px] overflow-visible rounded-[24px] border border-white/10 bg-[#080808]/95 shadow-[0_18px_50px_rgba(0,0,0,.22)] backdrop-blur-xl sm:rounded-[28px]">
         <div className="flex h-[76px] items-center justify-between gap-5 px-5 sm:px-8 lg:h-[88px] lg:px-11">
           <a href="#inicio" onClick={closeMenu} aria-label="Leonardo Web Services, ir al inicio" className="flex shrink-0 items-center">
-            <Image
-              src="/logo-blanco.png"
-              alt="Leonardo Web Services"
-              width={180}
-              height={72}
-              priority
-              className="h-auto w-[132px] object-contain object-left sm:w-[150px] lg:w-[164px]"
-            />
+            <span className="whitespace-nowrap text-[26px] font-black leading-none tracking-[-.075em] text-white sm:text-[30px] lg:text-[33px]">
+              Leonardo<span className="text-[#ea743c]">.</span>
+            </span>
           </a>
 
           <nav aria-label="Navegación principal" className="hidden items-center gap-1 lg:flex xl:gap-3">
