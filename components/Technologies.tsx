@@ -11,7 +11,6 @@ type Piece = {
   y: number;
   w: number;
   h: number;
-  color: string;
 };
 
 const iconBase = "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/";
@@ -29,17 +28,22 @@ const tickerTechnologies = [
   { name: "Vercel", icon: iconBase + "vercel/vercel-original.svg" },
 ];
 
+// El tablero usa exclusivamente crema y negro. El amarillo identifica la idea y la salida.
+const BLACK_PIECES = new Set(["ts", "mongo", "git"]);
+const tileBackground = (id: string) =>
+  id === "idea" ? "#e6b72e" : BLACK_PIECES.has(id) ? "#111111" : "#efe8d9";
+
 const initialPieces: Piece[] = [
-  { id: "idea", title: "LA IDEA", x: 1, y: 0, w: 2, h: 2, color: "#e6b72e" },
-  { id: "react", title: "React", icon: iconBase + "react/react-original.svg", x: 0, y: 0, w: 1, h: 2, color: "#efe8d9" },
-  { id: "ts", title: "TypeScript", icon: iconBase + "typescript/typescript-original.svg", x: 3, y: 0, w: 1, h: 2, color: "#111111" },
-  { id: "js", title: "JavaScript", icon: iconBase + "javascript/javascript-original.svg", x: 0, y: 2, w: 1, h: 2, color: "#efe8d9" },
-  { id: "tailwind", title: "Tailwind", icon: iconBase + "tailwindcss/tailwindcss-original.svg", x: 3, y: 2, w: 1, h: 2, color: "#efe8d9" },
-  { id: "node", title: "Node.js", icon: iconBase + "nodejs/nodejs-original.svg", x: 1, y: 2, w: 2, h: 1, color: "#efe8d9" },
-  { id: "mongo", title: "MongoDB", icon: iconBase + "mongodb/mongodb-original.svg", x: 1, y: 3, w: 1, h: 1, color: "#111111" },
-  { id: "postgres", title: "PostgreSQL", icon: iconBase + "postgresql/postgresql-original.svg", x: 2, y: 3, w: 1, h: 1, color: "#efe8d9" },
-  { id: "git", title: "Git", icon: iconBase + "git/git-original.svg", x: 0, y: 4, w: 1, h: 1, color: "#111111" },
-  { id: "vercel", title: "Vercel", icon: iconBase + "vercel/vercel-original.svg", x: 3, y: 4, w: 1, h: 1, color: "#efe8d9" },
+  { id: "idea", title: "LA IDEA", x: 1, y: 0, w: 2, h: 2 },
+  { id: "react", title: "React", icon: iconBase + "react/react-original.svg", x: 0, y: 0, w: 1, h: 2 },
+  { id: "ts", title: "TypeScript", icon: iconBase + "typescript/typescript-original.svg", x: 3, y: 0, w: 1, h: 2 },
+  { id: "js", title: "JavaScript", icon: iconBase + "javascript/javascript-original.svg", x: 0, y: 2, w: 1, h: 2 },
+  { id: "tailwind", title: "Tailwind", icon: iconBase + "tailwindcss/tailwindcss-original.svg", x: 3, y: 2, w: 1, h: 2 },
+  { id: "node", title: "Node.js", icon: iconBase + "nodejs/nodejs-original.svg", x: 1, y: 2, w: 2, h: 1 },
+  { id: "mongo", title: "MongoDB", icon: iconBase + "mongodb/mongodb-original.svg", x: 1, y: 3, w: 1, h: 1 },
+  { id: "postgres", title: "PostgreSQL", icon: iconBase + "postgresql/postgresql-original.svg", x: 2, y: 3, w: 1, h: 1 },
+  { id: "git", title: "Git", icon: iconBase + "git/git-original.svg", x: 0, y: 4, w: 1, h: 1 },
+  { id: "vercel", title: "Vercel", icon: iconBase + "vercel/vercel-original.svg", x: 3, y: 4, w: 1, h: 1 },
 ];
 
 function canMove(pieces: Piece[], piece: Piece, dx: number, dy: number) {
@@ -213,7 +217,7 @@ export default function Technologies() {
                     >
                       <span
                         className={"relative flex h-full w-full flex-col items-center justify-center overflow-hidden px-0.5 text-center transition-shadow " + (active ? "ring-[3px] ring-inset ring-[#080808]/55" : "")}
-                        style={{ backgroundColor: piece.color, color: piece.color === "#111111" ? "#efe8d9" : "#111111" }}
+                        style={{ backgroundColor: tileBackground(piece.id), color: BLACK_PIECES.has(piece.id) ? "#efe8d9" : "#111111" }}
                       >
                         {piece.id === "idea" ? (
                           <>
