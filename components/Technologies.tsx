@@ -56,19 +56,20 @@ function canMove(pieces: Piece[], piece: Piece, dx: number, dy: number) {
   );
 }
 
-/* Composición de líneas ortogonales, bloques y vacíos inspirada en afiches Bauhaus. */
+/* Paleta y retícula del afiche: marfil + negro, ángulos rectos y espacios vacíos. */
 function BauhausIdeaArtwork() {
   return (
-    <svg aria-hidden="true" viewBox="0 0 240 240" preserveAspectRatio="xMidYMid slice" className="pointer-events-none absolute inset-0 h-full w-full">
+    <svg aria-hidden="true" viewBox="0 0 240 240" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 h-full w-full">
       <rect width="240" height="240" fill="#efe8d9" />
-      <path d="M15 15H105V56H58V119H15Z" fill="#080808" />
-      <path d="M116 15H225V56H166V106H116Z" fill="#080808" />
-      <path d="M15 132H57V225H15Z" fill="#080808" />
-      <path d="M175 130H225V225H175Z" fill="#080808" />
-      <path d="M72 74H165V118H119V162H72Z" fill="#e6b72e" />
-      <path d="M72 175H162V225H118V202H72Z" fill="#080808" />
-      <path d="M58 15V118H15M175 56V130H225M57 225V132H116V175H175" fill="none" stroke="#080808" strokeWidth="5" />
-      <rect x="188" y="70" width="23" height="23" fill="#e6b72e" />
+      {/* Trazos ortogonales alrededor del centro, siguiendo la composición del póster. */}
+      <path d="M0 0H82V39H39V82H0Z" fill="#111111" />
+      <path d="M158 0H240V39H201V80H158Z" fill="#111111" />
+      <path d="M0 158H40V202H82V240H0Z" fill="#111111" />
+      <path d="M200 158H240V240H158V201H200Z" fill="#111111" />
+      <rect x="53" y="52" width="32" height="32" fill="#111111" />
+      <rect x="157" y="53" width="29" height="29" fill="#111111" />
+      <path d="M49 0V49H0M192 0V48H240M0 191H49V240M240 192H192V240" fill="none" stroke="#111111" strokeWidth="4" />
+      <path d="M100 20H140V42H100ZM101 198H139V220H101Z" fill="#111111" />
     </svg>
   );
 }
@@ -77,9 +78,10 @@ function BauhausExitArtwork() {
   return (
     <svg aria-hidden="true" viewBox="0 0 240 38" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 h-full w-full">
       <rect width="240" height="38" fill="#efe8d9" />
-      <path d="M0 0H40V14H18V38H0ZM200 0H240V38H221V16H200Z" fill="#080808" />
-      <path d="M45 0V38H69V23H89V0ZM151 0H173V15H195V38H151Z" fill="#e6b72e" />
-      <path d="M45 38V20H75M197 0V20H172" fill="none" stroke="#080808" strokeWidth="3" />
+      <path d="M0 0H45V14H19V38H0ZM195 0H240V38H221V14H195Z" fill="#111111" />
+      <rect x="49" y="0" width="19" height="13" fill="#111111" />
+      <rect x="172" y="25" width="19" height="13" fill="#111111" />
+      <path d="M69 38V26H91M171 0V12H149" stroke="#111111" strokeWidth="3" fill="none" />
     </svg>
   );
 }
@@ -247,7 +249,7 @@ export default function Technologies() {
                         {piece.id === "idea" ? (
                           <>
                             <BauhausIdeaArtwork />
-                            <span className="relative z-10 flex flex-col items-center border-[3px] border-[#080808] bg-[#efe8d9] px-5 py-3 shadow-[6px_6px_0_#080808] sm:px-7 sm:py-4">
+                            <span className="relative z-10 flex flex-col items-center text-[#111111]">
                               <span className="mb-1 scale-[.8] sm:scale-90"><Lightbulb lit={won} /></span>
                               <span className="whitespace-nowrap text-[10px] font-black uppercase tracking-[.14em] sm:text-xs">
                                 {won ? "SOLUCIÓN" : "LA IDEA"}
@@ -283,7 +285,7 @@ export default function Technologies() {
 
             <div className="relative mx-auto flex w-1/2 min-h-9 items-center justify-center overflow-hidden border-x-[5px] border-b-[5px] border-[#080808] text-[#080808] sm:border-x-[7px] sm:border-b-[7px]">
               <BauhausExitArtwork />
-              <span className="relative z-10 border-x-[3px] border-[#080808] bg-[#e6b72e] px-4 py-1 text-[10px] font-black uppercase tracking-[.17em]">↓ SALIDA</span>
+              <span className="relative z-10 bg-[#efe8d9] px-3 py-1 text-[10px] font-black uppercase tracking-[.17em]">↓ SALIDA</span>
             </div>
 
             <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
