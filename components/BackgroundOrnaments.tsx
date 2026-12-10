@@ -4,16 +4,35 @@
  * Esta capa es decorativa y no bloquea las interacciones de la web.
  */
 
-function LinkedDiscs() {
+function SteppedBauhaus() {
+  const steps = [
+    { x: 10, y: 14, color: "#e6b72e" },
+    { x: 45, y: 49, color: "#e6b72e" },
+    { x: 80, y: 84, color: "#e6b72e" },
+    { x: 92, y: 14, color: "#2896a4" },
+    { x: 127, y: 49, color: "#2896a4" },
+    { x: 162, y: 84, color: "#2896a4" },
+    { x: 92, y: 116, color: "#d13439" },
+    { x: 127, y: 151, color: "#d13439" },
+    { x: 162, y: 186, color: "#d13439" },
+  ];
+
   return (
-    <svg viewBox="0 0 240 260" className="h-full w-full" fill="none" aria-hidden="true">
-      <path
-        d="M84 28 A43 43 0 1 1 84 114 C119 128 119 133 84 147 A43 43 0 1 1 84 233 C49 218 49 178 84 147 C119 133 119 128 84 114 C49 96 49 51 84 28Z"
-        fill="#2896a4"
-      />
-      <circle cx="175" cy="62" r="26" fill="#ea743c" />
-      <path d="M175 93 V198 M175 198 H224" stroke="#e9e7df" strokeOpacity=".5" strokeWidth="1.4" />
-      <rect x="204" y="177" width="20" height="20" fill="#e6b72e" />
+    <svg viewBox="0 0 220 235" className="h-full w-full" fill="none" aria-hidden="true">
+      {steps.map(({ x, y, color }, i) => (
+        <g key={i}>
+          {/* Escalón de sombra hacia abajo a la derecha. */}
+          <path
+            d={`M${x + 5} ${y + 12} H${x + 44} V${y + 51} H${x + 17} L${x + 5} ${y + 39} Z`}
+            fill="#303030"
+          />
+          <path
+            d={`M${x + 5} ${y + 39} L${x + 17} ${y + 51} H${x + 44} L${x + 32} ${y + 39} Z`}
+            fill="#171717"
+          />
+          <rect x={x} y={y} width="39" height="39" fill={color} />
+        </g>
+      ))}
     </svg>
   );
 }
@@ -72,9 +91,9 @@ function FloatingGeometry() {
 export default function BackgroundOrnaments() {
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
-      {/* Un par de figuras conectadas. Sin grandes arcos ni mosaicos. */}
-      <div className="absolute -right-7 top-[15%] h-[155px] w-[144px] rotate-[11deg] opacity-[0.19] sm:right-[3%] sm:h-[220px] sm:w-[205px]">
-        <LinkedDiscs />
+      {/* Primer ornamento: cuadrados escalonados Bauhaus, como la referencia. */}
+      <div className="absolute -right-5 top-[15%] h-[160px] w-[150px] rotate-[4deg] opacity-[0.23] sm:right-[3%] sm:h-[230px] sm:w-[220px]">
+        <SteppedBauhaus />
       </div>
 
       {/* Pieza suelta que ya funcionaba: cuadrado con sombra desplazada. */}
