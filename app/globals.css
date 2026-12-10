@@ -89,7 +89,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
   transition: background-color 420ms ease, border-color 420ms ease, box-shadow 420ms ease;
 }
 .bauhaus-detach:is(:hover,:focus-visible):not(:disabled) {
-  background-color: #242424;
+  background-color: #080808;
   border-color: rgba(255,255,255,.52);
   box-shadow: 0 0 22px rgba(255,255,255,.045);
 }
