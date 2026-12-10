@@ -74,8 +74,8 @@ export default function Services() {
               {/* Recuperamos el relleno original de izquierda a derecha. */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 -z-10 origin-left scale-x-0 transition-transform duration-[750ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100"
-                style={{ backgroundColor: service.color }}
+                className="pointer-events-none absolute inset-0 -z-10 origin-left scale-x-0 opacity-80 transition-transform duration-[750ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100"
+                style={{ backgroundImage: `linear-gradient(90deg, ${service.color}ed 0%, ${service.color}b8 62%, ${service.color}86 100%)` }}
               />
 
               <span
