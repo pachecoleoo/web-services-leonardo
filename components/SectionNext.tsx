@@ -5,7 +5,7 @@ type SectionNextProps = {
   light?: boolean;
 };
 
-export default function SectionNext({ href, title, light = false }: SectionNextProps) {
+export default function SectionNext({ href, title, light = true }: SectionNextProps) {
   return (
     <div className="mx-auto mt-8 flex w-full max-w-[1500px] justify-center pb-5 md:mt-12 md:pb-2">
       <a
