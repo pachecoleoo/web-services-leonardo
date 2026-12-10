@@ -152,7 +152,7 @@ export default function Contact() {
                 <button
                   type="submit"
                   disabled={status === "sending"}
-                  className="bauhaus-detach group relative inline-flex min-h-14 w-full items-center justify-between gap-7 rounded-full bg-[#ea743c] px-7 py-4 text-sm font-black uppercase tracking-[.08em] text-[#080808] transition-[background-color,box-shadow] duration-500 hover:bg-[#f38a4c] hover:shadow-[0_10px_30px_rgba(234,116,60,.18)] disabled:cursor-wait disabled:opacity-60 motion-reduce:transition-none sm:w-[260px]"
+                  className="bauhaus-detach [--detach-color:#ea743c] [--detach-ink:#080808] group relative inline-flex min-h-14 w-full items-center justify-between gap-4 rounded-full px-6 py-4 text-xs font-black uppercase tracking-[.06em] disabled:cursor-wait disabled:opacity-60 sm:w-[280px] sm:text-sm"
                 >
                   <span className="relative z-10 whitespace-nowrap">
                     {status === "sending" ? "Enviando..." : "Enviar consulta"}
