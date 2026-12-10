@@ -152,7 +152,7 @@ export default function Contact() {
                 <button
                   type="submit"
                   disabled={status === "sending"}
-                  className="group relative inline-flex min-h-14 w-full items-center justify-between gap-7 overflow-hidden rounded-full bg-[#ea743c] px-7 py-4 text-sm font-black uppercase tracking-[.08em] text-[#080808] transition-[width,background-color,box-shadow] duration-500 ease-[cubic-bezier(.22,1,.36,1)] hover:bg-[#f38a4c] hover:shadow-[0_10px_30px_rgba(234,116,60,.18)] disabled:cursor-wait disabled:opacity-60 motion-reduce:transition-none sm:w-[260px] sm:hover:w-full"
+                  className="bauhaus-detach group relative inline-flex min-h-14 w-full items-center justify-between gap-7 rounded-full bg-[#ea743c] px-7 py-4 text-sm font-black uppercase tracking-[.08em] text-[#080808] transition-[background-color,box-shadow] duration-500 hover:bg-[#f38a4c] hover:shadow-[0_10px_30px_rgba(234,116,60,.18)] disabled:cursor-wait disabled:opacity-60 motion-reduce:transition-none sm:w-[260px]"
                 >
                   <span className="relative z-10 whitespace-nowrap">
                     {status === "sending" ? "Enviando..." : "Enviar consulta"}
