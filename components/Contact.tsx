@@ -1,9 +1,9 @@
 export default function Contact() {
   return (
-    <section id="contacto" className="relative isolate overflow-hidden  px-6 py-28 text-white sm:px-10 md:py-36 lg:px-16 lg:py-44">
+    <section id="contacto" className="relative isolate overflow-hidden px-5 py-28 text-white md:px-10 md:py-36 lg:px-16 lg:py-44">
       <div className="pointer-events-none absolute -right-32 -top-36 h-[400px] w-[400px] rounded-full border-[70px] border-[#2896a4]/15 sm:h-[580px] sm:w-[580px]" aria-hidden="true" />
       <div className="pointer-events-none absolute -bottom-32 -left-16 h-72 w-72 rounded-full bg-[#d13439]/15 blur-[75px]" aria-hidden="true" />
-      <div className="relative mx-auto max-w-[1500px]">
+      <div data-section-enter className="relative mx-auto w-full max-w-[1150px]">
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/35 pb-5 text-[11px] font-black uppercase tracking-[.2em]">
           <div className="relative inline-flex items-center">
             <div aria-hidden="true" className="absolute inset-0 translate-x-[5px] translate-y-[5px] -skew-x-12 bg-[#ea743c]/35" />
