@@ -284,8 +284,6 @@ export default function Technologies() {
             <p className="text-[10px] font-black uppercase tracking-[.2em] text-black/45">Stack tecnológico</p>
           </div>
           <div className="relative overflow-hidden" aria-label="Tecnologías utilizadas">
-            <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-9 bg-gradient-to-r from-[#ebe8e1] to-transparent sm:w-16" />
-            <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-9 bg-gradient-to-l from-[#ebe8e1] to-transparent sm:w-16" />
             <div className="tech-ticker-track flex w-max items-center">
               {[0, 1].map((copy) => (
                 <div key={copy} className="flex shrink-0 items-center gap-8 pr-8 sm:gap-12 sm:pr-12" aria-hidden={copy === 1}>
