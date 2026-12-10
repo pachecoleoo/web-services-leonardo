@@ -76,73 +76,55 @@ a, button { -webkit-tap-highlight-color: transparent; }
   }
 }
 
-/* CTA Bauhaus: aro gris a la izquierda, recorrido hacia la derecha y
-   llenado progresivo del fondo con el color propio del botón. */
+/* Bauhaus: órbita exterior. El botón mantiene su color y su forma.
+   La esfera gris parte FUERA del lado izquierdo y cruza hasta el derecho. */
 .bauhaus-detach {
   position: relative;
   isolation: isolate;
-  overflow: hidden;
+  overflow: visible;
   --detach-color: #2896a4;
-  --detach-ink: #ffffff;
-  background-color: #171717;
+  background: #171717;
   color: #f3f2ee;
   border: 1px solid rgba(255,255,255,.34);
-  padding-left: 44px;
-  transition: color 520ms ease, border-color 520ms ease;
+  transition: border-color 250ms ease;
 }
-/* Fondo de color que sigue a la bolita desde la izquierda. */
-.bauhaus-detach::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background: var(--detach-color);
-  border-radius: inherit;
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform 760ms cubic-bezier(.22,1,.36,1);
-}
-/* Aro gris, sin relleno, estacionado en el extremo izquierdo. */
+
+/* Solo un círculo, ningún relleno que se extienda por el botón. */
+.bauhaus-detach::before { content: none; }
 .bauhaus-detach::after {
   content: "";
   position: absolute;
-  top: 50%;
-  left: 13px;
-  z-index: 1;
-  width: 18px;
-  height: 18px;
-  border: 2px solid #a4a4a4;
-  border-radius: 50%;
-  background: transparent;
   pointer-events: none;
+  z-index: 2;
+  top: 50%;
+  left: -30px;
+  width: 19px;
+  height: 19px;
+  border: 2px solid #969696;
+  background: transparent;
+  border-radius: 50%;
   transform: translate3d(0,-50%,0);
   transition:
-    left 760ms cubic-bezier(.22,1,.36,1),
-    border-color 360ms ease,
-    background-color 360ms ease,
-    transform 760ms cubic-bezier(.22,1,.36,1);
-}
-.bauhaus-detach:is(:hover,:focus-visible):not(:disabled) {
-  color: var(--detach-ink);
-  border-color: var(--detach-color);
-}
-.bauhaus-detach:is(:hover,:focus-visible):not(:disabled)::before {
-  transform: scaleX(1);
+    left 820ms cubic-bezier(.22,1,.36,1),
+    border-color 400ms ease,
+    background-color 400ms ease,
+    box-shadow 400ms ease;
 }
 .bauhaus-detach:is(:hover,:focus-visible):not(:disabled)::after {
-  left: calc(100% - 31px);
-  background-color: var(--detach-ink);
-  border-color: var(--detach-ink);
-  transform: translate3d(0,-50%,0) scale(.72);
+  left: calc(100% + 11px);
+  border-color: var(--detach-color);
+  background-color: var(--detach-color);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--detach-color) 30%, transparent);
 }
-.bauhaus-detach > * { position: relative; z-index: 2; }
+.bauhaus-detach:disabled::after {
+  border-color: #777;
+  background: transparent;
+  box-shadow: none;
+}
 @media (hover: none) {
   .bauhaus-detach::after { display: none; }
-  .bauhaus-detach { padding-left: 24px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .bauhaus-detach,
-  .bauhaus-detach::before,
   .bauhaus-detach::after { transition: none !important; }
 }
