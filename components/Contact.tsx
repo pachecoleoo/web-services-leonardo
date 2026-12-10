@@ -1,6 +1,6 @@
 export default function Contact() {
   return (
-    <section id="contacto" className="relative isolate overflow-hidden texture-tech px-6 py-28 text-white sm:px-10 md:py-36 lg:px-16 lg:py-44">
+    <section id="contacto" className="relative isolate overflow-hidden  px-6 py-28 text-white sm:px-10 md:py-36 lg:px-16 lg:py-44">
       <div className="pointer-events-none absolute -right-32 -top-36 h-[400px] w-[400px] rounded-full border-[70px] border-[#2896a4]/15 sm:h-[580px] sm:w-[580px]" aria-hidden="true" />
       <div className="pointer-events-none absolute -bottom-32 -left-16 h-72 w-72 rounded-full bg-[#d13439]/15 blur-[75px]" aria-hidden="true" />
       <div className="relative mx-auto max-w-[1500px]">
