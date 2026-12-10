@@ -68,21 +68,24 @@ export default function Services() {
                 className="pointer-events-none absolute inset-0 -z-30 bg-cover bg-center bg-no-repeat transition-transform duration-700 group-hover:scale-[1.025]"
                 style={{ backgroundImage: `url("${service.image}")` }}
               />
-              {/* Oscurecimiento fijo para legibilidad sobre cualquier fotografía. */}
-              <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-20 bg-[#080808]/65" />
 
-              {/* Recuperamos el relleno original de izquierda a derecha. */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 -z-10 origin-left scale-x-0 transition-transform duration-[750ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100"
-                style={{ backgroundColor: service.color }}
-              />
-
-              <span
-                className="relative z-10 text-xs font-black text-white/85 transition-colors duration-300 group-hover:text-white"
+              <article
+                className="relative isolate grid min-h-[175px] items-center gap-4 overflow-hidden bg-[#080808] px-8 py-7 text-white transition-transform duration-500 group-hover:-translate-y-1 sm:px-12 lg:min-h-[195px] lg:grid-cols-[64px_1fr_0.85fr_32px] lg:gap-8 lg:px-16"
+                style={{ clipPath: "polygon(2.5% 0, 100% 0, 97.5% 100%, 0 100%)" }}
               >
-                {service.number}
-              </span>
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 -z-20 bg-cover bg-center bg-no-repeat opacity-85 transition-transform duration-700 group-hover:scale-[1.04]"
+                  style={{ backgroundImage: `url("${service.image}")` }}
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 -z-10 bg-gradient-to-r from-[#080808]/90 via-[#080808]/70 to-[#080808]/75"
+                />
+
+                <span className="relative z-10 text-xs font-black" style={{ color: service.color }}>
+                  {service.number}
+                </span>
 
               <h3 className="relative z-10 text-3xl font-black tracking-[-0.045em] md:text-4xl lg:text-5xl">
                 {service.title}
