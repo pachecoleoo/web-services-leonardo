@@ -13,7 +13,7 @@
   --blanco: #ffffff;
 }
 html { scroll-behavior: smooth; scroll-padding-top: 88px; }
-body { margin: 0; background: #080808; color: #080808; font-family: var(--font-space-grotesk), Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+body { margin: 0; background: #080808; color: #f3f2ee; font-family: var(--font-space-grotesk), Arial, sans-serif; -webkit-font-smoothing: antialiased; }
 * { box-sizing: border-box; }
 ::selection { background: #2896a4; color: white; }
 a, button { -webkit-tap-highlight-color: transparent; }
@@ -41,8 +41,10 @@ a, button { -webkit-tap-highlight-color: transparent; }
   background-image:
     url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22180%22%20height%3D%22180%22%3E%3Cfilter%20id%3D%22n%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.85%22%20numOctaves%3D%223%22%20stitchTiles%3D%22stitch%22%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23ffffff%22%20filter%3D%22url(%23n)%22%20opacity%3D%22.22%22%2F%3E%3C%2Fsvg%3E"),
     radial-gradient(ellipse 55% 35% at 93% 16%, rgba(40, 150, 164, .19), transparent 80%),
-    radial-gradient(ellipse 42% 42% at 6% 86%, rgba(209, 52, 57, .12), transparent 85%);
-  background-size: 180px 180px, auto, auto;
+    radial-gradient(ellipse 42% 42% at 6% 86%, rgba(209, 52, 57, .12), transparent 85%),
+    repeating-linear-gradient(126deg, transparent 0px, transparent 95px, rgba(255,255,255,.018) 96px, transparent 98px, transparent 184px),
+    repeating-linear-gradient(18deg, transparent 0px, transparent 230px, rgba(40,150,164,.015) 231px, transparent 233px, transparent 440px);
+  background-size: 180px 180px, auto, auto, auto, auto;
 }
 .texture-paper {
   background-color: #ebe8e1;
