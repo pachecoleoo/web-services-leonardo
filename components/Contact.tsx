@@ -1,26 +1,172 @@
+"use client";
+
+import { useState, type FormEvent } from "react";
+
+type Status = "idle" | "sending" | "sent" | "error";
+
 export default function Contact() {
+  const [status, setStatus] = useState<Status>("idle");
+  const [feedback, setFeedback] = useState("");
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (status === "sending") return;
+    const form = event.currentTarget;
+    const fields = new FormData(form);
+    const payload = {
+      name: String(fields.get("name") ?? "").trim(),
+      email: String(fields.get("email") ?? "").trim(),
+      phone: String(fields.get("phone") ?? "").trim(),
+      service: String(fields.get("service") ?? "").trim(),
+      message: String(fields.get("message") ?? "").trim(),
+      website: String(fields.get("website") ?? ""),
+    };
+
+    setStatus("sending");
+    setFeedback("");
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const data: { message?: string } = await response.json();
+      if (!response.ok) throw new Error(data.message || "No se pudo enviar la consulta.");
+      setStatus("sent");
+      setFeedback("¡Consulta enviada! Te responderé lo antes posible.");
+      form.reset();
+    } catch (error) {
+      setStatus("error");
+      setFeedback(error instanceof Error ? error.message : "No se pudo enviar la consulta. Probá por Instagram.");
+    }
+  }
+
+  const fieldClass =
+    "w-full rounded-none border-b border-white/25 bg-transparent px-0 py-3 text-base text-white outline-none transition-colors placeholder:text-white/30 focus:border-[#65c3ce] focus-visible:outline-none";
+
   return (
-    <section id="contacto" className="relative px-5 pt-28 pb-12 text-white md:px-10 md:pt-36 md:pb-14 lg:px-16 lg:pt-44 lg:pb-16">
+    <section
+      id="contacto"
+      className="relative px-5 pb-14 pt-28 text-white md:px-10 md:pb-16 md:pt-36 lg:px-16 lg:pt-44"
+    >
       <div data-section-enter className="relative mx-auto w-full max-w-[1150px]">
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/35 pb-5 text-[11px] font-black uppercase tracking-[.2em]">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/20 pb-5">
           <div className="relative inline-flex items-center">
             <div aria-hidden="true" className="absolute inset-0 translate-x-[5px] translate-y-[5px] -skew-x-12 bg-[#ea743c]/35" />
-            <div className="relative inline-flex -skew-x-12 items-center gap-4 border border-black/10 bg-[#080808] px-6 py-3 text-white transition-transform duration-300 hover:-translate-y-1">
+            <div className="relative inline-flex -skew-x-12 items-center gap-4 border border-white/10 bg-[#080808] px-6 py-3 text-white">
               <span className="skew-x-12 border-r border-white/30 pr-4 text-xs font-black text-[#65c3ce]">06</span>
               <span className="skew-x-12 text-xs font-black uppercase tracking-[0.18em]">Contacto</span>
             </div>
           </div>
-          <span>Tu próximo proyecto empieza acá ↗</span>
+          <span className="text-[10px] font-bold uppercase tracking-[.18em] text-white/55">Tu próximo proyecto empieza acá ↗</span>
         </div>
-        <h2 className="mt-16 max-w-[1240px] text-[clamp(3.5rem,11vw,11rem)] font-black uppercase leading-[.82] tracking-[-.08em]">Hagamos <span className="block text-[#65c3ce]">algo grande<span className="text-[#ea743c]">.</span></span></h2>
-        <div className="mt-12 grid gap-9 border-t border-white/30 pt-8 lg:grid-cols-[1fr_auto] lg:items-end">
-          <p className="max-w-xl text-lg leading-relaxed text-white/90 sm:text-xl">¿Tenés una idea, una marca o un negocio que quiere crecer? Contame qué necesitás y construyamos una solución que tenga sentido.</p>
-          <a href="https://www.instagram.com/leonardowebservices/" target="_blank" rel="noopener noreferrer" className="group inline-flex min-h-14 items-center justify-between gap-10 rounded-full border border-white/35 bg-white/10 px-8 py-5 text-sm font-black uppercase tracking-[.08em] transition hover:-translate-y-1 hover:bg-white hover:text-[#080808]">
-            Hablemos por Instagram <span className="text-xl transition-transform group-hover:translate-x-1" aria-hidden="true">↗</span>
-          </a>
+
+        <div className="pt-14 md:pt-20">
+          <p className="mb-5 text-xs font-bold uppercase tracking-[.23em] text-[#65c3ce]">
+            ¿Tenés un proyecto en mente?
+          </p>
+          <h2 className="max-w-full text-[clamp(3.25rem,10vw,9rem)] font-black uppercase leading-[.86] tracking-[-.085em]">
+            HAGAMOS
+            <span className="block">ALGO</span>
+            <span className="block text-[#ea743c]">GRANDE<span className="text-[#65c3ce]">.</span></span>
+          </h2>
         </div>
-        <div className="mt-24 grid gap-7 border-t border-white/30 pt-7 text-xs font-bold uppercase tracking-[.15em] sm:grid-cols-3">
-          <p>Neuquén · Argentina</p><p className="text-white/75">Diseño · Desarrollo · Estrategia</p><p className="sm:text-right">Leonardo Web Services</p>
+
+        <div className="mt-14 grid gap-12 border-t border-white/20 pt-10 md:mt-20 lg:grid-cols-[minmax(0,.73fr)_minmax(0,1.27fr)] lg:gap-20">
+          <div className="flex flex-col justify-between gap-12">
+            <div>
+              <p className="max-w-sm text-lg leading-relaxed text-white/75 md:text-xl">
+                Contame qué estás imaginando. Desde una web hasta un sistema a medida,
+                podemos convertir esa idea en algo real.
+              </p>
+              <div className="mt-9 space-y-5 border-t border-white/15 pt-7">
+                <div>
+                  <p className="text-[10px] font-bold uppercase tracking-[.2em] text-white/40">También podemos hablar por</p>
+                  <a
+                    href="https://www.instagram.com/leonardowebservices/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-2 inline-flex items-center gap-3 text-lg font-semibold text-white transition-colors hover:text-[#65c3ce]"
+                  >
+                    Instagram <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+                <div>
+                  <p className="text-[10px] font-bold uppercase tracking-[.2em] text-white/40">Ubicación</p>
+                  <p className="mt-2 text-sm text-white/70">Neuquén · Argentina — Atención online</p>
+                </div>
+              </div>
+            </div>
+            <p className="text-[10px] font-bold uppercase tracking-[.16em] text-white/35">
+              Diseño / Desarrollo / Estrategia
+            </p>
+          </div>
+
+          <form onSubmit={handleSubmit} className="w-full" aria-label="Formulario de contacto">
+            <div className="mb-6 flex items-center justify-between gap-4">
+              <h3 className="text-xl font-bold tracking-[-.04em] md:text-2xl">Contame tu idea.</h3>
+              <span className="text-[10px] font-bold uppercase tracking-[.16em] text-white/40">Todos los campos * son obligatorios</span>
+            </div>
+
+            {/* Campo anti-spam oculto */}
+            <div className="absolute -left-[9999px]" aria-hidden="true">
+              <label htmlFor="contact-website">Sitio web</label>
+              <input id="contact-website" type="text" name="website" tabIndex={-1} autoComplete="off" />
+            </div>
+
+            <div className="grid gap-x-7 gap-y-6 sm:grid-cols-2">
+              <label className="block">
+                <span className="text-xs font-semibold text-white/75">Nombre *</span>
+                <input name="name" type="text" autoComplete="name" required maxLength={100} placeholder="¿Cómo te llamás?" className={fieldClass} />
+              </label>
+              <label className="block">
+                <span className="text-xs font-semibold text-white/75">Email *</span>
+                <input name="email" type="email" autoComplete="email" required maxLength={180} placeholder="tu@email.com" className={fieldClass} />
+              </label>
+              <label className="block">
+                <span className="text-xs font-semibold text-white/75">WhatsApp o teléfono (opcional)</span>
+                <input name="phone" type="tel" autoComplete="tel" maxLength={50} placeholder="+54 9..." className={fieldClass} />
+              </label>
+              <label className="block">
+                <span className="text-xs font-semibold text-white/75">¿Qué necesitás? *</span>
+                <select name="service" required defaultValue="" className={fieldClass + " [&>option]:bg-[#111111] [&>option]:text-white"}>
+                  <option value="" disabled>Seleccioná una opción</option>
+                  <option value="Sitio web">Sitio web</option>
+                  <option value="Sistema a medida">Sistema a medida</option>
+                  <option value="Desarrollo integral">Desarrollo integral</option>
+                  <option value="Otra consulta">Otra consulta</option>
+                </select>
+              </label>
+            </div>
+
+            <label className="mt-7 block">
+              <span className="text-xs font-semibold text-white/75">Tu proyecto *</span>
+              <textarea name="message" required minLength={10} maxLength={4000} rows={4} placeholder="Contame qué tenés en mente..." className={fieldClass + " resize-y"} />
+            </label>
+
+            <div className="mt-7 flex flex-col items-start justify-between gap-5 sm:flex-row sm:items-center">
+              <p className="max-w-xs text-xs leading-relaxed text-white/40">
+                Tus datos se utilizarán únicamente para responder a tu consulta.
+              </p>
+              <button
+                type="submit"
+                disabled={status === "sending"}
+                className="group inline-flex min-h-14 w-full items-center justify-between gap-10 rounded-full bg-[#ea743c] px-7 py-4 text-sm font-black uppercase tracking-[.08em] text-[#080808] transition-transform duration-300 hover:-translate-y-1 hover:bg-white disabled:cursor-wait disabled:opacity-60 sm:w-auto"
+              >
+                {status === "sending" ? "Enviando..." : "Enviar consulta"}
+                <span aria-hidden="true" className="text-xl transition-transform group-hover:translate-x-1">↗</span>
+              </button>
+            </div>
+            <p role="status" aria-live="polite" className={`mt-5 min-h-5 text-sm ${status === "sent" ? "text-[#65c3ce]" : "text-white/70"}`}>
+              {feedback}
+            </p>
+          </form>
+        </div>
+
+        <div className="mt-16 flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-6 text-[10px] font-bold uppercase tracking-[.15em] text-white/45">
+          <span>Neuquén · Argentina</span>
+          <span>Diseño · Desarrollo · Estrategia</span>
+          <span>Leonardo Web Services</span>
         </div>
       </div>
     </section>
