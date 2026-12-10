@@ -56,3 +56,22 @@ a, button { -webkit-tap-highlight-color: transparent; }
   background-size: auto, auto, auto, 160px 160px;
   background-blend-mode: normal, normal, normal, multiply;
 }
+
+/* Entrada coherente para todas las secciones, sin reiniciar la animación. */
+.section-enter-pending {
+  opacity: 0;
+  transform: translate3d(0, 36px, 0);
+}
+.section-enter-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition: opacity 850ms cubic-bezier(.22, 1, .36, 1),
+              transform 850ms cubic-bezier(.22, 1, .36, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .section-enter-pending, .section-enter-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
