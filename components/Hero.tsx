@@ -40,7 +40,7 @@ export default function Hero() {
           <div className="mt-6 flex flex-wrap items-center gap-4 md:mt-7">
             <a
               href="#proyectos"
-              className="bauhaus-detach [--detach-color:#2896a4] group inline-flex min-h-12 items-center gap-7 rounded-full bg-[#2896a4] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#227f8b]"
+              className="bauhaus-detach [--detach-color:#2896a4] [--detach-ink:#ffffff] group inline-flex min-h-12 items-center gap-5 rounded-full px-6 py-3 text-sm font-semibold"
             >
               Ver proyectos
               <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">↗</span>
