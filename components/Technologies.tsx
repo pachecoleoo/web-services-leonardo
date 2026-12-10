@@ -17,17 +17,30 @@ type Piece = {
 
 const iconBase = "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/";
 
+const tickerTechnologies = [
+  { name: "Next.js", icon: iconBase + "nextjs/nextjs-original.svg" },
+  { name: "React", icon: iconBase + "react/react-original.svg" },
+  { name: "TypeScript", icon: iconBase + "typescript/typescript-original.svg" },
+  { name: "JavaScript", icon: iconBase + "javascript/javascript-original.svg" },
+  { name: "Tailwind CSS", icon: iconBase + "tailwindcss/tailwindcss-original.svg" },
+  { name: "Node.js", icon: iconBase + "nodejs/nodejs-original.svg" },
+  { name: "MongoDB", icon: iconBase + "mongodb/mongodb-original.svg" },
+  { name: "PostgreSQL", icon: iconBase + "postgresql/postgresql-original.svg" },
+  { name: "Git", icon: iconBase + "git/git-original.svg" },
+  { name: "Vercel", icon: iconBase + "vercel/vercel-original.svg" },
+];
+
 const initialPieces: Piece[] = [
   { id: "idea", title: "LA IDEA", x: 1, y: 0, w: 2, h: 2, color: "#e6b72e", dark: true },
-  { id: "react", title: "React", icon: iconBase + "react/react-original.svg", x: 0, y: 0, w: 1, h: 2, color: "#f0e7d6", dark: true },
+  { id: "react", title: "React", icon: iconBase + "react/react-original.svg", x: 0, y: 0, w: 1, h: 2, color: "#f4ecde", dark: true },
   { id: "ts", title: "TypeScript", icon: iconBase + "typescript/typescript-original.svg", x: 3, y: 0, w: 1, h: 2, color: "#268fa1" },
-  { id: "js", title: "JavaScript", icon: iconBase + "javascript/javascript-original.svg", x: 0, y: 2, w: 1, h: 2, color: "#f0e7d6", dark: true },
+  { id: "js", title: "JavaScript", icon: iconBase + "javascript/javascript-original.svg", x: 0, y: 2, w: 1, h: 2, color: "#f4ecde", dark: true },
   { id: "tailwind", title: "Tailwind", icon: iconBase + "tailwindcss/tailwindcss-original.svg", x: 3, y: 2, w: 1, h: 2, color: "#d44836" },
-  { id: "node", title: "Node.js", icon: iconBase + "nodejs/nodejs-original.svg", x: 1, y: 2, w: 2, h: 1, color: "#f0e7d6", dark: true },
+  { id: "node", title: "Node.js", icon: iconBase + "nodejs/nodejs-original.svg", x: 1, y: 2, w: 2, h: 1, color: "#f4ecde", dark: true },
   { id: "mongo", title: "MongoDB", icon: iconBase + "mongodb/mongodb-original.svg", x: 1, y: 3, w: 1, h: 1, color: "#ea743c" },
-  { id: "postgres", title: "PostgreSQL", icon: iconBase + "postgresql/postgresql-original.svg", x: 2, y: 3, w: 1, h: 1, color: "#f0e7d6", dark: true },
-  { id: "git", title: "Git", icon: iconBase + "git/git-original.svg", x: 0, y: 4, w: 1, h: 1, color: "#f0e7d6", dark: true },
-  { id: "vercel", title: "Vercel", icon: iconBase + "vercel/vercel-original.svg", x: 3, y: 4, w: 1, h: 1, color: "#f0e7d6", dark: true },
+  { id: "postgres", title: "PostgreSQL", icon: iconBase + "postgresql/postgresql-original.svg", x: 2, y: 3, w: 1, h: 1, color: "#f4ecde", dark: true },
+  { id: "git", title: "Git", icon: iconBase + "git/git-original.svg", x: 0, y: 4, w: 1, h: 1, color: "#f4ecde", dark: true },
+  { id: "vercel", title: "Vercel", icon: iconBase + "vercel/vercel-original.svg", x: 3, y: 4, w: 1, h: 1, color: "#f4ecde", dark: true },
 ];
 
 function canMove(pieces: Piece[], piece: Piece, dx: number, dy: number) {
@@ -135,7 +148,7 @@ export default function Technologies() {
 
   return (
     <section id="tecnologias" className="texture-paper px-5 py-20 text-[#080808] md:px-10 md:py-24 lg:px-16 lg:py-24">
-      <div className="mx-auto max-w-[1320px]">
+      <div className="mx-auto max-w-[1150px]">
         <div className="relative inline-flex items-center">
           <div aria-hidden="true" className="absolute inset-0 translate-x-[5px] translate-y-[5px] -skew-x-12 bg-[#ea743c]/35" />
           <div className="relative inline-flex -skew-x-12 items-center gap-4 border border-black/10 bg-[#080808] px-6 py-3 text-white transition-transform duration-300 hover:-translate-y-1">
@@ -144,7 +157,7 @@ export default function Technologies() {
           </div>
         </div>
 
-        <div className="mt-7 grid items-center gap-7 lg:grid-cols-[minmax(0,1fr)_minmax(0,420px)] lg:gap-12 xl:gap-20">
+        <div className="mt-7 grid items-center gap-7 lg:grid-cols-[minmax(0,1fr)_minmax(0,420px)] lg:gap-6 xl:gap-8">
           <div className="max-w-[690px]">
             <p className="mb-3 text-[11px] font-black uppercase tracking-[.22em] text-[#2896a4]">
               Pensar · Mover · Resolver
@@ -167,7 +180,7 @@ export default function Technologies() {
             </p>
           </div>
 
-          <div className="mx-auto w-full max-w-[390px] lg:mr-0">
+          <div className="mx-auto w-full max-w-[410px] lg:mr-0 lg:ml-0">
             <div className="mb-2 flex items-center justify-between gap-4">
               <span className="text-[10px] font-black uppercase tracking-[.16em] text-black/65">
                 {won ? "¡Idea desbloqueada!" : "Deslizá para resolver"}
@@ -219,10 +232,10 @@ export default function Technologies() {
                                 src={piece.icon}
                                 alt=""
                                 aria-hidden="true"
-                                className={"mb-1 h-5 w-5 object-contain sm:h-6 sm:w-6 " + (!piece.dark ? "brightness-0 invert" : "grayscale brightness-0")}
+                                className={"mb-1.5 h-7 w-7 object-contain sm:h-8 sm:w-8 " + (!piece.dark ? "brightness-0 invert opacity-100" : "brightness-0 opacity-95")}
                               />
                             )}
-                            <span className="max-w-full break-words px-1 text-[9px] font-black leading-tight tracking-[-.03em] sm:text-[10px]">{piece.title}</span>
+                            <span className="max-w-full break-words px-1 text-[10px] font-black leading-tight tracking-[-.02em] sm:text-[11px]">{piece.title}</span>
                           </>
                         )}
                       </span>
@@ -263,6 +276,45 @@ export default function Technologies() {
             </div>
           </div>
         </div>
+
+        {/* Franja continua de tecnologías: dos copias para desplazamiento sin cortes. */}
+        <div className="mt-12 border-y border-black/15 py-3 sm:mt-16 sm:py-4">
+          <div className="mb-3 flex items-center gap-3">
+            <span className="h-[2px] w-5 bg-[#2896a4]" />
+            <p className="text-[10px] font-black uppercase tracking-[.2em] text-black/45">Stack tecnológico</p>
+          </div>
+          <div className="relative overflow-hidden" aria-label="Tecnologías utilizadas">
+            <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-9 bg-gradient-to-r from-[#ebe8e1] to-transparent sm:w-16" />
+            <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-9 bg-gradient-to-l from-[#ebe8e1] to-transparent sm:w-16" />
+            <div className="tech-ticker-track flex w-max items-center">
+              {[0, 1].map((copy) => (
+                <div key={copy} className="flex shrink-0 items-center gap-8 pr-8 sm:gap-12 sm:pr-12" aria-hidden={copy === 1}>
+                  {tickerTechnologies.map((technology) => (
+                    <div key={technology.name} className="flex shrink-0 items-center gap-2.5 whitespace-nowrap">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={technology.icon} alt="" draggable={false} loading="lazy" className="h-6 w-6 object-contain opacity-80 grayscale sm:h-7 sm:w-7" />
+                      <span className="text-xs font-bold tracking-[-.02em] text-black/55 sm:text-sm">{technology.name}</span>
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <style>{`
+          @keyframes tech-ticker-right {
+            from { transform: translateX(-50%); }
+            to { transform: translateX(0); }
+          }
+          .tech-ticker-track {
+            animation: tech-ticker-right 38s linear infinite;
+            will-change: transform;
+          }
+          @media (prefers-reduced-motion: reduce) {
+            .tech-ticker-track { animation: none; transform: none; }
+          }
+        `}</style>
       </div>
       <SectionNext href="#contacto" title="Contacto" number="06" />
     </section>
