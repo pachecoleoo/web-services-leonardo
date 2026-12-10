@@ -7,6 +7,7 @@ const qualities = [
   {
     number: "01",
     title: "Diseño",
+    image: "/Fotos/diseño.jpeg",
     description: "Experiencias claras, atractivas y coherentes con la identidad de cada marca.",
     color: "#2896a4",
     eyebrow: "IDENTIDAD / EXPERIENCIA",
@@ -14,6 +15,7 @@ const qualities = [
   {
     number: "02",
     title: "Desarrollo",
+    image: "",
     description: "Tecnología moderna, buen rendimiento y adaptación a todos los dispositivos.",
     color: "#d13439",
     eyebrow: "CÓDIGO / FUNCIONALIDAD",
@@ -21,6 +23,7 @@ const qualities = [
   {
     number: "03",
     title: "Estrategia",
+    image: "",
     description: "Soluciones pensadas para resolver necesidades y alcanzar objetivos reales.",
     color: "#ea743c",
     eyebrow: "VISIÓN / RESULTADOS",
@@ -183,7 +186,17 @@ export default function About() {
               >
                 <div className="relative h-[235px] w-full sm:h-[330px] lg:h-[380px]">
                   <div className="absolute inset-x-[15%] bottom-[8%] h-20 rounded-full opacity-20 blur-[55px]" style={{ backgroundColor: quality.color }} />
-                  <DeviceVisual index={index} accent={quality.color} />
+                  {quality.image ? (
+                    /* eslint-disable-next-line @next/next/no-img-element */
+                    <img
+                      src={quality.image}
+                      alt={`Mockup de ${quality.title}`}
+                      draggable={false}
+                      className="relative z-10 h-full w-full object-contain drop-shadow-xl"
+                    />
+                  ) : (
+                    <DeviceVisual index={index} accent={quality.color} />
+                  )}
                 </div>
                 <div className="mt-1 flex w-full items-center gap-3 border-t border-black/20 pt-4 text-left">
                   <span className="text-xs font-black" style={{ color: quality.color }}>{quality.number}</span>
