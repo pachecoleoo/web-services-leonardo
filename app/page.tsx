@@ -10,22 +10,26 @@ import Footer from "@/components/Footer";
 import SectionProgress from "@/components/SectionProgress";
 import ScrollSparks from "@/components/ScrollSparks";
 import SectionEntrance from "@/components/SectionEntrance";
+import BackgroundOrnaments from "@/components/BackgroundOrnaments";
 
 export default function Home() {
   return (
-    <main className="site-canvas overflow-hidden text-white">
+    <main className="site-canvas relative isolate overflow-hidden text-white">
       <Navbar />
       <SectionProgress />
       <ScrollSparks />
       <SectionEntrance />
-      <Hero />
-      <About />
-      <Projects />
-      <Services />
-      <Process />
-      <Technologies />
-      <Contact />
-      <Footer />
+      <BackgroundOrnaments />
+      <div className="relative z-10">
+        <Hero />
+        <About />
+        <Projects />
+        <Services />
+        <Process />
+        <Technologies />
+        <Contact />
+        <Footer />
+      </div>
     </main>
   );
 }
