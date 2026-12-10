@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import SectionNext from "./SectionNext";
 
 const qualities = [
@@ -54,6 +54,71 @@ function Mockup({ images, title }: { images: string[]; title: string }) {
   );
 }
 
+function QualityRow({ quality, index }: { quality: (typeof qualities)[number]; index: number }) {
+  const rowRef = useRef<HTMLElement>(null);
+  const [visible, setVisible] = useState(index === 0);
+
+  useEffect(() => {
+    if (index === 0) return;
+    const element = rowRef.current;
+    if (!element) return;
+
+    if (!("IntersectionObserver" in window)) {
+      setVisible(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.18, rootMargin: "0px 0px -5% 0px" }
+    );
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [index]);
+
+  return (
+    <article
+      ref={rowRef}
+      className="group relative grid min-h-[265px] items-center gap-5 overflow-hidden border-b border-black/15 py-8 sm:min-h-[310px] md:min-h-[365px] md:grid-cols-[58px_minmax(0,1fr)_minmax(0,1.05fr)] md:gap-8 md:py-12"
+    >
+      <span
+        className={`self-start pt-1 text-xs font-black transition-all duration-700 ease-out motion-reduce:transform-none motion-reduce:opacity-100 md:self-center ${visible ? "translate-y-0 opacity-100" : "translate-y-5 opacity-0"}`}
+        style={{ color: quality.color }}
+      >
+        {quality.number}
+      </span>
+
+      <div className={`relative z-10 max-w-[480px] transition-all duration-700 ease-out motion-reduce:transform-none motion-reduce:opacity-100 ${visible ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"}`}>
+        <p className="mb-3 text-[10px] font-bold uppercase tracking-[.17em] text-black/40">
+          {quality.eyebrow}
+        </p>
+        <h3 className="text-[clamp(2.5rem,4vw,4.5rem)] font-black leading-[.92] tracking-[-.065em]">
+          {quality.title}<span style={{ color: quality.color }}>.</span>
+        </h3>
+        <p className="mt-4 max-w-sm text-sm leading-relaxed text-black/55 md:text-base">
+          {quality.description}
+        </p>
+      </div>
+
+      <div className={`relative flex h-[170px] w-full items-center justify-center overflow-visible transition-all delay-100 duration-[900ms] ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:transform-none motion-reduce:opacity-100 sm:h-[225px] md:h-[250px] ${visible ? "translate-y-0 scale-100 opacity-100" : "translate-y-12 scale-[.94] opacity-0"}`}>
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-[23%] bottom-[12%] h-16 rounded-full opacity-[.09] blur-[42px] transition-opacity duration-500 group-hover:opacity-[.17]"
+          style={{ backgroundColor: quality.color }}
+        />
+        <div className="relative h-full w-full transition-transform duration-700 ease-out motion-reduce:transition-none group-hover:-translate-y-1.5">
+          <Mockup images={quality.images} title={quality.title} />
+        </div>
+      </div>
+    </article>
+  );
+}
+
 export default function About() {
   return (
     <section id="sobre-mi" className="texture-paper overflow-hidden px-6 pt-24 text-[#080808] md:px-10 md:pt-32 lg:px-16 lg:pt-40">
@@ -92,38 +157,8 @@ export default function About() {
         </div>
 
         <div>
-          {qualities.map((quality) => (
-            <article
-              key={quality.number}
-              className="group relative grid items-center gap-5 border-b border-black/15 py-7 md:grid-cols-[58px_minmax(0,1fr)_minmax(0,1.05fr)] md:gap-8 md:py-9"
-            >
-              <span className="self-start pt-1 text-xs font-black md:self-center" style={{ color: quality.color }}>
-                {quality.number}
-              </span>
-
-              <div className="relative z-10 max-w-[480px]">
-                <p className="mb-3 text-[10px] font-bold uppercase tracking-[.17em] text-black/40">
-                  {quality.eyebrow}
-                </p>
-                <h3 className="text-[clamp(2.5rem,4vw,4.5rem)] font-black leading-[.92] tracking-[-.065em]">
-                  {quality.title}<span style={{ color: quality.color }}>.</span>
-                </h3>
-                <p className="mt-4 max-w-sm text-sm leading-relaxed text-black/55 md:text-base">
-                  {quality.description}
-                </p>
-              </div>
-
-              <div className="relative flex h-[170px] w-full items-center justify-center overflow-visible sm:h-[225px] md:h-[250px]">
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-x-[23%] bottom-[12%] h-16 rounded-full opacity-[.09] blur-[42px] transition-opacity duration-500 group-hover:opacity-[.17]"
-                  style={{ backgroundColor: quality.color }}
-                />
-                <div className="relative h-full w-full transition-transform duration-700 ease-out motion-reduce:transition-none group-hover:-translate-y-1.5">
-                  <Mockup images={quality.images} title={quality.title} />
-                </div>
-              </div>
-            </article>
+          {qualities.map((quality, index) => (
+            <QualityRow key={quality.number} quality={quality} index={index} />
           ))}
         </div>
       </div>
