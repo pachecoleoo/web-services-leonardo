@@ -1,6 +1,7 @@
 const services = [
   {
     number: "01",
+    image: "/Fotos/foto1.png",
     title: "Sitios web",
     description:
       "Landing pages y sitios corporativos modernos, rápidos y adaptados a todos los dispositivos.",
@@ -8,6 +9,7 @@ const services = [
   },
   {
     number: "02",
+    image: "/Fotos/foto2.png",
     title: "Sistemas a medida",
     description:
       "Soluciones personalizadas para optimizar procesos, organizar información y mejorar la gestión.",
@@ -15,6 +17,7 @@ const services = [
   },
   {
     number: "03",
+    image: "/Fotos/foto3.png",
     title: "Desarrollo integral",
     description:
       "Acompañamiento desde la idea inicial hasta el diseño, desarrollo, publicación y mantenimiento.",
@@ -53,34 +56,39 @@ export default function Services() {
           </p>
         </div>
 
-        <div className="mt-20 border-t border-black/15 lg:mt-28">
+        <div className="mt-20 grid gap-3 lg:mt-28">
           {services.map((service) => (
             <article
               key={service.number}
-              className="group relative grid gap-5 overflow-hidden border-b border-black/15 py-9 transition-all duration-300 lg:grid-cols-[90px_1fr_0.8fr_50px] lg:items-center lg:gap-10 lg:py-12"
+              className="group relative isolate grid min-h-[200px] items-center gap-4 overflow-hidden bg-[#080808] px-6 py-9 text-white sm:px-8 lg:min-h-[230px] lg:grid-cols-[90px_1fr_0.8fr_50px] lg:gap-10 lg:px-10"
             >
               <div
-                className="absolute inset-0 origin-left scale-x-0 transition-transform duration-500 group-hover:scale-x-100"
-                style={{ backgroundColor: service.color }}
+                aria-hidden="true"
+                className="absolute inset-0 -z-20 bg-cover bg-center bg-no-repeat opacity-70 transition-[transform,opacity] duration-700 group-hover:scale-[1.035] group-hover:opacity-85"
+                style={{ backgroundImage: `url("${service.image}")` }}
+              />
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 -z-10 bg-gradient-to-r from-[#080808]/85 via-[#080808]/70 to-[#080808]/80 transition-opacity duration-500 group-hover:opacity-90"
               />
 
               <span
-                className="relative z-10 text-xs font-black transition-colors group-hover:text-white"
+                className="relative z-10 text-xs font-black"
                 style={{ color: service.color }}
               >
                 {service.number}
               </span>
 
-              <h3 className="relative z-10 text-3xl font-black tracking-[-0.045em] transition-colors group-hover:text-white md:text-4xl lg:text-5xl">
+              <h3 className="relative z-10 text-3xl font-black tracking-[-0.045em] md:text-4xl lg:text-5xl">
                 {service.title}
               </h3>
 
-              <p className="relative z-10 max-w-lg text-sm leading-relaxed text-black/55 transition-colors group-hover:text-white/80 md:text-base">
+              <p className="relative z-10 max-w-lg text-sm leading-relaxed text-white/80 md:text-base">
                 {service.description}
               </p>
 
               <span
-                className="relative z-10 hidden text-3xl transition-transform duration-300 group-hover:rotate-45 group-hover:text-white lg:block"
+                className="relative z-10 hidden text-3xl transition-transform duration-300 group-hover:translate-x-1 group-hover:translate-y-1 lg:block"
                 aria-hidden="true"
               >
                 ↘
