@@ -11,7 +11,7 @@ import SectionProgress from "@/components/SectionProgress";
 
 export default function Home() {
   return (
-    <main className="overflow-hidden bg-[#f2f1ed] text-[#080808]">
+    <main className="overflow-hidden bg-[#090909] text-white">
       <Navbar />
       <SectionProgress />
       <Hero />
