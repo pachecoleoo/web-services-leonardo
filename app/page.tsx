@@ -9,6 +9,7 @@ import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import SectionProgress from "@/components/SectionProgress";
 import ScrollSparks from "@/components/ScrollSparks";
+import SectionEntrance from "@/components/SectionEntrance";
 
 export default function Home() {
   return (
@@ -16,6 +17,7 @@ export default function Home() {
       <Navbar />
       <SectionProgress />
       <ScrollSparks />
+      <SectionEntrance />
       <Hero />
       <About />
       <Projects />
