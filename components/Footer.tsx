@@ -33,7 +33,7 @@ export default function Footer() {
         <div aria-hidden="true" className="pointer-events-none absolute -right-32 -top-48 h-72 w-72 rounded-full bg-[#2896a4]/[0.09] blur-[90px]" />
         <div aria-hidden="true" className="pointer-events-none absolute -bottom-52 left-1/4 h-72 w-72 rounded-full bg-[#d13439]/[0.06] blur-[100px]" />
 
-        <div data-section-enter className="relative mx-auto w-full max-w-[1150px] px-5 pb-8 pt-12 md:px-10 md:pt-16 lg:px-0">
+        <div data-section-enter className="relative w-full px-5 pb-8 pt-12 sm:px-8 md:pt-16 lg:px-11">
           <div className="grid gap-12 pb-12 md:grid-cols-[1fr_auto] md:items-end">
             <div>
               <a
