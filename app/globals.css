@@ -76,80 +76,73 @@ a, button { -webkit-tap-highlight-color: transparent; }
   }
 }
 
-/* CTA Bauhaus: la esfera nace del borde, estira un cuello y queda suspendida.
-   Se aplica a acciones principales, sin afectar dimensiones ni disposición. */
+/* CTA Bauhaus: aro gris a la izquierda, recorrido hacia la derecha y
+   llenado progresivo del fondo con el color propio del botón. */
 .bauhaus-detach {
   position: relative;
   isolation: isolate;
-  --detach-color: #ea743c;
+  overflow: hidden;
+  --detach-color: #2896a4;
+  --detach-ink: #ffffff;
+  background-color: #171717;
+  color: #f3f2ee;
+  border: 1px solid rgba(255,255,255,.34);
+  padding-left: 44px;
+  transition: color 520ms ease, border-color 520ms ease;
 }
-
-/* Cuello efímero que conecta el botón con la esfera durante el desprendimiento. */
+/* Fondo de color que sigue a la bolita desde la izquierda. */
 .bauhaus-detach::before {
   content: "";
   position: absolute;
-  top: 50%;
-  right: -13px;
-  z-index: 0;
-  width: 31px;
-  height: 17px;
-  border-radius: 999px;
-  background: var(--detach-color);
+  inset: 0;
+  z-index: -1;
   pointer-events: none;
-  opacity: 0;
-  transform: translateY(-50%) scaleX(.2);
+  background: var(--detach-color);
+  border-radius: inherit;
+  transform: scaleX(0);
   transform-origin: left center;
+  transition: transform 760ms cubic-bezier(.22,1,.36,1);
 }
-
-/* Esfera que emerge desde el interior del borde derecho. */
+/* Aro gris, sin relleno, estacionado en el extremo izquierdo. */
 .bauhaus-detach::after {
   content: "";
   position: absolute;
   top: 50%;
-  right: 2px;
-  z-index: 0;
-  width: 22px;
-  height: 22px;
+  left: 13px;
+  z-index: 1;
+  width: 18px;
+  height: 18px;
+  border: 2px solid #a4a4a4;
   border-radius: 50%;
-  background: var(--detach-color);
+  background: transparent;
   pointer-events: none;
-  opacity: 0;
-  transform: translate3d(0, -50%, 0) scale(.25);
+  transform: translate3d(0,-50%,0);
   transition:
-    transform 680ms cubic-bezier(.2,1.42,.3,1),
-    opacity 220ms ease;
+    left 760ms cubic-bezier(.22,1,.36,1),
+    border-color 360ms ease,
+    background-color 360ms ease,
+    transform 760ms cubic-bezier(.22,1,.36,1);
 }
-
-.bauhaus-detach:hover::before,
-.bauhaus-detach:focus-visible::before {
-  animation: bauhaus-neck 680ms ease-out both;
+.bauhaus-detach:is(:hover,:focus-visible):not(:disabled) {
+  color: var(--detach-ink);
+  border-color: var(--detach-color);
 }
-
-.bauhaus-detach:hover::after,
-.bauhaus-detach:focus-visible::after {
-  opacity: 1;
-  transform: translate3d(45px, -50%, 0) scale(1);
+.bauhaus-detach:is(:hover,:focus-visible):not(:disabled)::before {
+  transform: scaleX(1);
 }
-
-.bauhaus-detach:disabled::before,
-.bauhaus-detach:disabled::after { animation: none; opacity: 0; }
-
-/* El contenido permanece por encima de la esfera al emerger. */
-.bauhaus-detach > * { position: relative; z-index: 1; }
-
-@keyframes bauhaus-neck {
-  0%   { opacity: 0; transform: translateY(-50%) scaleX(.2); }
-  20%  { opacity: 1; transform: translateY(-50%) scaleX(.75); }
-  40%  { opacity: 1; transform: translateY(-50%) scaleX(1.3); }
-  65%  { opacity: .5; transform: translateY(-50%) scaleX(.55); }
-  100% { opacity: 0; transform: translateY(-50%) scaleX(.05); }
+.bauhaus-detach:is(:hover,:focus-visible):not(:disabled)::after {
+  left: calc(100% - 31px);
+  background-color: var(--detach-ink);
+  border-color: var(--detach-ink);
+  transform: translate3d(0,-50%,0) scale(.72);
 }
-
+.bauhaus-detach > * { position: relative; z-index: 2; }
 @media (hover: none) {
-  .bauhaus-detach::before,
   .bauhaus-detach::after { display: none; }
+  .bauhaus-detach { padding-left: 24px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .bauhaus-detach::before { animation: none !important; }
-  .bauhaus-detach::after { transition: none; }
+  .bauhaus-detach,
+  .bauhaus-detach::before,
+  .bauhaus-detach::after { transition: none !important; }
 }
