@@ -4,10 +4,10 @@ import Image from "next/image";
 import { useState } from "react";
 
 const navLinks = [
-  { label: "Proyectos", href: "#proyectos" },
-  { label: "Servicios", href: "#servicios" },
-  { label: "Proceso", href: "#proceso" },
-  { label: "Sobre mí", href: "#sobre-mi" },
+  { label: "Proyectos", href: "#proyectos", color: "#2896a4", ink: "#ffffff" },
+  { label: "Servicios", href: "#servicios", color: "#e6b72e", ink: "#080808" },
+  { label: "Proceso", href: "#proceso", color: "#ea743c", ink: "#080808" },
+  { label: "Sobre mí", href: "#sobre-mi", color: "#d13439", ink: "#ffffff" },
 ];
 
 export default function Navbar() {
@@ -29,14 +29,32 @@ export default function Navbar() {
             />
           </a>
 
-          <nav aria-label="Navegación principal" className="hidden items-center gap-7 xl:gap-11 lg:flex">
+          <nav aria-label="Navegación principal" className="hidden items-center gap-1 lg:flex xl:gap-3">
             {navLinks.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
-                className="text-[13px] font-normal tracking-[-.02em] text-white/80 transition-colors duration-200 hover:text-white xl:text-sm"
+                className="group relative isolate inline-flex min-h-11 items-center justify-center px-4 py-3 text-[13px] tracking-[-.02em] text-white/80 outline-offset-2 xl:px-5 xl:text-sm"
               >
-                {link.label}
+                {/* Pieza negra desplazada: da profundidad sin alterar la estructura. */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-[5px] translate-x-[5px] translate-y-[5px] -skew-x-[12deg] bg-[#343434] opacity-0 transition-[opacity,transform] duration-300 ease-out motion-reduce:transition-none group-hover:opacity-100 group-focus-visible:opacity-100"
+                />
+                {/* Cara de color Bauhaus; se despliega solo en hover/focus. */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-[5px] -skew-x-[12deg] scale-[.88] opacity-0 transition-[opacity,transform] duration-300 ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:transition-none group-hover:-translate-x-[3px] group-hover:-translate-y-[3px] group-hover:scale-100 group-hover:opacity-100 group-focus-visible:scale-100 group-focus-visible:opacity-100"
+                  style={{ backgroundColor: link.color }}
+                />
+                <span
+                  className="relative z-10 font-normal transition-[color,transform] duration-300 ease-out group-hover:-translate-x-[3px] group-hover:-translate-y-[3px] group-hover:font-semibold group-focus-visible:font-semibold"
+                  style={{ ["--hover-ink" as string]: link.ink }}
+                >
+                  <span className="group-hover:text-[var(--hover-ink)] group-focus-visible:text-[var(--hover-ink)]">
+                    {link.label}
+                  </span>
+                </span>
               </a>
             ))}
           </nav>
