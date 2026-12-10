@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
 import SectionNext from "./SectionNext";
 
 const qualities = [
@@ -134,15 +133,8 @@ export default function About() {
 
         <div className="mt-14 md:mt-20">
           <p className="mb-2 text-lg font-bold md:text-xl">Hola, soy</p>
-          <h2 className="relative w-fit max-w-full">
-            <span className="sr-only">Leonardo</span>
-            <Image
-              src="/logo-blanco.png"
-              alt=""
-              width={840}
-              height={330}
-              className="h-auto w-[min(78vw,640px)] max-w-full object-contain object-left"
-            />
+          <h2 className="text-[20vw] font-black leading-[0.82] tracking-[-0.08em] sm:text-[17vw] lg:text-[145px]">
+            Leonardo<span className="text-[#ea743c]">.</span>
           </h2>
           <p className="mt-12 max-w-5xl text-2xl font-semibold leading-[1.15] tracking-[-0.035em] sm:text-3xl md:text-4xl lg:text-5xl">
             Diseño y desarrollo soluciones digitales que combinan{" "}
