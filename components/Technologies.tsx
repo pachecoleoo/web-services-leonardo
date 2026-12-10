@@ -12,7 +12,6 @@ type Piece = {
   w: number;
   h: number;
   color: string;
-  dark?: boolean;
 };
 
 const iconBase = "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/";
@@ -31,16 +30,16 @@ const tickerTechnologies = [
 ];
 
 const initialPieces: Piece[] = [
-  { id: "idea", title: "LA IDEA", x: 1, y: 0, w: 2, h: 2, color: "#e6b72e", dark: true },
-  { id: "react", title: "React", icon: iconBase + "react/react-original.svg", x: 0, y: 0, w: 1, h: 2, color: "#f4ecde", dark: true },
-  { id: "ts", title: "TypeScript", icon: iconBase + "typescript/typescript-original.svg", x: 3, y: 0, w: 1, h: 2, color: "#268fa1" },
-  { id: "js", title: "JavaScript", icon: iconBase + "javascript/javascript-original.svg", x: 0, y: 2, w: 1, h: 2, color: "#f4ecde", dark: true },
-  { id: "tailwind", title: "Tailwind", icon: iconBase + "tailwindcss/tailwindcss-original.svg", x: 3, y: 2, w: 1, h: 2, color: "#d44836" },
-  { id: "node", title: "Node.js", icon: iconBase + "nodejs/nodejs-original.svg", x: 1, y: 2, w: 2, h: 1, color: "#f4ecde", dark: true },
-  { id: "mongo", title: "MongoDB", icon: iconBase + "mongodb/mongodb-original.svg", x: 1, y: 3, w: 1, h: 1, color: "#ea743c" },
-  { id: "postgres", title: "PostgreSQL", icon: iconBase + "postgresql/postgresql-original.svg", x: 2, y: 3, w: 1, h: 1, color: "#f4ecde", dark: true },
-  { id: "git", title: "Git", icon: iconBase + "git/git-original.svg", x: 0, y: 4, w: 1, h: 1, color: "#f4ecde", dark: true },
-  { id: "vercel", title: "Vercel", icon: iconBase + "vercel/vercel-original.svg", x: 3, y: 4, w: 1, h: 1, color: "#f4ecde", dark: true },
+  { id: "idea", title: "LA IDEA", x: 1, y: 0, w: 2, h: 2, color: "#e6b72e" },
+  { id: "react", title: "React", icon: iconBase + "react/react-original.svg", x: 0, y: 0, w: 1, h: 2, color: "#efe8d9" },
+  { id: "ts", title: "TypeScript", icon: iconBase + "typescript/typescript-original.svg", x: 3, y: 0, w: 1, h: 2, color: "#efe8d9" },
+  { id: "js", title: "JavaScript", icon: iconBase + "javascript/javascript-original.svg", x: 0, y: 2, w: 1, h: 2, color: "#efe8d9" },
+  { id: "tailwind", title: "Tailwind", icon: iconBase + "tailwindcss/tailwindcss-original.svg", x: 3, y: 2, w: 1, h: 2, color: "#efe8d9" },
+  { id: "node", title: "Node.js", icon: iconBase + "nodejs/nodejs-original.svg", x: 1, y: 2, w: 2, h: 1, color: "#efe8d9" },
+  { id: "mongo", title: "MongoDB", icon: iconBase + "mongodb/mongodb-original.svg", x: 1, y: 3, w: 1, h: 1, color: "#efe8d9" },
+  { id: "postgres", title: "PostgreSQL", icon: iconBase + "postgresql/postgresql-original.svg", x: 2, y: 3, w: 1, h: 1, color: "#efe8d9" },
+  { id: "git", title: "Git", icon: iconBase + "git/git-original.svg", x: 0, y: 4, w: 1, h: 1, color: "#efe8d9" },
+  { id: "vercel", title: "Vercel", icon: iconBase + "vercel/vercel-original.svg", x: 3, y: 4, w: 1, h: 1, color: "#efe8d9" },
 ];
 
 function canMove(pieces: Piece[], piece: Piece, dx: number, dy: number) {
@@ -56,40 +55,10 @@ function canMove(pieces: Piece[], piece: Piece, dx: number, dy: number) {
   );
 }
 
-/* Paleta y retícula del afiche: marfil + negro, ángulos rectos y espacios vacíos. */
-function BauhausIdeaArtwork() {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 240 240" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 h-full w-full">
-      <rect width="240" height="240" fill="#efe8d9" />
-      {/* Trazos ortogonales alrededor del centro, siguiendo la composición del póster. */}
-      <path d="M0 0H82V39H39V82H0Z" fill="#111111" />
-      <path d="M158 0H240V39H201V80H158Z" fill="#111111" />
-      <path d="M0 158H40V202H82V240H0Z" fill="#111111" />
-      <path d="M200 158H240V240H158V201H200Z" fill="#111111" />
-      <rect x="53" y="52" width="32" height="32" fill="#111111" />
-      <rect x="157" y="53" width="29" height="29" fill="#111111" />
-      <path d="M49 0V49H0M192 0V48H240M0 191H49V240M240 192H192V240" fill="none" stroke="#111111" strokeWidth="4" />
-      <path d="M100 20H140V42H100ZM101 198H139V220H101Z" fill="#111111" />
-    </svg>
-  );
-}
-
-function BauhausExitArtwork() {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 240 38" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 h-full w-full">
-      <rect width="240" height="38" fill="#efe8d9" />
-      <path d="M0 0H45V14H19V38H0ZM195 0H240V38H221V14H195Z" fill="#111111" />
-      <rect x="49" y="0" width="19" height="13" fill="#111111" />
-      <rect x="172" y="25" width="19" height="13" fill="#111111" />
-      <path d="M69 38V26H91M171 0V12H149" stroke="#111111" strokeWidth="3" fill="none" />
-    </svg>
-  );
-}
-
 function Lightbulb({ lit = false }: { lit?: boolean }) {
   return (
     <svg aria-hidden="true" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"
-      className={lit ? "drop-shadow-[0_0_9px_rgba(255,255,255,.9)]" : ""}>
+      className={lit ? "drop-shadow-[0_0_8px_rgba(17,17,17,.35)]" : ""}>
       <path d="M9 18h6M10 22h4M9 18c0-2-4-4-4-9a7 7 0 0 1 14 0c0 5-4 7-4 9M9 14c1.7 1 4.3 1 6 0" />
     </svg>
   );
@@ -240,20 +209,17 @@ export default function Technologies() {
                         width: (piece.w / 4 * 100) + "%",
                         height: (piece.h / 5 * 100) + "%",
                       }}
-                      className="absolute cursor-grab p-[2.5px] text-left outline-offset-[-5px] transition-[left,top] duration-[370ms] ease-[cubic-bezier(.22,1,.36,1)] active:cursor-grabbing focus-visible:z-20"
+                      className="absolute cursor-grab p-[3px] text-left outline-offset-[-5px] transition-[left,top] duration-[370ms] ease-[cubic-bezier(.22,1,.36,1)] active:cursor-grabbing focus-visible:z-20"
                     >
                       <span
                         className={"relative flex h-full w-full flex-col items-center justify-center overflow-hidden px-0.5 text-center transition-shadow " + (active ? "ring-[3px] ring-inset ring-[#080808]/55" : "")}
-                        style={{ backgroundColor: piece.color, color: piece.dark ? "#080808" : "white" }}
+                        style={{ backgroundColor: piece.color, color: "#111111" }}
                       >
                         {piece.id === "idea" ? (
                           <>
-                            <BauhausIdeaArtwork />
-                            <span className="relative z-10 flex flex-col items-center text-[#111111]">
-                              <span className="mb-1 scale-[.8] sm:scale-90"><Lightbulb lit={won} /></span>
-                              <span className="whitespace-nowrap text-[10px] font-black uppercase tracking-[.14em] sm:text-xs">
-                                {won ? "SOLUCIÓN" : "LA IDEA"}
-                              </span>
+                            <span className="mb-1 scale-[.8] sm:scale-90"><Lightbulb lit={won} /></span>
+                            <span className="text-[10px] font-black uppercase tracking-[.14em] sm:text-xs">
+                              {won ? "SOLUCIÓN" : "LA IDEA"}
                             </span>
                           </>
                         ) : (
@@ -265,7 +231,7 @@ export default function Technologies() {
                                 src={piece.icon}
                                 alt=""
                                 aria-hidden="true"
-                                className="mb-1.5 h-7 w-7 object-contain sm:h-8 sm:w-8"
+                                className="mb-1.5 h-7 w-7 object-contain brightness-0 sm:h-8 sm:w-8"
                               />
                             )}
                             <span className="max-w-full break-words px-1 text-[10px] font-black leading-tight tracking-[-.02em] sm:text-[11px]">{piece.title}</span>
@@ -283,9 +249,8 @@ export default function Technologies() {
               </div>
             </div>
 
-            <div className="relative mx-auto flex w-1/2 min-h-9 items-center justify-center overflow-hidden border-x-[5px] border-b-[5px] border-[#080808] text-[#080808] sm:border-x-[7px] sm:border-b-[7px]">
-              <BauhausExitArtwork />
-              <span className="relative z-10 bg-[#efe8d9] px-3 py-1 text-[10px] font-black uppercase tracking-[.17em]">↓ SALIDA</span>
+            <div className="mx-auto flex w-1/2 min-h-9 items-center justify-center border-x-[5px] border-b-[5px] border-[#080808] bg-[#e6b72e] text-[#111111] sm:border-x-[7px] sm:border-b-[7px]">
+              <span className="px-3 py-1 text-[10px] font-black uppercase tracking-[.17em]">↓ SALIDA</span>
             </div>
 
             <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
