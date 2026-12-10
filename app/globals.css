@@ -1,5 +1,10 @@
 @import "tailwindcss";
 
+@theme inline {
+  --font-sans: var(--font-space-grotesk), Arial, sans-serif;
+}
+
+
 :root {
   --turquesa: #2896a4;
   --rojo: #d13439;
@@ -7,17 +12,45 @@
   --negro: #080808;
   --blanco: #ffffff;
 }
-
-html {
-  scroll-behavior: smooth;
+html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+body { margin: 0; background: #080808; color: #080808; font-family: var(--font-space-grotesk), Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+* { box-sizing: border-box; }
+::selection { background: #2896a4; color: white; }
+a, button { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid #ea743c; outline-offset: 4px; }
+@keyframes reveal-up { from { opacity: 0; transform: translateY(34px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes float-slow { 0%,100% { transform: translate3d(0,0,0); } 50% { transform: translate3d(0,-20px,0); } }
+@keyframes ticker-move { to { transform: translateX(-50%); } }
+.animate-reveal { animation: reveal-up .95s cubic-bezier(.2,.8,.2,1) both; }
+.animate-reveal-delay { animation: reveal-up 1.05s .18s cubic-bezier(.2,.8,.2,1) both; }
+.animate-float { animation: float-slow 7s ease-in-out infinite; }
+.ticker-track { animation: ticker-move 26s linear infinite; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
 
-body {
-  margin: 0;
-  background: var(--blanco);
-  color: var(--negro);
+/* Pruebas comparativas de fondos: A = Hero, B = Proyectos, C = Sobre mí. */
+.texture-grain-dark {
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22180%22%20height%3D%22180%22%3E%3Cfilter%20id%3D%22n%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.85%22%20numOctaves%3D%223%22%20stitchTiles%3D%22stitch%22%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23ffffff%22%20filter%3D%22url(%23n)%22%20opacity%3D%22.22%22%2F%3E%3C%2Fsvg%3E");
+  background-size: 180px 180px;
+  opacity: .62;
+  mix-blend-mode: screen;
 }
-
-* {
-  box-sizing: border-box;
+.texture-tech {
+  background-color: #090909;
+  background-image:
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22180%22%20height%3D%22180%22%3E%3Cfilter%20id%3D%22n%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.85%22%20numOctaves%3D%223%22%20stitchTiles%3D%22stitch%22%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23ffffff%22%20filter%3D%22url(%23n)%22%20opacity%3D%22.22%22%2F%3E%3C%2Fsvg%3E"),
+    radial-gradient(ellipse 55% 35% at 93% 16%, rgba(40, 150, 164, .19), transparent 80%),
+    radial-gradient(ellipse 42% 42% at 6% 86%, rgba(209, 52, 57, .12), transparent 85%);
+  background-size: 180px 180px, auto, auto;
+}
+.texture-paper {
+  background-color: #ebe8e1;
+  background-image:
+    radial-gradient(ellipse 65% 58% at 88% 12%, rgba(197, 177, 150, .22), transparent 80%),
+    radial-gradient(ellipse 50% 48% at 5% 82%, rgba(40, 150, 164, .07), transparent 82%),
+    repeating-linear-gradient(120deg, rgba(70, 66, 58, .035) 0px, transparent 1px, transparent 8px),
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22180%22%20height%3D%22180%22%3E%3Cfilter%20id%3D%22n%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.8%22%20numOctaves%3D%223%22%20stitchTiles%3D%22stitch%22%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23202020%22%20filter%3D%22url(%23n)%22%20opacity%3D%22.45%22%2F%3E%3C%2Fsvg%3E");
+  background-size: auto, auto, auto, 160px 160px;
+  background-blend-mode: normal, normal, normal, multiply;
 }

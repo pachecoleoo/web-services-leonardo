@@ -17,13 +17,8 @@ const socialLinks = [
     icon: <InstagramIcon />,
   },
   {
-    label: "LinkedIn",
-    href: "https://www.linkedin.com/in/TUUSUARIO",
-    icon: <LinkedInIcon />,
-  },
-  {
     label: "GitHub",
-    href: "https://github.com/TUUSUARIO",
+    href: "https://github.com/pachecoleoo",
     icon: <GitHubIcon />,
   },
 ];
@@ -78,7 +73,7 @@ export default function Footer() {
   return (
     <footer
       ref={footerRef}
-      className="relative overflow-hidden rounded-t-[1.25rem] bg-black px-6 pb-8 pt-20 text-white md:px-10 lg:px-16"
+      className="relative overflow-hidden rounded-t-[1.25rem] texture-tech px-6 pb-8 pt-20 text-white md:px-10 lg:px-16"
     >
       {/* Fondo animado por scroll */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden bg-black">
