@@ -147,8 +147,8 @@ export default function Technologies() {
   ];
 
   return (
-    <section id="tecnologias" className=" px-5 py-20 text-white md:px-10 md:py-24 lg:px-16 lg:py-24">
-      <div className="mx-auto max-w-[1150px]">
+    <section id="tecnologias" className="px-5 py-20 text-white md:px-10 md:py-24 lg:px-16 lg:py-24">
+      <div data-section-enter className="mx-auto w-full max-w-[1150px]">
         <div className="relative inline-flex items-center">
           <div aria-hidden="true" className="absolute inset-0 translate-x-[5px] translate-y-[5px] -skew-x-12 bg-[#ea743c]/35" />
           <div className="relative inline-flex -skew-x-12 items-center gap-4 border border-black/10 bg-[#080808] px-6 py-3 text-white transition-transform duration-300 hover:-translate-y-1">
