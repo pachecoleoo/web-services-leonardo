@@ -43,7 +43,7 @@ export default function Process() {
   const [visibleSteps, setVisibleSteps] = useState(1);
 
   return (
-    <section id="proceso" className="px-5 py-24 text-white md:px-10 md:py-32 lg:px-16 lg:py-40">
+    <section id="proceso" className="px-5 py-16 text-white md:px-10 md:py-20 lg:px-16 lg:py-24">
       <div data-section-enter className="mx-auto w-full max-w-[1150px]">
         <div className="relative inline-flex items-center">
             <div aria-hidden="true" className="absolute inset-0 translate-x-[5px] translate-y-[5px] -skew-x-12 bg-[#ea743c]/35" />
