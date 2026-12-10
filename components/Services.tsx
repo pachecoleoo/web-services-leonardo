@@ -1,7 +1,7 @@
 const services = [
   {
     number: "01",
-    image: "/Fotos/foto1.png",
+    image: "/Fotos/foto1.JPG",
     title: "Sitios web",
     description:
       "Landing pages y sitios corporativos modernos, rápidos y adaptados a todos los dispositivos.",
@@ -9,7 +9,7 @@ const services = [
   },
   {
     number: "02",
-    image: "/Fotos/foto2.png",
+    image: "/Fotos/foto2.JPG",
     title: "Sistemas a medida",
     description:
       "Soluciones personalizadas para optimizar procesos, organizar información y mejorar la gestión.",
@@ -17,7 +17,7 @@ const services = [
   },
   {
     number: "03",
-    image: "/Fotos/foto3.png",
+    image: "/Fotos/foto3.JPG",
     title: "Desarrollo integral",
     description:
       "Acompañamiento desde la idea inicial hasta el diseño, desarrollo, publicación y mantenimiento.",

@@ -14,7 +14,7 @@ const steps = [
   {
     number: "02",
     title: "Planifico",
-    icon: "/iconos/planifico2.png",
+    icon: "/iconos/planifico.png",
     description:
       "Definimos la mejor solución, la estructura y el camino que vamos a seguir.",
     color: "#d13439",
@@ -22,7 +22,7 @@ const steps = [
   {
     number: "03",
     title: "Desarrollo",
-    icon: "/iconos/desarrollo2.png",
+    icon: "/iconos/desarrollo.png",
     description:
       "Diseño y construyo la experiencia digital con foco en calidad y rendimiento.",
     color: "#2896a4",
@@ -30,7 +30,7 @@ const steps = [
   {
     number: "04",
     title: "Entrego y acompaño",
-    icon: "/iconos/entrego2.png",
+    icon: "/iconos/entrego3.png",
     description:
       "Publicamos el proyecto y continúo acompañándote en su funcionamiento y evolución.",
     color: "#ea743c",
@@ -122,18 +122,19 @@ export default function Process() {
                     <span className="h-2.5 w-2.5" style={{ backgroundColor: step.color }} aria-hidden="true" />
                   )}
                 </div>
-
-                <div className="relative z-10 flex min-h-[125px] flex-1 items-center justify-center px-2 py-8">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={step.icon}
-                    alt=""
-                    aria-hidden="true"
-                    draggable={false}
-                    loading="lazy"
-                    className="h-24 w-24 object-contain opacity-90 drop-shadow-[0_5px_15px_rgba(0,0,0,.18)] transition-[transform,opacity,filter] duration-500 ease-out group-hover:scale-110 group-hover:opacity-100 sm:h-28 sm:w-28 lg:h-32 lg:w-32"
-                  />
-                </div>
+<div className="relative z-10 flex min-h-[110px] flex-1 items-center justify-center px-2 pt-8 pb-4">
+  <div className="flex h-20 w-20 items-center justify-center rounded-[22px] border border-white/10 bg-white/[0.045] shadow-[0_10px_30px_rgba(0,0,0,.18)] backdrop-blur-sm transition-all duration-500 group-hover:scale-[1.03] group-hover:bg-white/[0.07] group-hover:border-white/20 sm:h-24 sm:w-24">
+    {/* eslint-disable-next-line @next/next/no-img-element */}
+    <img
+      src={step.icon}
+      alt=""
+      aria-hidden="true"
+      draggable={false}
+      loading="lazy"
+      className="h-10 w-10 object-contain opacity-70 grayscale brightness-0 invert transition-all duration-500 group-hover:opacity-95 sm:h-12 sm:w-12"
+    />
+  </div>
+</div>
 
                 <div className="relative z-10 mt-auto">
                   <h3 className="text-2xl font-black tracking-[-0.035em] lg:text-3xl">{step.title}</h3>
