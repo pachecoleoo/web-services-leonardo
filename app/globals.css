@@ -75,3 +75,42 @@ a, button { -webkit-tap-highlight-color: transparent; }
     transition: none;
   }
 }
+
+/* Bauhaus: una bolita se desprende de los CTA y permanece al costado mientras hay hover.
+   Solo para botones principales; no afecta controles pequeños ni el layout. */
+.bauhaus-detach {
+  position: relative;
+  isolation: isolate;
+  --detach-color: #ea743c;
+}
+.bauhaus-detach::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+  top: 50%;
+  right: 12px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background-color: var(--detach-color);
+  opacity: 0;
+  transform: translate3d(0, -50%, 0) scale(.35);
+  transition:
+    transform 520ms cubic-bezier(.22,1,.36,1),
+    opacity 280ms ease;
+}
+.bauhaus-detach:hover::after,
+.bauhaus-detach:focus-visible::after {
+  opacity: 1;
+  transform: translate3d(33px, -50%, 0) scale(1);
+}
+.bauhaus-detach:disabled::after {
+  opacity: 0;
+}
+@media (hover: none) {
+  .bauhaus-detach::after { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bauhaus-detach::after { transition: none; }
+}
