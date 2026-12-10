@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import SectionNext from "./SectionNext";
 
 const qualities = [
@@ -133,15 +134,22 @@ export default function About() {
 
         <div className="mt-14 md:mt-20">
           <p className="mb-2 text-lg font-bold md:text-xl">Hola, soy</p>
-          <h2 className="text-[20vw] font-black leading-[0.82] tracking-[-0.08em] sm:text-[17vw] lg:text-[145px]">
-            Leonardo<span className="text-[#ea743c]">.</span>
+          <h2 className="relative w-fit max-w-full">
+            <span className="sr-only">Leonardo</span>
+            <Image
+              src="/logo-blanco.png"
+              alt=""
+              width={840}
+              height={330}
+              className="h-auto w-[min(78vw,640px)] max-w-full object-contain object-left"
+            />
           </h2>
           <p className="mt-12 max-w-5xl text-2xl font-semibold leading-[1.15] tracking-[-0.035em] sm:text-3xl md:text-4xl lg:text-5xl">
             Diseño y desarrollo soluciones digitales que combinan{" "}
             <span className="text-[#2896a4]">estrategia</span>, identidad y{" "}
             <span className="text-[#d13439]">tecnología</span>.
           </p>
-          <p className="mt-8 max-w-2xl text-base leading-relaxed text-black/60 md:text-lg">
+          <p className="mt-8 max-w-2xl text-base leading-relaxed text-white/80 md:text-lg">
             Mi objetivo es crear sitios y sistemas que no solo se vean bien, sino que también sean claros,
             funcionales y ayuden a potenciar cada proyecto.
           </p>
@@ -150,7 +158,7 @@ export default function About() {
 
       <div className="mx-auto mt-16 w-full max-w-[1150px] md:mt-24">
         <div className="flex items-center justify-between border-b border-white/15 pb-4">
-          <p className="text-[10px] font-black uppercase tracking-[.2em] text-black/45">
+          <p className="text-[10px] font-black uppercase tracking-[.2em] text-white/80">
             Tres pilares. Una misma visión.
           </p>
           <span className="text-[10px] font-bold tracking-[.12em] text-white/40">01 — 03</span>
