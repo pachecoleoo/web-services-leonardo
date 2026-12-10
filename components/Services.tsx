@@ -32,7 +32,7 @@ export default function Services() {
   return (
     <section
       id="servicios"
-      className="texture-paper px-6 py-24 text-[#080808] md:px-10 md:py-32 lg:px-16 lg:py-40"
+      className="texture-tech px-6 py-24 text-white" md:px-10 md:py-32 lg:px-16 lg:py-40"
     >
       <div className="mx-auto max-w-[1500px]">
         <div className="relative inline-flex items-center">
@@ -58,17 +58,17 @@ export default function Services() {
             </span>
           </h2>
 
-          <p className="max-w-xl text-lg leading-relaxed text-black/60 md:text-xl">
+          <p className="max-w-xl text-lg leading-relaxed text-white/65 md:text-xl">
             Desarrollo soluciones digitales a medida, desde una landing page
             hasta un sistema completo.
           </p>
         </div>
 
-        <div className="mt-20 border-t border-black/15 lg:mt-28">
+        <div className="mt-20 border-t border-white/15 lg:mt-28">
           {services.map((service) => (
             <article
               key={service.number}
-              className="group relative isolate grid min-h-[180px] items-center gap-5 overflow-hidden border-b border-black/15 px-6 py-9 text-white sm:px-8 lg:min-h-[195px] lg:grid-cols-[90px_1fr_0.8fr_50px] lg:gap-10 lg:px-10"
+              className="group relative isolate grid min-h-[180px] items-center gap-5 overflow-hidden border-b border-white/15 px-6 py-9 text-white sm:px-8 lg:min-h-[195px] lg:grid-cols-[90px_1fr_0.8fr_50px] lg:gap-10 lg:px-10"
             >
               {/* Fotografía de fondo */}
               <div
