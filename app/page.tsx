@@ -8,12 +8,14 @@ import Technologies from "@/components/Technologies";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import SectionProgress from "@/components/SectionProgress";
+import ScrollSparks from "@/components/ScrollSparks";
 
 export default function Home() {
   return (
     <main className="site-canvas overflow-hidden text-white">
       <Navbar />
       <SectionProgress />
+      <ScrollSparks />
       <Hero />
       <About />
       <Projects />
