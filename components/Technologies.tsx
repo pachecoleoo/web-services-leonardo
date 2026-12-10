@@ -232,7 +232,7 @@ export default function Technologies() {
                                 src={piece.icon}
                                 alt=""
                                 aria-hidden="true"
-                                className={"mb-1.5 h-7 w-7 object-contain sm:h-8 sm:w-8 " + (!piece.dark ? "brightness-0 invert opacity-100" : "brightness-0 opacity-95")}
+                                className="mb-1.5 h-7 w-7 object-contain sm:h-8 sm:w-8"
                               />
                             )}
                             <span className="max-w-full break-words px-1 text-[10px] font-black leading-tight tracking-[-.02em] sm:text-[11px]">{piece.title}</span>
@@ -292,7 +292,7 @@ export default function Technologies() {
                   {tickerTechnologies.map((technology) => (
                     <div key={technology.name} className="flex shrink-0 items-center gap-2.5 whitespace-nowrap">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={technology.icon} alt="" draggable={false} loading="lazy" className="h-6 w-6 object-contain opacity-80 grayscale sm:h-7 sm:w-7" />
+                      <img src={technology.icon} alt="" draggable={false} loading="lazy" className="h-6 w-6 object-contain sm:h-7 sm:w-7" />
                       <span className="text-xs font-bold tracking-[-.02em] text-black/55 sm:text-sm">{technology.name}</span>
                     </div>
                   ))}
