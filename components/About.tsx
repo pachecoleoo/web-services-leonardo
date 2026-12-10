@@ -10,15 +10,15 @@ const qualities = [
     description: "Experiencias digitales que se sienten propias. Identidad, claridad y detalle en cada pantalla.",
     color: "#2896a4",
     eyebrow: "IDENTIDAD / EXPERIENCIA",
-    images: ["/Fotos/diseño.png", "/Fotos/diseño.webp", "/Fotos/diseño.jpeg", "/Fotos/diseño.jpg", "/Fotos/diseno.png", "/Fotos/diseno.webp"],
-  },
+    images: ["/Fotos/desarrollo.png"],
+  },    
   {
     number: "02",
     title: "Desarrollo",
     description: "Ideas convertidas en productos reales: tecnología sólida, rendimiento y soluciones que funcionan.",
     color: "#d13439",
     eyebrow: "CÓDIGO / FUNCIONALIDAD",
-    images: ["/Fotos/programacion.png", "/Fotos/programacion.jpeg", "/Fotos/programacion.webp", "/Fotos/programacionfondo.png", "/Fotos/programacionChat.png", "/Fotos/desarrollo.png", "/Fotos/desarrollo.jpeg"],
+    images: [ "/Fotos/programacionfondo.png", "/Fotos/programacionChat.png", "/Fotos/desarrollo.png", "/Fotos/desarrollo.jpeg"],
   },
   {
     number: "03",
