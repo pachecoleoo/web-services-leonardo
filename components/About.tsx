@@ -121,7 +121,7 @@ function QualityRow({ quality, index }: { quality: (typeof qualities)[number]; i
 
 export default function About() {
   return (
-    <section id="sobre-mi" className="texture-tech overflow-hidden px-6 pt-24 text-white md:px-10 md:pt-32 lg:px-16 lg:pt-40">
+    <section id="sobre-mi" className=" overflow-hidden px-6 pt-24 text-white md:px-10 md:pt-32 lg:px-16 lg:pt-40">
       <div className="mx-auto w-full max-w-[1180px]">
         <div className="relative inline-flex items-center">
           <div aria-hidden="true" className="absolute inset-0 translate-x-[5px] translate-y-[5px] -skew-x-12 bg-[#ea743c]/35" />
