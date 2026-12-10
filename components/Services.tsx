@@ -1,3 +1,6 @@
+
+import SectionNext from "./SectionNext";
+
 const services = [
   {
     number: "01",
@@ -25,8 +28,6 @@ const services = [
   },
 ];
 
-import SectionNext from "./SectionNext";
-
 export default function Services() {
   return (
     <section
@@ -35,10 +36,17 @@ export default function Services() {
     >
       <div className="mx-auto max-w-[1500px]">
         <div className="relative inline-flex items-center">
-          <div aria-hidden="true" className="absolute inset-0 translate-x-[5px] translate-y-[5px] -skew-x-12 bg-[#ea743c]/35" />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 translate-x-[5px] translate-y-[5px] -skew-x-12 bg-[#ea743c]/35"
+          />
           <div className="relative inline-flex -skew-x-12 items-center gap-4 border border-black/10 bg-[#080808] px-6 py-3 text-white transition-transform duration-300 hover:-translate-y-1">
-            <span className="skew-x-12 border-r border-white/30 pr-4 text-xs font-black text-[#65c3ce]">03</span>
-            <span className="skew-x-12 text-xs font-black uppercase tracking-[0.18em]">Servicios</span>
+            <span className="skew-x-12 border-r border-white/30 pr-4 text-xs font-black text-[#65c3ce]">
+              03
+            </span>
+            <span className="skew-x-12 text-xs font-black uppercase tracking-[0.18em]">
+              Servicios
+            </span>
           </div>
         </div>
 
@@ -62,30 +70,46 @@ export default function Services() {
               key={service.number}
               className="group relative isolate grid min-h-[180px] items-center gap-5 overflow-hidden border-b border-black/15 px-6 py-9 text-white sm:px-8 lg:min-h-[195px] lg:grid-cols-[90px_1fr_0.8fr_50px] lg:gap-10 lg:px-10"
             >
-              {/* Foto original: visible mientras no hay hover. */}
+              {/* Fotografía de fondo */}
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 -z-30 bg-cover bg-center bg-no-repeat transition-transform duration-700 group-hover:scale-[1.025]"
-                style={{ backgroundImage: `url("${service.image}")` }}
+                style={{
+                  backgroundImage: `url("${service.image}")`,
+                }}
               />
 
-              <article
-                className="relative isolate grid min-h-[175px] items-center gap-4 overflow-hidden bg-[#080808] px-8 py-7 text-white transition-transform duration-500 group-hover:-translate-y-1 sm:px-12 lg:min-h-[195px] lg:grid-cols-[64px_1fr_0.85fr_32px] lg:gap-8 lg:px-16"
-                style={{ clipPath: "polygon(2.5% 0, 100% 0, 97.5% 100%, 0 100%)" }}
-              >
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0 -z-20 bg-cover bg-center bg-no-repeat opacity-85 transition-transform duration-700 group-hover:scale-[1.04]"
-                  style={{ backgroundImage: `url("${service.image}")` }}
-                />
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0 -z-10 bg-gradient-to-r from-[#080808]/90 via-[#080808]/70 to-[#080808]/75"
-                />
+              {/* Capa oscura para mejorar la lectura */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 -z-20 bg-[#080808]/65"
+              />
 
-                <span className="relative z-10 text-xs font-black" style={{ color: service.color }}>
-                  {service.number}
-                </span>
+              {/* Color difuminado que avanza con hover */}
+              <div
+  aria-hidden="true"
+  className="pointer-events-none absolute inset-0 -z-10 origin-left scale-x-0 transition-transform duration-[750ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100"
+>
+  {/* Base del color */}
+  <div
+    className="absolute inset-0 opacity-70"
+    style={{
+      backgroundImage: `linear-gradient(90deg, ${service.color}ee 0%, ${service.color}c9 68%, ${service.color}88 100%)`,
+    }}
+  />
+
+  {/* Cola difuminada tipo humo */}
+  <div
+    className="absolute right-[-42px] top-0 h-full w-[130px] blur-3xl opacity-75"
+    style={{
+      backgroundColor: service.color,
+    }}
+  />
+</div>
+
+              <span className="relative z-10 text-xs font-black text-white/85 transition-colors duration-300 group-hover:text-white">
+                {service.number}
+              </span>
 
               <h3 className="relative z-10 text-3xl font-black tracking-[-0.045em] md:text-4xl lg:text-5xl">
                 {service.title}
@@ -120,6 +144,7 @@ export default function Services() {
           </a>
         </div>
       </div>
+
       <SectionNext href="#proceso" title="Proceso" number="04" />
     </section>
   );
