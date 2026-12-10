@@ -26,9 +26,9 @@ const socialLinks = [
 
 export default function Footer() {
   return (
-    <footer className="relative px-3 pb-3 pt-16 text-white sm:px-6 sm:pb-5 lg:px-8">
+    <footer className="relative bg-transparent px-3 pb-3 pt-3 text-white sm:px-6 sm:pb-5 sm:pt-5 lg:px-8">
       {/* El lienzo global sigue visible alrededor: misma envolvente que el Navbar. */}
-      <div className="relative mx-auto max-w-[1600px] overflow-hidden rounded-[24px] border border-white/10 bg-[#080808]/95 shadow-[0_18px_50px_rgba(0,0,0,.22)] backdrop-blur-xl sm:rounded-[28px]">
+      <div className="relative mx-auto max-w-[1600px] overflow-hidden rounded-[24px] border border-white/10 bg-[#080808]/80 shadow-[0_18px_50px_rgba(0,0,0,.18)] backdrop-blur-xl sm:rounded-[28px]">
         {/* Resplandor contenido, sin crear un fondo nuevo para la página. */}
         <div aria-hidden="true" className="pointer-events-none absolute -right-32 -top-48 h-72 w-72 rounded-full bg-[#2896a4]/[0.09] blur-[90px]" />
         <div aria-hidden="true" className="pointer-events-none absolute -bottom-52 left-1/4 h-72 w-72 rounded-full bg-[#d13439]/[0.06] blur-[100px]" />
