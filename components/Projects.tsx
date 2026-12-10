@@ -21,8 +21,8 @@ import SectionNext from "./SectionNext";
 
 export default function Projects() {
   return (
-    <section id="proyectos" className=" px-6 py-24 text-white sm:px-10 md:py-32 lg:px-16 lg:py-40">
-      <div className="mx-auto max-w-[1500px]">
+    <section id="proyectos" className="px-5 py-24 text-white md:px-10 md:py-32 lg:px-16 lg:py-40">
+      <div data-section-enter className="mx-auto w-full max-w-[1150px]">
         <div className="flex flex-wrap items-center justify-between gap-5 border-b border-white/20 pb-5">
           <div className="relative inline-flex items-center">
             <div aria-hidden="true" className="absolute inset-0 translate-x-[5px] translate-y-[5px] -skew-x-12 bg-[#ea743c]/35" />
