@@ -73,7 +73,7 @@ export default function Footer() {
   return (
     <footer
       ref={footerRef}
-      className="relative overflow-hidden rounded-t-[1.25rem]  px-6 pb-8 pt-20 text-white md:px-10 lg:px-16"
+      className="relative overflow-hidden rounded-t-[1.25rem] px-5 pb-8 pt-20 text-white md:px-10 lg:px-16"
     >
       {/* Fondo animado por scroll */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden bg-black">
@@ -147,7 +147,7 @@ export default function Footer() {
           }}
         />
       </div>
-      <div className="relative z-10 mx-auto max-w-[1500px]">
+      <div data-section-enter className="relative z-10 mx-auto w-full max-w-[1150px]">
         <div className="grid gap-14 pb-16 md:grid-cols-[1fr_auto] md:items-end">
           {/* Marca */}
           <div>
