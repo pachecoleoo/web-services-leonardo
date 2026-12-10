@@ -51,7 +51,7 @@ export default function SectionProgress() {
     };
   }, []);
 
-  const onDark = [0, 2, 4, 6].includes(activeIndex);
+  const onDark = true;
 
   return (
     <>
