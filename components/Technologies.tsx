@@ -32,13 +32,13 @@ const tickerTechnologies = [
 const initialPieces: Piece[] = [
   { id: "idea", title: "LA IDEA", x: 1, y: 0, w: 2, h: 2, color: "#e6b72e" },
   { id: "react", title: "React", icon: iconBase + "react/react-original.svg", x: 0, y: 0, w: 1, h: 2, color: "#efe8d9" },
-  { id: "ts", title: "TypeScript", icon: iconBase + "typescript/typescript-original.svg", x: 3, y: 0, w: 1, h: 2, color: "#efe8d9" },
+  { id: "ts", title: "TypeScript", icon: iconBase + "typescript/typescript-original.svg", x: 3, y: 0, w: 1, h: 2, color: "#111111" },
   { id: "js", title: "JavaScript", icon: iconBase + "javascript/javascript-original.svg", x: 0, y: 2, w: 1, h: 2, color: "#efe8d9" },
   { id: "tailwind", title: "Tailwind", icon: iconBase + "tailwindcss/tailwindcss-original.svg", x: 3, y: 2, w: 1, h: 2, color: "#efe8d9" },
   { id: "node", title: "Node.js", icon: iconBase + "nodejs/nodejs-original.svg", x: 1, y: 2, w: 2, h: 1, color: "#efe8d9" },
-  { id: "mongo", title: "MongoDB", icon: iconBase + "mongodb/mongodb-original.svg", x: 1, y: 3, w: 1, h: 1, color: "#efe8d9" },
+  { id: "mongo", title: "MongoDB", icon: iconBase + "mongodb/mongodb-original.svg", x: 1, y: 3, w: 1, h: 1, color: "#111111" },
   { id: "postgres", title: "PostgreSQL", icon: iconBase + "postgresql/postgresql-original.svg", x: 2, y: 3, w: 1, h: 1, color: "#efe8d9" },
-  { id: "git", title: "Git", icon: iconBase + "git/git-original.svg", x: 0, y: 4, w: 1, h: 1, color: "#efe8d9" },
+  { id: "git", title: "Git", icon: iconBase + "git/git-original.svg", x: 0, y: 4, w: 1, h: 1, color: "#111111" },
   { id: "vercel", title: "Vercel", icon: iconBase + "vercel/vercel-original.svg", x: 3, y: 4, w: 1, h: 1, color: "#efe8d9" },
 ];
 
@@ -213,7 +213,7 @@ export default function Technologies() {
                     >
                       <span
                         className={"relative flex h-full w-full flex-col items-center justify-center overflow-hidden px-0.5 text-center transition-shadow " + (active ? "ring-[3px] ring-inset ring-[#080808]/55" : "")}
-                        style={{ backgroundColor: piece.color, color: "#111111" }}
+                        style={{ backgroundColor: piece.color, color: piece.color === "#111111" ? "#efe8d9" : "#111111" }}
                       >
                         {piece.id === "idea" ? (
                           <>
@@ -231,7 +231,7 @@ export default function Technologies() {
                                 src={piece.icon}
                                 alt=""
                                 aria-hidden="true"
-                                className="mb-1.5 h-7 w-7 object-contain brightness-0 sm:h-8 sm:w-8"
+                                className="mb-1.5 h-7 w-7 object-contain sm:h-8 sm:w-8"
                               />
                             )}
                             <span className="max-w-full break-words px-1 text-[10px] font-black leading-tight tracking-[-.02em] sm:text-[11px]">{piece.title}</span>
