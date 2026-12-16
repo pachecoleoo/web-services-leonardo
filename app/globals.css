@@ -59,8 +59,9 @@ a, button { -webkit-tap-highlight-color: transparent; }
 
 /* Entrada coherente para todas las secciones, sin reiniciar la animación. */
 .section-enter-pending {
-  opacity: 0;
-  transform: translate3d(0, 36px, 0);
+  /* El contenido nunca queda oculto, ni siquiera si falla JavaScript. */
+  opacity: 1;
+  transform: none;
 }
 .section-enter-visible {
   opacity: 1;
