@@ -1,4 +1,5 @@
 
+import BauhausButton from "./BauhausButton";
 import SectionNext from "./SectionNext";
 
 const services = [
@@ -127,18 +128,9 @@ export default function Services() {
         </div>
 
         <div className="mt-12 flex justify-end">
-          <a
-            href="#contacto"
-            className="bauhaus-detach [--detach-color:#2896a4] [--detach-ink:#ffffff] group inline-flex items-center gap-8 rounded-full px-7 py-4 text-sm font-bold"
-          >
+          <BauhausButton href="#contacto" accent="#2896a4" className="px-7 py-4 text-sm font-bold">
             Consultar por un proyecto
-            <span
-              className="text-xl transition-transform group-hover:translate-x-1"
-              aria-hidden="true"
-            >
-              ↗
-            </span>
-          </a>
+          </BauhausButton>
         </div>
       </div>
 
