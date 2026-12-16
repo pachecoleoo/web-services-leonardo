@@ -3,8 +3,8 @@
 import { useEffect } from "react";
 
 /**
- * Revelado único por sección. No altera el scroll ni interviene con
- * los controles interactivos. Sin JS, el contenido permanece visible.
+ * Animación progresiva que nunca oculta contenido.
+ * Si IntersectionObserver falla, la sección sigue siendo visible.
  */
 export default function SectionEntrance() {
   useEffect(() => {
@@ -13,26 +13,39 @@ export default function SectionEntrance() {
     );
     if (!sections.length) return;
 
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    );
-    if (prefersReducedMotion.matches || !("IntersectionObserver" in window)) {
-      return;
-    }
+    // Limpieza de estilos/clases usados en versiones anteriores.
+    sections.forEach((section) => {
+      section.classList.remove("section-enter-pending", "section-enter-visible");
+    });
 
-    sections.forEach((section) => section.classList.add("section-enter-pending"));
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (reducedMotion || !("IntersectionObserver" in window)) return;
 
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return;
-          const element = entry.target as HTMLElement;
-          element.classList.remove("section-enter-pending");
-          element.classList.add("section-enter-visible");
-          observer.unobserve(element);
+          const section = entry.target as HTMLElement;
+          observer.unobserve(section);
+
+          // Nunca animamos desde opacity: 0, y no dejamos estilos persistentes.
+          section.animate(
+            [
+              { opacity: 0.94, transform: "translateY(12px)" },
+              { opacity: 1, transform: "translateY(0)" },
+            ],
+            {
+              duration: 650,
+              easing: "cubic-bezier(.22,1,.36,1)",
+              iterations: 1,
+            }
+          );
         });
       },
-      { threshold: 0.05, rootMargin: "0px 0px -8% 0px" }
+      { threshold: 0.01, rootMargin: "0px 0px -5% 0px" }
     );
 
     sections.forEach((section) => observer.observe(section));
@@ -40,8 +53,7 @@ export default function SectionEntrance() {
     return () => {
       observer.disconnect();
       sections.forEach((section) => {
-        section.classList.remove("section-enter-pending");
-        section.classList.remove("section-enter-visible");
+        section.classList.remove("section-enter-pending", "section-enter-visible");
       });
     };
   }, []);
