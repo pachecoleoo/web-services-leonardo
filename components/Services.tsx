@@ -68,6 +68,7 @@ export default function Services() {
           {services.map((service) => (
             <article
               key={service.number}
+              data-premium-reveal="card"
               className="group relative isolate grid min-h-[180px] items-center gap-5 overflow-hidden border-b border-white/15 px-6 py-9 text-white sm:px-8 lg:min-h-[195px] lg:grid-cols-[90px_1fr_0.8fr_50px] lg:gap-10 lg:px-10"
             >
               {/* Fotografía de fondo */}
