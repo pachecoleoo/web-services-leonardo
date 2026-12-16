@@ -35,7 +35,7 @@ export default function Hero() {
         aria-hidden="true"
         className="absolute inset-0 z-0 h-full w-full object-cover object-center"
       >
-        <source src="/video/leonardo_hero.mp4" type="video/mp4" />
+        <source src="/video/leonardo_hero_fullHD.mp4" type="video/mp4" />
       </video>
 
       {/* Degradado lateral suave: solo para mantener el texto legible. */}
