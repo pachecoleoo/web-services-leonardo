@@ -61,7 +61,7 @@ export default function Contact() {
           <span className="text-[10px] font-bold uppercase tracking-[.18em] text-white/55">Tu próximo proyecto empieza acá ↗</span>
         </div>
 
-        <div className="pt-14 md:pt-20">
+        <div data-premium-reveal="rise" className="pt-14 md:pt-20">
           <p className="mb-5 text-xs font-bold uppercase tracking-[.23em] text-[#65c3ce]">
             ¿Tenés un proyecto en mente?
           </p>
