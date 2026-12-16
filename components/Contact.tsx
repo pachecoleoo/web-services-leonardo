@@ -67,7 +67,7 @@ export default function Contact() {
             ¿Tenés un proyecto en mente?
           </p>
           <h2 className="max-w-full font-black uppercase leading-[.88] tracking-[-.075em]">
-            <span className="block whitespace-nowrap text-[clamp(1.9rem,5.5vw,5.6rem)] text-white">
+            <span className="block whitespace-nowrap text-[clamp(1.9rem,5.5vw,5.6rem)] tracking-[-0.095em] text-white">
               HAGAMOS ALGO
             </span>
             <span className="block text-[clamp(3.5rem,13vw,11rem)] leading-[.9] tracking-[-0.095em] text-[#d13439]">
