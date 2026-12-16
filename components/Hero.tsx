@@ -50,7 +50,7 @@ export default function Hero() {
           <span className="text-[#d13439]">Ideas</span> que
           <span className="block">se hacen</span>
           <span className="block">
-            realidad<span className="text-[#ea743c]">.</span>
+            <span className="text-[#e6b72e]">realidad</span><span className="text-[#ea743c]">.</span>
           </span>
         </h1>
 
