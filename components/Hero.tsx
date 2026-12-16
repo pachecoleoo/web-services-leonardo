@@ -25,7 +25,7 @@ export default function Hero() {
       />
 
       <div className="relative z-10 mx-auto flex h-full w-full max-w-[1150px] flex-col justify-center px-5 pb-8 pt-28 md:px-10 md:pt-32 lg:px-16">
-        <h1 className="max-w-[820px] text-[clamp(3rem,8.1vw,7.3rem)] font-black uppercase leading-[.88] tracking-[-.075em]">
+        <h1 className="premium-hero-heading max-w-[820px] text-[clamp(3rem,8.1vw,7.3rem)] font-black uppercase leading-[.88] tracking-[-.075em]">
           Ideas que
           <span className="block">se hacen</span>
           <span className="block">
@@ -33,7 +33,7 @@ export default function Hero() {
           </span>
         </h1>
 
-        <div className="mt-7 max-w-[510px] md:mt-9">
+        <div className="premium-hero-copy mt-7 max-w-[510px] md:mt-9">
           <p className="text-sm leading-relaxed text-white/90 sm:text-base md:text-lg">
             Diseño y desarrollo experiencias digitales para marcas y negocios que quieren ir más allá.
           </p>
