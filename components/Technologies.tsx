@@ -281,7 +281,7 @@ export default function Technologies() {
         </div>
 
         {/* Franja continua de tecnologías: dos copias para desplazamiento sin cortes. */}
-        <div className="mt-12 border-y border-white/15 py-3 sm:mt-16 sm:py-4">
+        <div data-premium-reveal="rise" className="mt-12 border-y border-white/15 py-3 sm:mt-16 sm:py-4">
           <div className="mb-3 flex items-center gap-3">
             <span className="h-[2px] w-5 bg-[#2896a4]" />
             <p className="text-[10px] font-black uppercase tracking-[.2em] text-white/50">Stack tecnológico</p>
