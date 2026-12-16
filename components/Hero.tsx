@@ -13,7 +13,7 @@ export default function Hero() {
         preload="metadata"
         poster="/logo-negro.png"
         aria-hidden="true"
-        className="absolute inset-0 -z-20 h-full w-full object-cover object-center"
+        className="absolute inset-0 z-0 h-full w-full object-cover object-center"
       >
         <source src="/video/hero2.mp4" type="video/mp4" />
       </video>
@@ -21,11 +21,11 @@ export default function Hero() {
       {/* Degradado lateral suave: solo para mantener el texto legible. */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-[#080808]/65 via-[#080808]/25 to-transparent"
+        className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-r from-[#080808]/65 via-[#080808]/25 to-transparent"
       />
 
-      <div className="mx-auto flex h-full w-full max-w-[1150px] flex-col justify-center px-5 pb-8 pt-28 md:px-10 md:pt-32 lg:px-16">
-        <h1 className="animate-reveal max-w-[820px] text-[clamp(3rem,8.1vw,7.3rem)] font-black uppercase leading-[.88] tracking-[-.075em]">
+      <div className="relative z-10 mx-auto flex h-full w-full max-w-[1150px] flex-col justify-center px-5 pb-8 pt-28 md:px-10 md:pt-32 lg:px-16">
+        <h1 className="max-w-[820px] text-[clamp(3rem,8.1vw,7.3rem)] font-black uppercase leading-[.88] tracking-[-.075em]">
           Ideas que
           <span className="block">se hacen</span>
           <span className="block">
@@ -33,7 +33,7 @@ export default function Hero() {
           </span>
         </h1>
 
-        <div className="animate-reveal-delay mt-7 max-w-[510px] md:mt-9">
+        <div className="mt-7 max-w-[510px] md:mt-9">
           <p className="text-sm leading-relaxed text-white/90 sm:text-base md:text-lg">
             Diseño y desarrollo experiencias digitales para marcas y negocios que quieren ir más allá.
           </p>
