@@ -1,4 +1,5 @@
 "use client";
+import BauhausButton from "./BauhausButton";
 
 import { useEffect, useRef } from "react";
 
@@ -58,13 +59,9 @@ export default function Hero() {
             Diseño y desarrollo experiencias digitales para marcas y negocios que quieren ir más allá.
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-4 md:mt-7">
-            <a
-              href="#proyectos"
-              className="bauhaus-detach [--detach-color:#2896a4] [--detach-ink:#ffffff] group inline-flex min-h-12 items-center gap-5 rounded-full px-6 py-3 text-sm font-semibold"
-            >
+            <BauhausButton href="#proyectos" accent="#2896a4" className="min-h-12 px-6 py-3 text-sm font-semibold">
               Ver proyectos
-              <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">↗</span>
-            </a>
+            </BauhausButton>
             <a
               href="#contacto"
               className="border-b border-white/60 py-2 text-sm font-medium text-white/90 transition-colors hover:border-[#65c3ce] hover:text-[#65c3ce]"
