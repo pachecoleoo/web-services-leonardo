@@ -20,12 +20,12 @@ export default function Navbar() {
         <div className="flex h-[76px] items-center justify-between gap-5 px-5 sm:px-8 lg:h-[88px] lg:px-11">
           <a href="#inicio" onClick={closeMenu} aria-label="Leonardo Web Services, ir al inicio" className="flex shrink-0 items-center">
             <Image
-              src="/logo-blanco.png"
+              src="/leonardo_logo_horizontal_blanco_transparente.png"
               alt="Leonardo Web Services"
-              width={134}
-              height={72}
+              width={196}
+              height={40}
               priority
-              className="h-12 w-auto object-contain lg:h-14"
+              className="h-auto w-[145px] object-contain sm:w-[165px] lg:w-[196px]"
             />
           </a>
 
