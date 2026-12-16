@@ -22,10 +22,10 @@ export default function Navbar() {
             <Image
               src="/leonardo_logo_horizontal_blanco_transparente.png"
               alt="Leonardo Web Services"
-              width={196}
-              height={40}
+              width={1470}
+              height={300}
               priority
-              className="h-auto w-[145px] object-contain sm:w-[165px] lg:w-[196px]"
+              className="h-auto w-[115px] object-contain sm:w-[130px] lg:w-[145px]"
             />
           </a>
 
