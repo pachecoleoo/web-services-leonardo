@@ -134,3 +134,20 @@ a, button { -webkit-tap-highlight-color: transparent; }
   .bauhaus-detach,
   .bauhaus-detach::after { transition: none !important; }
 }
+
+/* Carga visual premium del Hero: animación discreta, contenido nunca oculto. */
+@keyframes hero-editorial-enter {
+  from { opacity: .76; transform: translate3d(0, 16px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+.premium-hero-heading {
+  animation: hero-editorial-enter 820ms cubic-bezier(.22, 1, .36, 1) both;
+}
+.premium-hero-copy {
+  animation: hero-editorial-enter 900ms 100ms cubic-bezier(.22, 1, .36, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .premium-hero-heading, .premium-hero-copy {
+    animation: none;
+  }
+}
