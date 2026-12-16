@@ -53,7 +53,7 @@ export default function Process() {
             </div>
           </div>
 
-        <div className="mt-14 grid gap-10 lg:grid-cols-[1fr_0.55fr] lg:items-end">
+        <div data-premium-reveal="rise" className="mt-14 grid gap-10 lg:grid-cols-[1fr_0.55fr] lg:items-end">
           <h2 className="text-[17vw] font-black uppercase leading-[0.82] tracking-[-0.08em] sm:text-[13vw] lg:text-[125px]">
             Así
             <span className="block">
