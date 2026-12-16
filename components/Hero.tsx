@@ -1,4 +1,23 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+
 export default function Hero() {
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    const setSpeed = () => { video.playbackRate = 1.5; };
+    setSpeed();
+    video.addEventListener("loadedmetadata", setSpeed);
+    video.addEventListener("play", setSpeed);
+    return () => {
+      video.removeEventListener("loadedmetadata", setSpeed);
+      video.removeEventListener("play", setSpeed);
+    };
+  }, []);
+
   return (
     <section
       id="inicio"
@@ -6,6 +25,7 @@ export default function Hero() {
     >
       {/* Video a pantalla completa, a su calidad original, sin filtros ni opacidad. */}
       <video
+        ref={videoRef}
         autoPlay
         muted
         loop
@@ -15,17 +35,17 @@ export default function Hero() {
         aria-hidden="true"
         className="absolute inset-0 z-0 h-full w-full object-cover object-center"
       >
-        <source src="/video/hero2.mp4" type="video/mp4" />
+        <source src="/video/leonardo_hero.mp4" type="video/mp4" />
       </video>
 
       {/* Degradado lateral suave: solo para mantener el texto legible. */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-r from-[#080808]/65 via-[#080808]/25 to-transparent"
+        className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-r from-[#080808]/75 via-[#080808]/20 to-transparent"
       />
 
       <div className="relative z-10 mx-auto flex h-full w-full max-w-[1150px] flex-col justify-center px-5 pb-8 pt-28 md:px-10 md:pt-32 lg:px-16">
-        <h1 className="premium-hero-heading max-w-[820px] text-[clamp(3rem,8.1vw,7.3rem)] font-black uppercase leading-[.88] tracking-[-.075em]">
+        <h1 className="premium-hero-heading max-w-[650px] text-[clamp(2.65rem,5.4vw,5.4rem)] font-black uppercase leading-[.94] tracking-[-.065em]">
           Ideas que
           <span className="block">se hacen</span>
           <span className="block">
@@ -33,8 +53,8 @@ export default function Hero() {
           </span>
         </h1>
 
-        <div className="premium-hero-copy mt-7 max-w-[510px] md:mt-9">
-          <p className="text-sm leading-relaxed text-white/90 sm:text-base md:text-lg">
+        <div className="premium-hero-copy mt-6 max-w-[440px] md:mt-7">
+          <p className="text-sm leading-relaxed text-white/85 sm:text-base">
             Diseño y desarrollo experiencias digitales para marcas y negocios que quieren ir más allá.
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-4 md:mt-7">
