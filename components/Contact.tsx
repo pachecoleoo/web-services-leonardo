@@ -66,10 +66,13 @@ export default function Contact() {
           <p className="mb-5 text-xs font-bold uppercase tracking-[.23em] text-[#65c3ce]">
             ¿Tenés un proyecto en mente?
           </p>
-          <h2 className="max-w-full text-[clamp(3.25rem,10vw,9rem)] font-black uppercase leading-[.86] tracking-[-.085em]">
-            HAGAMOS
-            <span className="block">ALGO</span>
-            <span className="block text-[#ea743c]">GRANDE<span className="text-[#65c3ce]">.</span></span>
+          <h2 className="max-w-full font-black uppercase leading-[.88] tracking-[-.075em]">
+            <span className="block whitespace-nowrap text-[clamp(1.9rem,5.5vw,5.6rem)] text-white">
+              HAGAMOS ALGO
+            </span>
+            <span className="block text-[clamp(3.5rem,13vw,11rem)] leading-[.9] text-[#d13439]">
+              GRANDE<span className="text-[#65c3ce]">.</span>
+            </span>
           </h2>
         </div>
 
