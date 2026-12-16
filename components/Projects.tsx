@@ -3,17 +3,17 @@ const projects = [
   {
     number: "01", title: "360 Construcciones", category: "Desarrollo web · Real estate",
     description: "Una experiencia corporativa bilingüe para mostrar arquitectura, desarrollos y visión de marca.",
-    image: "/Portadas/360.png", gradient: "from-[#062a47] via-[#104463] to-[#2896a4]", tag: "Sitio corporativo", url: "https://360-construcciones.vercel.app/",
+    image: "/Portadas/360.png", url: "https://360-construcciones.vercel.app/",
   },
   {
     number: "02", title: "Anfitrión Café", category: "Landing page · Experiencia de marca",
     description: "Una presencia digital que traduce el universo de una marca en una experiencia atractiva y cercana.",
-    image: "/Portadas/anfitrion.png", gradient: "from-[#302018] via-[#6c4630] to-[#c38b5f]", tag: "Brand experience", url: "https://anfitrion-nu.vercel.app/",
+    image: "/Portadas/anfitrion.png", url: "https://anfitrion-nu.vercel.app/",
   },
   {
     number: "03", title: "ACSA", category: "Web corporativa · Talento",
     description: "Comunicación de servicios y una experiencia de postulaciones pensada para conectar personas y oportunidades.",
-    image: "/Portadas/acsa.png", gradient: "from-[#401518] via-[#842c33] to-[#d13439]", tag: "Solución digital", url: "https://www.acsasa.com/",
+    image: "/Portadas/acsa.png", url: "https://www.acsasa.com/",
   },
 ];
 
@@ -40,7 +40,7 @@ export default function Projects() {
         <div className="grid gap-7 lg:grid-cols-2">
           {projects.map((project, index) => (
             <article key={project.number} className={"group relative overflow-hidden border border-white/20 bg-[#101010] transition-[border-color,box-shadow] duration-500 hover:border-white/45 hover:shadow-[0_24px_70px_rgba(0,0,0,.22)] focus-within:border-white/45 " + (index === 0 ? "lg:col-span-2" : "")}>
-              <div className={"relative isolate overflow-hidden bg-gradient-to-br " + project.gradient + (index === 0 ? " aspect-[16/10] sm:aspect-[2.35/1]" : " aspect-[16/11]")}>
+              <div className={"relative isolate overflow-hidden bg-[#141414] " + (index === 0 ? "aspect-[16/10] sm:aspect-[2.35/1]" : "aspect-[16/11]")}>
                 <div
                   className="absolute inset-0 bg-cover bg-top bg-no-repeat transition-transform duration-[900ms] ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:transition-none group-hover:scale-[1.065]"
                   style={{ backgroundImage: `url("${project.image}")` }}
@@ -48,16 +48,7 @@ export default function Projects() {
                   aria-label={`Vista previa de la página web de ${project.title}`}
                 />
                 {/* Una veladura negra uniforme integra visualmente las tres portadas. */}
-                <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-black/30 transition-colors duration-700 group-hover:bg-black/15" />
-                <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/65" />
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] p-6 transition-transform duration-700 ease-out motion-reduce:transition-none group-hover:-translate-y-1 sm:p-10">
-                  <span className="mb-4 inline-block rounded-full border border-white/30 bg-black/35 px-4 py-2 text-[10px] font-bold uppercase tracking-[.18em] text-white backdrop-blur-md">
-                    {project.tag}
-                  </span>
-                  <h3 className="max-w-[90%] text-[clamp(2.1rem,5vw,5.5rem)] font-black uppercase leading-[.9] tracking-[-.065em] text-white drop-shadow-lg">
-                    {project.title}
-                  </h3>
-                </div>
+                <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-black/20 transition-colors duration-700 group-hover:bg-black/10" />
                 <a
                   href={project.url}
                   target="_blank"
