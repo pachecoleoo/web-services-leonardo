@@ -3,64 +3,74 @@
 import { useEffect } from "react";
 
 /**
- * Motion editorial de una sola pasada.
- * Ningún elemento queda oculto esperando al observer: primero contenido,
- * después animación (mejora progresiva).
+ * Revelado editorial ligado al desplazamiento (scroll scrubbing).
+ * No usa estados ocultos de CSS ni esperas: sin JavaScript todo se ve.
+ * Mientras el elemento avanza desde el borde inferior a la zona central,
+ * progresa su opacidad y su posición.
  */
 export default function SectionEntrance() {
   useEffect(() => {
-    // Elimina clases de versiones anteriores para evitar regresiones de opacidad.
+    const items = Array.from(
+      document.querySelectorAll<HTMLElement>("[data-premium-reveal]")
+    );
+
     document.querySelectorAll<HTMLElement>("[data-section-enter]").forEach((section) => {
       section.classList.remove("section-enter-pending", "section-enter-visible");
     });
 
-    const items = Array.from(
-      document.querySelectorAll<HTMLElement>("[data-premium-reveal]")
-    );
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (reducedMotion.matches) return;
 
-    if (reducedMotion || !("IntersectionObserver" in window)) return;
+    let frame = 0;
+    let active = true;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          const element = entry.target as HTMLElement;
-          observer.unobserve(element);
+    const update = () => {
+      frame = 0;
+      if (!active) return;
 
-          // Soporte progresivo; falla abierta sin ocultar texto, imágenes ni botones.
-          if (typeof element.animate !== "function") return;
+      const viewport = window.innerHeight;
 
-          const isCard = element.dataset.premiumReveal === "card";
-          const index = isCard
-            ? Array.from(element.parentElement?.children ?? []).indexOf(element)
-            : 0;
-          const delay = isCard ? Math.min(Math.max(index, 0) * 45, 90) : 0;
+      items.forEach((element) => {
+        const rect = element.getBoundingClientRect();
+        const isCard = element.dataset.premiumReveal === "card";
 
-          element.animate(
-            [
-              {
-                opacity: 0.88,
-                transform: isCard ? "translate3d(0, 16px, 0) scale(.994)" : "translate3d(0, 14px, 0)",
-              },
-              { opacity: 1, transform: "translate3d(0, 0, 0) scale(1)" },
-            ],
-            {
-              duration: isCard ? 590 : 560,
-              delay,
-              easing: "cubic-bezier(.22, 1, .36, 1)",
-              fill: "none",
-              iterations: 1,
-            }
-          );
-        });
-      },
-      // Disparar antes de que el elemento entre en pantalla, durante el desplazamiento.
-      { threshold: 0, rootMargin: "0px 0px 16% 0px" }
-    );
+        // Los bloques laterales entran con una pequeña diferencia de posición,
+        // pero nunca con un retraso temporal que termine antes de ser vistos.
+        const index = isCard
+          ? Array.from(element.parentElement?.children ?? []).indexOf(element)
+          : 0;
+        const stagger = isCard ? Math.min(Math.max(index, 0), 2) * 0.035 : 0;
+        const start = viewport * (0.96 - stagger);
+        const end = viewport * 0.50;
 
-    items.forEach((element) => observer.observe(element));
-    return () => observer.disconnect();
+        const progress = Math.max(0, Math.min(1, (start - rect.top) / (start - end)));
+        const eased = progress * progress * (3 - 2 * progress);
+        const distance = isCard ? 54 : 40;
+
+        // Se nota al entrar, y avanza exactamente con el scroll.
+        element.style.opacity = (0.25 + eased * 0.75).toFixed(3);
+        element.style.transform = `translate3d(0, ${((1 - eased) * distance).toFixed(1)}px, 0)`;
+      });
+    };
+
+    const schedule = () => {
+      if (!frame) frame = window.requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+
+    return () => {
+      active = false;
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      if (frame) window.cancelAnimationFrame(frame);
+      items.forEach((element) => {
+        element.style.removeProperty("opacity");
+        element.style.removeProperty("transform");
+      });
+    };
   }, []);
 
   return null;
