@@ -160,7 +160,7 @@ export default function Technologies() {
           </div>
         </div>
 
-        <div className="mt-7 grid items-center gap-7 lg:grid-cols-[minmax(0,1fr)_minmax(0,420px)] lg:gap-6 xl:gap-8">
+        <div data-premium-reveal="rise" className="mt-7 grid items-center gap-7 lg:grid-cols-[minmax(0,1fr)_minmax(0,420px)] lg:gap-6 xl:gap-8">
           <div className="max-w-[690px]">
             <p className="mb-3 text-[11px] font-black uppercase tracking-[.22em] text-[#2896a4]">
               Pensar · Mover · Resolver
