@@ -72,7 +72,7 @@ export default function Contact() {
           </h2>
         </div>
 
-        <div className="mt-14 grid gap-12 border-t border-white/20 pt-10 md:mt-20 lg:grid-cols-[minmax(0,.73fr)_minmax(0,1.27fr)] lg:gap-20">
+        <div data-premium-reveal="rise" className="mt-14 grid gap-12 border-t border-white/20 pt-10 md:mt-20 lg:grid-cols-[minmax(0,.73fr)_minmax(0,1.27fr)] lg:gap-20">
           <div className="flex flex-col justify-between gap-12">
             <div>
               <p className="max-w-sm text-lg leading-relaxed text-white/75 md:text-xl">
