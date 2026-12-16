@@ -40,14 +40,14 @@ export default function SectionEntrance() {
           ? Array.from(element.parentElement?.children ?? []).indexOf(element)
           : 0;
         const stagger = isCard ? Math.min(Math.max(index, 0), 2) * 0.035 : 0;
-        const start = viewport * (0.96 - stagger);
-        const end = viewport * 0.50;
+        const start = viewport * (0.87 - stagger);
+        const end = viewport * 0.28;
 
         const progress = Math.max(0, Math.min(1, (start - rect.top) / (start - end)));
         const eased = progress * progress * (3 - 2 * progress);
-        const distance = isCard ? 54 : 40;
+        const distance = isCard ? 58 : 44;
 
-        // Se nota al entrar, y avanza exactamente con el scroll.
+        // La entrada tarda más recorrido de scroll: empieza más abajo y termina cerca del tercio superior.
         element.style.opacity = (0.25 + eased * 0.75).toFixed(3);
         element.style.transform = `translate3d(0, ${((1 - eased) * distance).toFixed(1)}px, 0)`;
       });
