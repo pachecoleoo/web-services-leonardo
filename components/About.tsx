@@ -131,7 +131,7 @@ export default function About() {
           </div>
         </div>
 
-        <div className="mt-14 md:mt-20">
+        <div data-premium-reveal="rise" className="mt-14 md:mt-20">
           <p className="mb-2 text-lg font-bold md:text-xl">Hola, soy</p>
           <h2 className="text-[20vw] font-black leading-[0.82] tracking-[-0.08em] sm:text-[17vw] lg:text-[145px]">
             Leonardo<span className="text-[#ea743c]">.</span>
@@ -148,7 +148,7 @@ export default function About() {
         </div>
       </div>
 
-      <div className="mx-auto mt-16 w-full max-w-[1150px] md:mt-24">
+      <div data-premium-reveal="rise" className="mx-auto mt-16 w-full max-w-[1150px] md:mt-24">
         <div className="flex items-center justify-between border-b border-white/15 pb-4">
           <p className="text-[10px] font-black uppercase tracking-[.2em] text-white/80">
             Tres pilares. Una misma visión.
