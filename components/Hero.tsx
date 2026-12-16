@@ -58,7 +58,7 @@ export default function Hero() {
           <p className="text-sm leading-relaxed text-white/85 sm:text-base">
             Diseño y desarrollo experiencias digitales para marcas y negocios que quieren ir más allá.
           </p>
-          <div className="mt-6 flex flex-wrap items-center gap-4 md:mt-7">
+          <div className="mt-6 flex flex-wrap items-center gap-x-12 gap-y-6 md:mt-7">
             <BauhausButton href="#proyectos" accent="#2896a4" className="min-h-12 px-6 py-3 text-sm font-semibold">
               Ver proyectos
             </BauhausButton>
