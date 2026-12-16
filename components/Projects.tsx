@@ -33,13 +33,13 @@ export default function Projects() {
           </div>
           <span className="text-[10px] uppercase tracking-[.18em] text-white/40">Proyectos con identidad</span>
         </div>
-        <div className="grid gap-8 py-14 lg:grid-cols-[1.5fr_.5fr] lg:items-end">
+        <div data-premium-reveal="rise" className="grid gap-8 py-14 lg:grid-cols-[1.5fr_.5fr] lg:items-end">
           <h2 className="max-w-5xl text-[clamp(3.2rem,9vw,8.6rem)] font-black uppercase leading-[.87] tracking-[-.075em]">Ideas que <span className="text-[#2896a4]">dejan</span><br />huella<span className="text-[#ea743c]">.</span></h2>
           <p className="max-w-xs text-base leading-relaxed text-white/55 lg:pb-3">Cada proyecto es una oportunidad para hacer algo distinto, útil y memorable.</p>
         </div>
         <div className="grid gap-7 lg:grid-cols-2">
           {projects.map((project, index) => (
-            <article key={project.number} className={"group relative overflow-hidden border border-white/20 bg-[#101010] transition-[border-color,box-shadow] duration-500 hover:border-white/45 hover:shadow-[0_24px_70px_rgba(0,0,0,.22)] focus-within:border-white/45 " + (index === 0 ? "lg:col-span-2" : "")}>
+            <article key={project.number} data-premium-reveal="card" className={"group relative overflow-hidden border border-white/20 bg-[#101010] transition-[border-color,box-shadow] duration-500 hover:border-white/45 hover:shadow-[0_24px_70px_rgba(0,0,0,.22)] focus-within:border-white/45 " + (index === 0 ? "lg:col-span-2" : "")}>
               <div className={"relative isolate overflow-hidden bg-[#141414] " + (index === 0 ? "aspect-[16/10] sm:aspect-[2.35/1]" : "aspect-[16/11]")}>
                 <div
                   className="absolute inset-0 bg-cover bg-top bg-no-repeat transition-transform duration-[900ms] ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:transition-none group-hover:scale-[1.065]"
