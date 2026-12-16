@@ -151,3 +151,19 @@ a, button { -webkit-tap-highlight-color: transparent; }
     animation: none;
   }
 }
+
+/* CTA del Navbar: intercambio de color entre botón y esfera al hover. */
+.bauhaus-detach-swap:is(:hover,:focus-visible):not(:disabled) {
+  background-color: var(--detach-color);
+  color: #080808;
+  border-color: var(--detach-color);
+  box-shadow: 0 8px 26px color-mix(in srgb, var(--detach-color) 18%, transparent);
+}
+.bauhaus-detach-swap:is(:hover,:focus-visible):not(:disabled)::after {
+  background-color: #080808;
+  border-color: var(--detach-color);
+  box-shadow: 0 0 0 2px #080808;
+}
+.bauhaus-detach-swap:is(:hover,:focus-visible):not(:disabled) > span {
+  color: #080808;
+}
