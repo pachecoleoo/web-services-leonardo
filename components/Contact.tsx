@@ -1,4 +1,5 @@
 "use client";
+import BauhausButton from "./BauhausButton";
 
 import { useState, type FormEvent } from "react";
 
@@ -149,21 +150,16 @@ export default function Contact() {
                 Tus datos se utilizarán únicamente para responder a tu consulta.
               </p>
               <div className="flex w-full shrink-0 justify-end sm:w-[340px]">
-                <button
+                <BauhausButton
                   type="submit"
                   disabled={status === "sending"}
-                  className="bauhaus-detach [--detach-color:#ea743c] [--detach-ink:#080808] group relative inline-flex min-h-14 w-full items-center justify-between gap-4 rounded-full px-6 py-4 text-xs font-black uppercase tracking-[.06em] disabled:cursor-wait disabled:opacity-60 sm:w-[280px] sm:text-sm"
+                  accent="#ea743c"
+                  className="min-h-14 w-full px-6 py-4 text-xs font-black uppercase tracking-[.06em] disabled:cursor-wait disabled:opacity-60 sm:w-[280px] sm:text-sm"
                 >
-                  <span className="relative z-10 whitespace-nowrap">
+                  <span className="whitespace-nowrap">
                     {status === "sending" ? "Enviando..." : "Enviar consulta"}
                   </span>
-                  <span
-                    aria-hidden="true"
-                    className="relative z-10 shrink-0 text-xl transition-transform duration-500 ease-out group-hover:translate-x-1.5 motion-reduce:transition-none"
-                  >
-                    ↗
-                  </span>
-                </button>
+                </BauhausButton>
               </div>
             </div>
             <p role="status" aria-live="polite" className={`mt-5 min-h-5 text-sm ${status === "sent" ? "text-[#65c3ce]" : "text-white/70"}`}>
