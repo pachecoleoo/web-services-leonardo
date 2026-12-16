@@ -50,7 +50,7 @@ export default function Services() {
           </div>
         </div>
 
-        <div className="mt-14 grid items-end gap-10 lg:grid-cols-[1fr_0.55fr]">
+        <div data-premium-reveal="rise" className="mt-14 grid items-end gap-10 lg:grid-cols-[1fr_0.55fr]">
           <h2 className="text-[18vw] font-black uppercase leading-[0.82] tracking-[-0.08em] sm:text-[14vw] lg:text-[135px]">
             ¿Qué
             <span className="block">
