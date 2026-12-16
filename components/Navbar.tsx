@@ -61,7 +61,7 @@ export default function Navbar() {
 
           <a
             href="#contacto"
-            className="bauhaus-detach [--detach-color:#2896a4] [--detach-ink:#ffffff] group hidden min-h-12 shrink-0 items-center gap-3 rounded-full px-6 text-sm font-medium lg:inline-flex"
+            className="bauhaus-detach bauhaus-detach-swap [--detach-color:#2896a4] group hidden min-h-12 shrink-0 items-center gap-3 rounded-full px-6 text-sm font-medium lg:inline-flex"
           >
             <span aria-hidden="true" className="text-lg text-white/65 transition-transform group-hover:translate-x-1 group-hover:text-white">→</span>
             Contacto
