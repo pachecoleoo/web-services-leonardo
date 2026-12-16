@@ -77,8 +77,8 @@ a, button { -webkit-tap-highlight-color: transparent; }
   }
 }
 
-/* Bauhaus: órbita exterior. El botón mantiene su color y su forma.
-   La esfera gris parte FUERA del lado izquierdo y cruza hasta el derecho. */
+/* Componente BauhausButton: mismo intercambio para todos los CTA.
+   La esfera viaja por fuera de izquierda a derecha. */
 .bauhaus-detach {
   position: relative;
   isolation: isolate;
@@ -90,9 +90,10 @@ a, button { -webkit-tap-highlight-color: transparent; }
   transition: background-color 420ms ease, border-color 420ms ease, box-shadow 420ms ease;
 }
 .bauhaus-detach:is(:hover,:focus-visible):not(:disabled) {
-  background-color: #080808;
-  border-color: rgba(255,255,255,.52);
-  box-shadow: 0 0 22px rgba(255,255,255,.045);
+  background-color: var(--detach-color);
+  color: #080808;
+  border-color: var(--detach-color);
+  box-shadow: 0 8px 26px color-mix(in srgb, var(--detach-color) 18%, transparent);
 }
 
 /* Solo un círculo, ningún relleno que se extienda por el botón. */
@@ -119,8 +120,8 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .bauhaus-detach:is(:hover,:focus-visible):not(:disabled)::after {
   left: calc(100% + 11px);
   border-color: var(--detach-color);
-  background-color: var(--detach-color);
-  box-shadow: 0 0 12px color-mix(in srgb, var(--detach-color) 30%, transparent);
+  background-color: #080808;
+  box-shadow: 0 0 0 2px #080808;
 }
 .bauhaus-detach:disabled::after {
   border-color: #777;
@@ -152,18 +153,3 @@ a, button { -webkit-tap-highlight-color: transparent; }
   }
 }
 
-/* CTA del Navbar: intercambio de color entre botón y esfera al hover. */
-.bauhaus-detach-swap:is(:hover,:focus-visible):not(:disabled) {
-  background-color: var(--detach-color);
-  color: #080808;
-  border-color: var(--detach-color);
-  box-shadow: 0 8px 26px color-mix(in srgb, var(--detach-color) 18%, transparent);
-}
-.bauhaus-detach-swap:is(:hover,:focus-visible):not(:disabled)::after {
-  background-color: #080808;
-  border-color: var(--detach-color);
-  box-shadow: 0 0 0 2px #080808;
-}
-.bauhaus-detach-swap:is(:hover,:focus-visible):not(:disabled) > span {
-  color: #080808;
-}
