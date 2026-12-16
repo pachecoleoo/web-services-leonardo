@@ -47,7 +47,7 @@ export default function Hero() {
 
       <div className="relative z-10 mx-auto flex h-full w-full max-w-[1150px] flex-col justify-center px-5 pb-8 pt-28 md:px-10 md:pt-32 lg:px-16">
         <h1 className="premium-hero-heading max-w-[650px] text-[clamp(2.65rem,5.4vw,5.4rem)] font-black uppercase leading-[.94] tracking-[-.065em]">
-          Ideas que
+          <span className="text-[#d13439]">Ideas</span> que
           <span className="block">se hacen</span>
           <span className="block">
             realidad<span className="text-[#ea743c]">.</span>
