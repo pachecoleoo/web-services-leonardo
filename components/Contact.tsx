@@ -70,7 +70,7 @@ export default function Contact() {
             <span className="block whitespace-nowrap text-[clamp(1.9rem,5.5vw,5.6rem)] text-white">
               HAGAMOS ALGO
             </span>
-            <span className="block text-[clamp(3.5rem,13vw,11rem)] leading-[.9] text-[#d13439]">
+            <span className="block text-[clamp(3.5rem,13vw,11rem)] leading-[.9] tracking-[-0.095em] text-[#d13439]">
               GRANDE<span className="text-[#65c3ce]">.</span>
             </span>
           </h2>
