@@ -2,7 +2,7 @@
 import BauhausButton from "./BauhausButton";
 
 import Image from "next/image";
-import { useState, type CSSProperties } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 
 const navLinks = [
   { label: "Proyectos", href: "#proyectos", color: "#2896a4", ink: "#ffffff" },
@@ -13,10 +13,50 @@ const navLinks = [
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [navHidden, setNavHidden] = useState(false);
   const closeMenu = () => setMenuOpen(false);
 
+  useEffect(() => {
+    if (menuOpen) {
+      setNavHidden(false);
+      return;
+    }
+
+    let previousY = window.scrollY;
+    let distance = 0;
+    let lastDirection = 0;
+
+    const onScroll = () => {
+      const currentY = Math.max(0, window.scrollY);
+      const difference = currentY - previousY;
+      previousY = currentY;
+
+      // Mostrar siempre el menú en la parte superior.
+      if (currentY <= 80) {
+        distance = 0;
+        lastDirection = 0;
+        setNavHidden(false);
+        return;
+      }
+
+      // Umbral para evitar parpadeos al mover un poco el scroll.
+      if (Math.abs(difference) < 1) return;
+      const direction = Math.sign(difference);
+      distance = direction === lastDirection ? distance + Math.abs(difference) : Math.abs(difference);
+      lastDirection = direction;
+
+      if (distance >= 22) {
+        setNavHidden(direction > 0);
+        distance = 0;
+      }
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [menuOpen]);
+
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 text-white sm:px-6 sm:pt-5 lg:px-8">
+    <header className={`fixed inset-x-0 top-0 z-50 px-3 pt-3 text-white transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:transition-none sm:px-6 sm:pt-5 lg:px-8 ${navHidden && !menuOpen ? "-translate-y-[125%]" : "translate-y-0"}`}>
       <div className="mx-auto max-w-[1600px] overflow-visible rounded-[24px] border border-white/10 bg-[#080808]/95 shadow-[0_18px_50px_rgba(0,0,0,.22)] backdrop-blur-xl sm:rounded-[28px]">
         <div className="flex h-[76px] items-center justify-between gap-5 px-5 sm:px-8 lg:h-[88px] lg:px-11">
           <a href="#inicio" onClick={closeMenu} aria-label="Leonardo Web Services, ir al inicio" className="flex shrink-0 items-center">
