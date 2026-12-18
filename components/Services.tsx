@@ -1,6 +1,7 @@
 
 import BauhausButton from "./BauhausButton";
 import SectionNext from "./SectionNext";
+import ArrowIcon from "./ArrowIcon";
 
 const services = [
   {
@@ -121,7 +122,7 @@ export default function Services() {
                 aria-hidden="true"
                 className="relative z-10 hidden text-3xl transition-transform duration-300 group-hover:rotate-45 lg:block"
               >
-                ↘
+                <ArrowIcon direction="down-right" width={29} height={29} />
               </span>
             </article>
           ))}
