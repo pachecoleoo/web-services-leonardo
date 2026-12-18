@@ -121,7 +121,7 @@ export async function POST(request: Request) {
           <a href="mailto:${encodeURIComponent(email)}" style="display:inline-block;background:#2896a4;color:#080808;text-decoration:none;border-radius:20px;padding:11px 18px;font-size:12px;font-weight:700">Responder consulta &rarr;</a>
           <p style="font-size:12px;color:#8f8f8f;line-height:1.5;margin:15px 0 0">También podés usar Responder en Gmail: el correo del cliente está configurado como Reply-To.</p>
         </td></tr>
-        <tr><td style="border-top:1px solid #e9e9e5;padding:16px 30px;color:#777;font-size:11px;letter-spacing:1px">DISEÑO &nbsp;·&nbsp; DESARROLLO &nbsp;·&nbsp; ESTRATEGIA</td></tr>
+        <tr><td style="border-top:1px solid #e9e9e5;padding:16px 30px;color:#777;font-size:11px;letter-spacing:1px">DISEÑO &nbsp;·&nbsp; DESARROLLO &nbsp;·&nbsp; MARKETING</td></tr>
       </table>
     </td></tr>
   </table>
