@@ -3,11 +3,7 @@
  * Configurar NEXT_PUBLIC_SITE_URL=https://tu-dominio.com al publicar.
  * Las previews y localhost no se consideran dominios canónicos.
  */
-const rawUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ??
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : undefined);
+const rawUrl = process.env.NEXT_PUBLIC_SITE_URL;
 
 export const siteUrl = (() => {
   if (!rawUrl) return undefined;
