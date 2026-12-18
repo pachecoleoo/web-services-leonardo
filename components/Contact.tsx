@@ -145,7 +145,18 @@ export default function Contact() {
 
             <label className="mt-7 block">
               <span className="text-xs font-semibold text-white/75">Tu proyecto *</span>
-              <textarea name="message" required minLength={10} maxLength={4000} rows={4} placeholder="Contame qué tenés en mente..." className={fieldClass + " resize-y"} />
+              <textarea
+                name="message"
+                required
+                minLength={10}
+                maxLength={4000}
+                rows={5}
+                defaultValue={"Hola Leonardo, me gustaría recibir información sobre tus servicios y conversar sobre un proyecto que tengo en mente. ¿Podemos coordinar una charla? ¡Gracias!"}
+                className={fieldClass + " resize-y"}
+              />
+              <span className="mt-2 block text-xs text-white/40">
+                Te dejamos un mensaje de ejemplo. Podés editarlo como quieras.
+              </span>
             </label>
 
             <div className="mt-7 flex flex-col items-start justify-between gap-5 sm:flex-row sm:items-center">
