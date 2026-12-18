@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import nodemailer from "nodemailer";
 
 export const runtime = "nodejs";
 
@@ -50,11 +51,14 @@ export async function POST(request: Request) {
     );
   }
 
-  const apiKey = process.env.RESEND_API_KEY;
+  const host = process.env.SMTP_HOST || "smtp.gmail.com";
+  const port = Number(process.env.SMTP_PORT || "465");
+  const user = process.env.SMTP_USER?.trim();
+  // Las contraseñas de aplicación de Google pueden mostrarse agrupadas con espacios.
+  const password = process.env.SMTP_PASSWORD?.replace(/\\s/g, "");
   const to = process.env.CONTACT_TO_EMAIL?.trim() || "leonardoandrespacheco1998@gmail.com";
-  const from = process.env.CONTACT_FROM_EMAIL;
 
-  if (!apiKey || !from) {
+  if (!user || !password || !Number.isInteger(port) || port < 1 || port > 65535) {
     return NextResponse.json(
       { message: "El formulario todavía no está habilitado. Por ahora, escribime por Instagram." },
       { status: 503 }
@@ -74,34 +78,29 @@ export async function POST(request: Request) {
   ].join("\n");
 
   try {
-    const response = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        from,
-        to: [to],
-        reply_to: email,
-        subject: `[Leonardo Web Services] Consulta de ${name}`,
-        text,
-      }),
-      cache: "no-store",
-      signal: AbortSignal.timeout(10000),
+    const transporter = nodemailer.createTransport({
+      host,
+      port,
+      secure: port === 465,
+      auth: { user, pass: password },
+      connectionTimeout: 10000,
+      greetingTimeout: 10000,
+      socketTimeout: 15000,
     });
-    if (!response.ok) {
-      console.error("No se pudo entregar el correo de contacto.", response.status);
-      return NextResponse.json(
-        { message: "No se pudo enviar en este momento. Probá por Instagram." },
-        { status: 502 }
-      );
-    }
+
+    await transporter.sendMail({
+      from: `Leonardo Web Services <${user}>`,
+      to,
+      replyTo: { name, address: email },
+      subject: `[Leonardo Web Services] Consulta de ${name.replace(/[\\r\\n]/g, " ")}`,
+      text,
+    });
 
     return NextResponse.json({ message: "Consulta enviada correctamente." });
-  } catch {
+  } catch (error) {
+    console.error("Error al enviar correo del formulario por SMTP.", error instanceof Error ? error.message : error);
     return NextResponse.json(
-      { message: "No se pudo enviar en este momento. Probá por Instagram." },
+      { message: "No se pudo enviar en este momento. Probá de nuevo o escribime por Instagram." },
       { status: 502 }
     );
   }
