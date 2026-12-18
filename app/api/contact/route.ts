@@ -51,10 +51,10 @@ export async function POST(request: Request) {
   }
 
   const apiKey = process.env.RESEND_API_KEY;
-  const to = process.env.CONTACT_TO_EMAIL;
+  const to = process.env.CONTACT_TO_EMAIL?.trim() || "leonardoandrespacheco1998@gmail.com";
   const from = process.env.CONTACT_FROM_EMAIL;
 
-  if (!apiKey || !to || !from) {
+  if (!apiKey || !from) {
     return NextResponse.json(
       { message: "El formulario todavía no está habilitado. Por ahora, escribime por Instagram." },
       { status: 503 }
