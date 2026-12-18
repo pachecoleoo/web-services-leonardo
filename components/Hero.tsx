@@ -1,5 +1,6 @@
 "use client";
 import BauhausButton from "./BauhausButton";
+import ArrowIcon from "./ArrowIcon";
 
 import { useEffect, useRef } from "react";
 
@@ -74,7 +75,7 @@ export default function Hero() {
               href="#contacto"
               className="border-b border-white/60 py-2 text-sm font-medium text-white/90 transition-colors hover:border-[#65c3ce] hover:text-[#65c3ce]"
             >
-              Hablemos ↗
+              Hablemos <ArrowIcon className="inline-block align-[-2px]" width={15} height={15} />
             </a>
           </div>
         </div>
