@@ -127,20 +127,20 @@ export default function Process() {
             );
           })}
           {visibleSteps < steps.length && (
-            <button
-              type="button"
-              onClick={() => setVisibleSteps((value) => Math.min(value + 1, steps.length))}
-              aria-label={`Descubrir etapa ${String(visibleSteps + 1).padStart(2, "0")}: ${steps[visibleSteps].title}`}
-              className="group flex min-h-[145px] flex-col items-center justify-center gap-4 border-b border-r border-white/20 px-4 py-8 text-white/65 transition-colors duration-300 hover:text-white focus-visible:outline-offset-[-4px] md:min-h-[300px] lg:min-h-[390px]"
-            >
-              <span className="text-[10px] font-bold uppercase tracking-[.2em]">Siguiente etapa</span>
-              <span className="flex h-16 w-16 items-center justify-center rounded-full border border-white/25 transition-[border-color,background-color,transform] duration-500 ease-out group-hover:translate-x-2 group-hover:border-[#2896a4] group-hover:bg-[#2896a4]/10 motion-reduce:transition-none">
+            <div className="flex min-h-[135px] flex-col items-center justify-center gap-3 px-4 py-7 md:min-h-[300px] lg:min-h-[390px]">
+              <span className="text-[10px] font-bold uppercase tracking-[.18em] text-white/45">Siguiente etapa</span>
+              <button
+                type="button"
+                onClick={() => setVisibleSteps((value) => Math.min(value + 1, steps.length))}
+                aria-label={`Descubrir etapa ${String(visibleSteps + 1).padStart(2, "0")}: ${steps[visibleSteps].title}`}
+                className="group flex h-16 w-16 items-center justify-center rounded-full border border-white/30 text-white transition-[border-color,background-color,transform] duration-500 ease-out hover:translate-x-2 hover:border-[#2896a4] hover:bg-[#2896a4]/10 focus-visible:outline-offset-4 motion-reduce:transition-none"
+              >
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="h-7 w-7" aria-hidden="true">
                   <path d="M4 12h15m-6-6 6 6-6 6" />
                 </svg>
-              </span>
-              <span className="text-xs text-white/45 transition-colors group-hover:text-[#67c4cd]">{String(visibleSteps + 1).padStart(2, "0")} / 04</span>
-            </button>
+              </button>
+              <span className="text-xs text-white/40">{String(visibleSteps + 1).padStart(2, "0")} / 04</span>
+            </div>
           )}
         </div>
 
