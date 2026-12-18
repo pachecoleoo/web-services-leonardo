@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import ArrowIcon from "./ArrowIcon";
 
 const footerLinks = [
   { label: "Inicio", href: "#inicio" },
@@ -95,7 +96,7 @@ export default function Footer() {
             >
               Volver arriba
               <span className="flex h-9 w-9 items-center justify-center rounded-full border border-white/25 transition-all duration-300 group-hover:-translate-y-1 group-hover:bg-white group-hover:text-black">
-                ↑
+                <ArrowIcon direction="up" width={18} height={18} />
               </span>
             </a>
           </div>
