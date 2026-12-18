@@ -97,7 +97,7 @@ export async function POST(request: Request) {
   <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background:#eeeeec">
     <tr><td align="center" style="padding:32px 12px">
       <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="max-width:600px;background:#0c0c0c;border:1px solid #292929">
-        <tr><td style="padding:32px 36px 27px;border-bottom:1px solid #292929">
+        <tr><td style="padding:25px 36px;background:#f3f0e9;border-bottom:1px solid #d9d5cc">
           <img src="cid:leonardo-original-logo@webservices" width="115" alt="Leonardo Web Services" style="display:block;width:115px;max-width:100%;height:auto;border:0">
         </td></tr>
         <tr><td style="padding:36px 36px 22px">
@@ -146,8 +146,8 @@ export async function POST(request: Request) {
       text,
       html,
       attachments: [{
-        filename: "logo-blanco.png",
-        path: join(process.cwd(), "public", "logo-blanco.png"),
+        filename: "logo-negro.png",
+        path: join(process.cwd(), "public", "logo-negro.png"),
         cid: "leonardo-original-logo@webservices",
       }],
     });
