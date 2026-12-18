@@ -1,15 +1,23 @@
 /**
- * URL pública canónica del portfolio.
- * Configurar NEXT_PUBLIC_SITE_URL=https://tu-dominio.com al publicar.
- * Las previews y localhost no se consideran dominios canónicos.
+ * Dominio público de producción.
+ * NEXT_PUBLIC_SITE_URL permite reemplazarlo si se conecta un dominio propio.
+ * Los despliegues de preview y el entorno local no deben indexarse.
  */
-const rawUrl = process.env.NEXT_PUBLIC_SITE_URL;
+const productionUrl = "https://web-services-leonardo.vercel.app";
+const rawUrl =
+  process.env.VERCEL_ENV === "production"
+    ? process.env.NEXT_PUBLIC_SITE_URL || productionUrl
+    : process.env.VERCEL_ENV
+      ? undefined
+      : process.env.NODE_ENV === "production"
+        ? process.env.NEXT_PUBLIC_SITE_URL || productionUrl
+        : undefined;
 
 export const siteUrl = (() => {
   if (!rawUrl) return undefined;
   try {
     const url = new URL(rawUrl);
-    if (url.protocol !== "https:" && url.hostname !== "localhost") return undefined;
+    if (url.protocol !== "https:") return undefined;
     return url.origin;
   } catch {
     return undefined;
