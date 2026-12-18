@@ -10,11 +10,13 @@ import Footer from "@/components/Footer";
 import SectionProgress from "@/components/SectionProgress";
 import ScrollSparks from "@/components/ScrollSparks";
 import SectionEntrance from "@/components/SectionEntrance";
+import SmoothScroll from "@/components/SmoothScroll";
 import BackgroundOrnaments from "@/components/BackgroundOrnaments";
 
 export default function Home() {
   return (
     <main className="site-canvas relative isolate overflow-hidden text-white">
+      <SmoothScroll />
       <Navbar />
       <SectionProgress />
       <ScrollSparks />
