@@ -1,97 +1,80 @@
+"use client";
+import BauhausButton from "./BauhausButton";
+
+import { useEffect, useRef } from "react";
+
 export default function Hero() {
-  // Dejalo vacío para conservar el fondo negro.
-  // Para usar un video: "/videos/hero.mp4"
-  const backgroundVideo = "/video/hero2.mp4";
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    const setSpeed = () => { video.playbackRate = 1.5; };
+    setSpeed();
+    video.addEventListener("loadedmetadata", setSpeed);
+    video.addEventListener("play", setSpeed);
+    return () => {
+      video.removeEventListener("loadedmetadata", setSpeed);
+      video.removeEventListener("play", setSpeed);
+    };
+  }, []);
 
   return (
     <section
       id="inicio"
-      className="relative flex min-h-[100svh] w-full items-center overflow-hidden bg-black px-6 pb-20 pt-28 text-white sm:px-8 md:px-12 lg:px-16 xl:px-20"
+      className="relative isolate flex h-[100svh] w-full max-w-full flex-col overflow-hidden bg-[#080808] text-white"
     >
-      {/* Video de fondo opcional */}
-      {backgroundVideo && (
-        <video
-          autoPlay
-          muted
-          loop
-          playsInline
-          className="absolute inset-0 h-full w-full"
-        >
-          <source src={backgroundVideo} type="video/mp4" />
-        </video>
-      )}
-
-      {/* Capa oscura para el video */}
-
-      {/* Círculo rojo */}
-      <div
-        className="
-          absolute
-          -right-32 top-[10%]
-          h-[220px] w-[220px]
-          rounded-full bg-[#d13439]
-          opacity-90
-          sm:-right-28 sm:h-[230px] sm:w-[230px]
-          md:-right-32 md:top-[8%] md:h-[300px] md:w-[300px]
-          lg:-right-24 lg:h-[360px] lg:w-[360px]
-        "
+      {/* Video a pantalla completa, a su calidad original, sin filtros ni opacidad. */}
+      <video
+        ref={videoRef}
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        poster="/logo-negro.png"
         aria-hidden="true"
+        className="absolute inset-0 z-0 h-full w-full object-cover object-center"
+      >
+        <source src="/video/leonardo_hero_fullHD.mp4" type="video/mp4" />
+      </video>
+
+      {/* Degradado lateral suave: solo para mantener el texto legible. */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-r from-[#080808]/75 via-[#080808]/20 to-transparent"
       />
 
-      {/* Anillo celeste */}
-      <div
-        className="
-          absolute
-          -bottom-40 right-[-130px]
-          h-[310px] w-[310px]
-          rounded-full border-[52px] border-[#2896a4]
-          opacity-80
-          sm:-bottom-44 sm:right-[-70px]
-          sm:h-[380px] sm:w-[380px] sm:border-[64px]
-          md:-bottom-52 md:right-[4%]
-          md:h-[470px] md:w-[470px] md:border-[76px]
-          lg:-bottom-60 lg:right-[8%]
-          lg:h-[520px] lg:w-[520px] lg:border-[82px]
-        "
-        aria-hidden="true"
-      />
-
-      {/* Contenido principal */}
-      <div className="relative mt-30 z-10 mx-auto w-full max-w-[1440px]">
-        <div className="max-w-5xl">
-          <h1 className="max-w-3xl text-[12vw] font-black uppercase leading-[0.88] tracking-[-0.065em] sm:text-[10vw] md:text-[8vw] lg:text-[6.8vw] xl:text-[70px]">
-            Ideas +
-            <br />
-            tecnología.
-            <span className="mt-2 block text-[#ea3c3c]">
-              Resultados reales.
+      <div className="relative z-10 mx-auto flex h-full w-full max-w-[1150px] flex-col justify-center px-5 pb-8 pt-28 md:px-10 md:pt-32 lg:px-16">
+        <h1 className="max-w-[650px] text-[clamp(2.65rem,5.4vw,5.4rem)] font-black uppercase leading-[.94] tracking-[-.065em]">
+          <span className="block overflow-hidden pb-[.07em] -mb-[.07em]">
+            <span className="premium-hero-line premium-hero-line-1 block">
+              <span className="text-[#d13439]">Ideas</span> que
             </span>
-          </h1>
+          </span>
+          <span className="block overflow-hidden pb-[.07em] -mb-[.07em]">
+            <span className="premium-hero-line premium-hero-line-2 block">se hacen</span>
+          </span>
+          <span className="block overflow-hidden pb-[.07em] -mb-[.07em]">
+            <span className="premium-hero-line premium-hero-line-3 block">
+              <span className="text-[#e6b72e]">realidad</span><span className="text-[#ea743c]">.</span>
+            </span>
+          </span>
+        </h1>
 
-          <p className="mt-8 max-w-lg text-sm leading-6 text-white/60 sm:text-base sm:leading-7 md:mt-10 md:text-lg">
-            Transformo ideas en experiencias digitales que ayudan a marcas y
-            negocios a crecer.
+        <div className="mt-6 max-w-[440px] md:mt-7">
+          <p className="premium-hero-description text-sm leading-relaxed text-white/85 sm:text-base">
+            Diseño y desarrollo experiencias digitales para marcas y negocios que quieren ir más allá.
           </p>
-
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row md:mt-10">
-            <a
-              href="#proyectos"
-              className="group flex items-center justify-center gap-6 rounded-full bg-[#2896a4] px-7 py-3.5 text-sm font-semibold transition duration-300 hover:-translate-y-0.5 hover:bg-[#227f8b] sm:justify-between"
-            >
+          <div className="premium-hero-actions mt-6 flex flex-wrap items-center gap-x-12 gap-y-6 md:mt-7">
+            <BauhausButton href="#proyectos" accent="#2896a4" className="min-h-12 px-6 py-3 text-sm font-semibold">
               Ver proyectos
-              <span
-                className="transition-transform duration-300 group-hover:translate-x-1"
-                aria-hidden="true"
-              >
-                →
-              </span>
-            </a>
-
+            </BauhausButton>
             <a
               href="#contacto"
-              className="flex items-center justify-center rounded-full border border-white/25 px-7 py-3.5 text-sm font-semibold transition duration-300 hover:border-white/60 hover:bg-white hover:text-black"
+              className="border-b border-white/60 py-2 text-sm font-medium text-white/90 transition-colors hover:border-[#65c3ce] hover:text-[#65c3ce]"
             >
-              Contame tu idea
+              Hablemos ↗
             </a>
           </div>
         </div>

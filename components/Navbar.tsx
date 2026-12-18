@@ -1,112 +1,152 @@
 "use client";
+import BauhausButton from "./BauhausButton";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 
 const navLinks = [
-  { label: "Proyectos", href: "#proyectos" },
-  { label: "Servicios", href: "#servicios" },
-  { label: "Sobre mí", href: "#sobre-mi" },
+  { label: "Proyectos", href: "#proyectos", color: "#2896a4", ink: "#ffffff" },
+  { label: "Servicios", href: "#servicios", color: "#e6b72e", ink: "#080808" },
+  { label: "Proceso", href: "#proceso", color: "#ea743c", ink: "#080808" },
+  { label: "Sobre mí", href: "#sobre-mi", color: "#d13439", ink: "#ffffff" },
 ];
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [navHidden, setNavHidden] = useState(false);
+  const closeMenu = () => setMenuOpen(false);
 
-  function closeMenu() {
-    setMenuOpen(false);
-  }
+  useEffect(() => {
+    if (menuOpen) {
+      setNavHidden(false);
+      return;
+    }
+
+    let previousY = window.scrollY;
+    let distance = 0;
+    let lastDirection = 0;
+
+    const onScroll = () => {
+      const currentY = Math.max(0, window.scrollY);
+      const difference = currentY - previousY;
+      previousY = currentY;
+
+      // Mostrar siempre el menú en la parte superior.
+      if (currentY <= 80) {
+        distance = 0;
+        lastDirection = 0;
+        setNavHidden(false);
+        return;
+      }
+
+      // Umbral para evitar parpadeos al mover un poco el scroll.
+      if (Math.abs(difference) < 1) return;
+      const direction = Math.sign(difference);
+      distance = direction === lastDirection ? distance + Math.abs(difference) : Math.abs(difference);
+      lastDirection = direction;
+
+      if (distance >= 22) {
+        setNavHidden(direction > 0);
+        distance = 0;
+      }
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [menuOpen]);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-black/85 text-white backdrop-blur-xl">
-      <div className="mx-auto flex h-20 max-w-[1500px] items-center justify-between px-6 md:px-10 lg:px-16">
-        <a href="#inicio" onClick={closeMenu} aria-label="Ir al inicio">
-          <Image
-            src="/logo-blanco.png"
-            alt="Leonardo Web Services"
-            width={100}
-            height={60}
-            priority
-            className="h-14 w-auto object-contain"
-          />
-        </a>
-
-        <nav
-          className="hidden items-center gap-9 md:flex"
-          aria-label="Navegación principal"
-        >
-          {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="text-xs font-bold uppercase tracking-[0.13em] text-white/80 transition-colors hover:text-[#2896a4]"
-            >
-              {link.label}
-            </a>
-          ))}
-
-          <a
-            href="#contacto"
-            className="rounded-full border border-white/40 px-6 py-3 text-xs font-bold uppercase tracking-[0.13em] transition-all hover:border-[#2896a4] hover:bg-[#2896a4]"
-          >
-            Hablemos
+    <header className={`fixed inset-x-0 top-0 z-50 px-3 pt-3 text-white transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:transition-none sm:px-6 sm:pt-5 lg:px-8 ${navHidden && !menuOpen ? "-translate-y-[125%]" : "translate-y-0"}`}>
+      <div className="mx-auto max-w-[1600px] overflow-visible rounded-[24px] border border-white/10 bg-[#080808]/95 shadow-[0_18px_50px_rgba(0,0,0,.22)] backdrop-blur-xl sm:rounded-[28px]">
+        <div className="flex h-[76px] items-center justify-between gap-5 px-5 sm:px-8 lg:h-[88px] lg:px-11">
+          <a href="#inicio" onClick={closeMenu} aria-label="Leonardo Web Services, ir al inicio" className="flex shrink-0 items-center">
+            <Image
+              src="/leonardo_logo_horizontal_blanco_transparente.png"
+              alt="Leonardo Web Services"
+              width={1470}
+              height={300}
+              priority
+              className="h-auto w-[115px] object-contain sm:w-[130px] lg:w-[145px]"
+            />
           </a>
-        </nav>
 
-        <button
-          type="button"
-          onClick={() => setMenuOpen((current) => !current)}
-          className="flex h-11 w-11 flex-col items-center justify-center gap-[6px] rounded-full border border-white/25 md:hidden"
-          aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"}
-          aria-expanded={menuOpen}
-        >
-          <span
-            className={`h-[2px] w-5 bg-white transition-transform ${
-              menuOpen ? "translate-y-2 rotate-45" : ""
-            }`}
-          />
+          <nav aria-label="Navegación principal" className="hidden items-center gap-1 lg:flex xl:gap-3">
+            {navLinks.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className="group relative isolate inline-flex min-h-11 items-center justify-center px-4 py-3 text-[13px] tracking-[-.02em] text-white/80 outline-offset-2 xl:px-5 xl:text-sm"
+              >
+                {/* Pieza negra desplazada: da profundidad sin alterar la estructura. */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-[5px] translate-x-[5px] translate-y-[5px] -skew-x-[12deg] bg-[#343434] opacity-0 transition-[opacity,transform] duration-300 ease-out motion-reduce:transition-none group-hover:opacity-100 group-focus-visible:opacity-100"
+                />
+                {/* Cara de color Bauhaus; se despliega solo en hover/focus. */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-[5px] -skew-x-[12deg] scale-[.88] opacity-0 transition-[opacity,transform] duration-300 ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:transition-none group-hover:-translate-x-[3px] group-hover:-translate-y-[3px] group-hover:scale-100 group-hover:opacity-100 group-focus-visible:scale-100 group-focus-visible:opacity-100"
+                  style={{ backgroundColor: link.color }}
+                />
+                <span
+                  className="relative z-10 font-normal transition-[color,transform] duration-300 ease-out group-hover:-translate-x-[3px] group-hover:-translate-y-[3px] group-hover:font-semibold group-focus-visible:font-semibold"
+                  style={{ "--hover-ink": link.ink } as CSSProperties}
+                >
+                  <span className="group-hover:text-[var(--hover-ink)] group-focus-visible:text-[var(--hover-ink)]">
+                    {link.label}
+                  </span>
+                </span>
+              </a>
+            ))}
+          </nav>
 
-          <span
-            className={`h-[2px] w-5 bg-white transition-opacity ${
-              menuOpen ? "opacity-0" : ""
-            }`}
-          />
+          {/* Solo escritorio: en móvil el acceso a Contacto queda dentro del menú desplegable. */}
+          <div className="hidden lg:block">
+            <BauhausButton href="#contacto" accent="#2896a4" arrow="→" className="min-h-12 shrink-0 px-6 text-sm font-medium">
+              Contacto
+            </BauhausButton>
+          </div>
 
-          <span
-            className={`h-[2px] w-5 bg-white transition-transform ${
-              menuOpen ? "-translate-y-2 -rotate-45" : ""
-            }`}
-          />
-        </button>
-      </div>
-
-      <div
-        className={`overflow-hidden border-white/10 bg-black transition-all duration-300 md:hidden ${
-          menuOpen
-            ? "max-h-96 border-t opacity-100"
-            : "max-h-0 border-t-0 opacity-0"
-        }`}
-      >
-        <nav className="flex flex-col px-6 py-6" aria-label="Navegación móvil">
-          {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              onClick={closeMenu}
-              className="border-b border-white/10 py-5 text-lg font-bold uppercase tracking-tight transition-colors hover:text-[#2896a4]"
-            >
-              {link.label}
-            </a>
-          ))}
-
-          <a
-            href="#contacto"
-            onClick={closeMenu}
-            className="mt-6 flex items-center justify-between rounded-full bg-[#2896a4] px-6 py-4 text-sm font-bold uppercase tracking-wider"
+          <button
+            type="button"
+            aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"}
+            aria-controls="leonardo-mobile-nav"
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen((prev) => !prev)}
+            className="inline-flex min-h-11 items-center gap-3 rounded-full border border-white/60 px-5 text-sm font-medium transition hover:bg-white hover:text-black lg:hidden"
           >
-            Hablemos
-            <span aria-hidden="true">↗</span>
-          </a>
-        </nav>
+            {menuOpen ? "Cerrar" : "Menú"}
+            <span aria-hidden="true" className="text-lg">{menuOpen ? "×" : "+"}</span>
+          </button>
+        </div>
+
+        <div
+          id="leonardo-mobile-nav"
+          className={`grid transition-[grid-template-rows,opacity] duration-300 lg:hidden ${menuOpen ? "grid-rows-[1fr] border-t border-white/15 opacity-100" : "grid-rows-[0fr] opacity-0"}`}
+        >
+          <nav aria-label="Navegación móvil" className="min-h-0 overflow-hidden px-5 sm:px-8">
+            <div className="pb-6 pt-3">
+              {navLinks.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  onClick={closeMenu}
+                  className="flex min-h-14 items-center justify-between border-b border-white/10 py-3 text-xl font-medium tracking-tight transition-colors hover:text-[#2896a4]"
+                >
+                  {link.label}
+                  <span aria-hidden="true">↗</span>
+                </a>
+              ))}
+              <a
+                href="#contacto"
+                onClick={closeMenu}
+                className="mt-5 flex min-h-12 items-center justify-between rounded-full border border-white/75 px-6 text-sm font-medium transition-colors hover:bg-white hover:text-black"
+              >
+                Contacto <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </nav>
+        </div>
       </div>
     </header>
   );
