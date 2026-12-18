@@ -179,7 +179,7 @@ export default function Technologies() {
               </p>
             </div>
             <p className="mt-6 text-[10px] font-black uppercase tracking-[.18em] text-white/45">
-              Diseño / Estrategia / Desarrollo
+              Diseño / Marketing / Desarrollo
             </p>
           </div>
 
