@@ -1,5 +1,6 @@
 "use client";
 import BauhausButton from "./BauhausButton";
+import ArrowIcon from "./ArrowIcon";
 
 import Image from "next/image";
 import { useEffect, useState, type CSSProperties } from "react";
@@ -102,7 +103,7 @@ export default function Navbar() {
 
           {/* Solo escritorio: en móvil el acceso a Contacto queda dentro del menú desplegable. */}
           <div className="hidden lg:block">
-            <BauhausButton href="#contacto" accent="#2896a4" arrow="→" className="min-h-12 shrink-0 px-6 text-sm font-medium">
+            <BauhausButton href="#contacto" accent="#2896a4" arrow="right" className="min-h-12 shrink-0 px-6 text-sm font-medium">
               Contacto
             </BauhausButton>
           </div>
@@ -134,7 +135,7 @@ export default function Navbar() {
                   className="flex min-h-14 items-center justify-between border-b border-white/10 py-3 text-xl font-medium tracking-tight transition-colors hover:text-[#2896a4]"
                 >
                   {link.label}
-                  <span aria-hidden="true">↗</span>
+                  <ArrowIcon direction="up-right" className="shrink-0 text-white/75" width={18} height={18} />
                 </a>
               ))}
               <a
@@ -142,7 +143,7 @@ export default function Navbar() {
                 onClick={closeMenu}
                 className="mt-5 flex min-h-12 items-center justify-between rounded-full border border-white/75 px-6 text-sm font-medium transition-colors hover:bg-white hover:text-black"
               >
-                Contacto <span aria-hidden="true">→</span>
+                Contacto <ArrowIcon direction="right" width={18} height={18} />
               </a>
             </div>
           </nav>

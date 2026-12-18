@@ -2,6 +2,7 @@
 
 import { useRef, useState, type PointerEvent, type KeyboardEvent } from "react";
 import SectionNext from "./SectionNext";
+import ArrowIcon, { type ArrowDirection } from "./ArrowIcon";
 
 type Piece = {
   id: string;
@@ -142,11 +143,11 @@ export default function Technologies() {
     }
   };
 
-  const controls: { label: string; symbol: string; dx: number; dy: number }[] = [
-    { label: "Mover arriba", symbol: "↑", dx: 0, dy: -1 },
-    { label: "Mover izquierda", symbol: "←", dx: -1, dy: 0 },
-    { label: "Mover abajo", symbol: "↓", dx: 0, dy: 1 },
-    { label: "Mover derecha", symbol: "→", dx: 1, dy: 0 },
+  const controls: { label: string; direction: ArrowDirection; dx: number; dy: number }[] = [
+    { label: "Mover arriba", direction: "up", dx: 0, dy: -1 },
+    { label: "Mover izquierda", direction: "left", dx: -1, dy: 0 },
+    { label: "Mover abajo", direction: "down", dx: 0, dy: 1 },
+    { label: "Mover derecha", direction: "right", dx: 1, dy: 0 },
   ];
 
   return (
@@ -173,7 +174,7 @@ export default function Technologies() {
             </p>
 
             <div className="mt-7 flex max-w-lg items-center gap-4 border-t border-white/20 pt-4">
-              <div className="h-8 w-8 shrink-0 bg-[#e6b72e] text-[#080808] text-center text-xl font-black leading-8">↘</div>
+              <div className="flex h-8 w-8 shrink-0 items-center justify-center bg-[#e6b72e] text-[#080808]"><ArrowIcon direction="down-right" width={19} height={19} /></div>
               <p className="text-xs leading-relaxed text-white/65">
                 Llevá el cuadrado amarillo con la lamparita hasta la salida de abajo. Ninguna pieza puede atravesar otra.
               </p>
@@ -254,7 +255,7 @@ export default function Technologies() {
             </div>
 
             <div className="mx-auto flex w-1/2 min-h-9 items-center justify-center border-x-[5px] border-b-[5px] border-[#080808] bg-[#e6b72e] text-[#111111] sm:border-x-[7px] sm:border-b-[7px]">
-              <span className="px-3 py-1 text-[10px] font-black uppercase tracking-[.17em]">↓ SALIDA</span>
+              <span className="inline-flex items-center gap-1 px-3 py-1 text-[10px] font-black uppercase tracking-[.17em]"><ArrowIcon direction="down" width={13} height={13} /> SALIDA</span>
             </div>
 
             <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
@@ -262,14 +263,14 @@ export default function Technologies() {
               <div className="flex items-center gap-1">
                 {controls.map((control) => (
                   <button
-                    key={control.symbol}
+                    key={control.direction}
                     type="button"
                     aria-label={control.label}
                     disabled={!selectedPiece || won || !canMove(pieces, selectedPiece, control.dx, control.dy)}
                     onClick={() => { if (selectedPiece) move(selectedPiece.id, control.dx, control.dy); }}
                     className="flex h-8 w-8 items-center justify-center border border-white/30 bg-[#f0e7d6] text-[#080808] text-sm font-black transition-colors hover:bg-[#080808] hover:text-white disabled:cursor-not-allowed disabled:opacity-25"
                   >
-                    {control.symbol}
+                    <ArrowIcon direction={control.direction} width={16} height={16} />
                   </button>
                 ))}
                 <button type="button" onClick={reset} className="ml-2 border-b border-white/35 py-1 text-[10px] font-black uppercase tracking-[.1em] hover:border-[#d44836] hover:text-[#d44836]">
