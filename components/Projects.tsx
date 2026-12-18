@@ -18,6 +18,7 @@ const projects = [
 ];
 
 import SectionNext from "./SectionNext";
+import ArrowIcon from "./ArrowIcon";
 
 export default function Projects() {
   return (
@@ -56,7 +57,7 @@ export default function Projects() {
                   aria-label={`Abrir sitio web de ${project.title}`}
                   className="absolute right-5 top-5 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-white/50 bg-[#080808]/75 text-xl text-white backdrop-blur-sm transition-[background-color,color,transform,border-color] duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:border-white group-hover:bg-white group-hover:text-[#080808] hover:bg-white hover:text-[#080808] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:right-8 sm:top-8"
                 >
-                  ↗
+                  <ArrowIcon width={22} height={22} />
                 </a>
                 <span aria-hidden="true" className="pointer-events-none absolute inset-4 border border-white/0 transition-[inset,border-color] duration-700 ease-out group-hover:inset-5 group-hover:border-white/30 sm:inset-6 sm:group-hover:inset-7" />
               </div>
@@ -68,7 +69,7 @@ export default function Projects() {
                 <div className="flex flex-col items-start gap-5">
                   <p className="text-sm leading-relaxed text-white/55 sm:text-base">{project.description}</p>
                   <a href={project.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 border-b border-[#2896a4]/70 pb-2 text-xs font-black uppercase tracking-[.14em] text-white transition-colors hover:border-white hover:text-[#69c4ce] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2896a4]">
-                    Ver sitio <span aria-hidden="true" className="text-base">↗</span>
+                    Ver sitio <ArrowIcon width={17} height={17} />
                   </a>
                 </div>
               </div>
