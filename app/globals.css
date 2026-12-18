@@ -1,5 +1,8 @@
 @import "tailwindcss";
-@import "lenis/dist/lenis.css";
+/* Compatibilidad Lenis sin depender del subpath CSS del paquete. */
+html.lenis, html.lenis body { height: auto; }
+.lenis:not(.lenis-autoToggle).lenis-stopped { overflow: clip; }
+.lenis.lenis-smooth iframe { pointer-events: none; }
 
 @theme inline {
   --font-sans: var(--font-space-grotesk), Arial, sans-serif;
