@@ -12,7 +12,7 @@
   --negro: #080808;
   --blanco: #ffffff;
 }
-html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+html { scroll-behavior: auto; scroll-padding-top: 88px; }
 body { margin: 0; background: #080808; color: #f3f2ee; font-family: var(--font-space-grotesk), Arial, sans-serif; -webkit-font-smoothing: antialiased; }
 * { box-sizing: border-box; }
 ::selection { background: #2896a4; color: white; }
