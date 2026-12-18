@@ -34,8 +34,7 @@ export default function Contact() {
       const data: { message?: string } = await response.json();
       if (!response.ok) throw new Error(data.message || "No se pudo enviar la consulta.");
       setStatus("sent");
-      setFeedback("¡Consulta enviada! Te responderé lo antes posible.");
-      form.reset();
+      setFeedback("Tu mensaje se envió correctamente. Te responderé lo antes posible.");
     } catch (error) {
       setStatus("error");
       setFeedback(error instanceof Error ? error.message : "No se pudo enviar la consulta. Probá por Instagram.");
@@ -106,6 +105,33 @@ export default function Contact() {
             </p>
           </div>
 
+          {status === "sent" ? (
+            <div role="status" aria-live="polite" className="relative flex min-h-[390px] flex-col items-start justify-center overflow-hidden border border-[#2896a4]/45 bg-[#101817] p-7 sm:p-10">
+              <div aria-hidden="true" className="absolute -right-16 -top-16 h-48 w-48 rounded-full border border-[#2896a4]/20" />
+              <div className="mb-7 flex h-14 w-14 items-center justify-center rounded-full border border-[#2896a4] bg-[#2896a4]/15 text-[#78d3dc]">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-7 w-7" aria-hidden="true">
+                  <path d="m5 12 4 4L19 6" />
+                </svg>
+              </div>
+              <p className="mb-3 text-[11px] font-bold uppercase tracking-[.2em] text-[#78d3dc]">Envío confirmado</p>
+              <h3 className="max-w-lg text-[clamp(2rem,5vw,3.5rem)] font-black uppercase leading-[.98] tracking-[-.06em] text-white">
+                ¡MENSAJE <span className="text-[#2896a4]">ENVIADO!</span>
+              </h3>
+              <p className="mt-5 max-w-md text-base leading-relaxed text-white/75">
+                Recibí tu consulta correctamente. Gracias por escribirme; te voy a responder a la dirección de correo que dejaste.
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setStatus("idle");
+                  setFeedback("");
+                }}
+                className="mt-9 inline-flex items-center gap-3 border-b border-white/50 pb-2 text-sm font-semibold text-white transition-colors hover:border-[#78d3dc] hover:text-[#78d3dc]"
+              >
+                Enviar otra consulta <span aria-hidden="true">↗</span>
+              </button>
+            </div>
+          ) : (
           <form onSubmit={handleSubmit} className="w-full" aria-label="Formulario de contacto">
             <div className="mb-6 flex items-center justify-between gap-4">
               <h3 className="text-xl font-bold tracking-[-.04em] md:text-2xl">Contame tu idea.</h3>
@@ -176,10 +202,14 @@ export default function Contact() {
                 </BauhausButton>
               </div>
             </div>
-            <p role="status" aria-live="polite" className={`mt-5 min-h-5 text-sm ${status === "sent" ? "text-[#65c3ce]" : "text-white/70"}`}>
-              {feedback}
-            </p>
+            {status === "error" && (
+              <div role="alert" className="mt-6 border-l-[3px] border-[#d13439] bg-[#d13439]/10 p-4">
+                <p className="text-sm font-bold text-white">No se pudo enviar el mensaje</p>
+                <p className="mt-1 text-sm leading-relaxed text-white/75">{feedback}</p>
+              </div>
+            )}
           </form>
+          )}
         </div>
 
         <div className="mt-16 flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-6 text-[10px] font-bold uppercase tracking-[.15em] text-white/45">
