@@ -1,9 +1,10 @@
 import type { CSSProperties, ReactNode } from "react";
+import ArrowIcon, { type ArrowDirection } from "./ArrowIcon";
 
 type BaseProps = {
   children: ReactNode;
   accent?: string;
-  arrow?: string;
+  arrow?: ArrowDirection;
   className?: string;
 };
 
@@ -15,7 +16,7 @@ type Props = BaseProps & (
 export default function BauhausButton({
   children,
   accent = "#2896a4",
-  arrow = "↗",
+  arrow = "up-right",
   className = "",
   ...props
 }: Props) {
@@ -27,7 +28,7 @@ export default function BauhausButton({
     <>
       <span className="relative z-10">{children}</span>
       <span aria-hidden="true" className="relative z-10 shrink-0 text-lg transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none">
-        {arrow}
+        <ArrowIcon direction={arrow} width={19} height={19} />
       </span>
     </>
   );
