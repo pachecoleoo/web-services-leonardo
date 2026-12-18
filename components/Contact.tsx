@@ -101,7 +101,7 @@ export default function Contact() {
               </div>
             </div>
             <p className="text-[10px] font-bold uppercase tracking-[.16em] text-white/35">
-              Diseño / Desarrollo / Estrategia
+              Diseño / Desarrollo / Marketing
             </p>
           </div>
 
@@ -214,7 +214,7 @@ export default function Contact() {
 
         <div className="mt-16 flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-6 text-[10px] font-bold uppercase tracking-[.15em] text-white/45">
           <span>Neuquén · Argentina</span>
-          <span>Diseño · Desarrollo · Estrategia</span>
+          <span>Diseño · Desarrollo · Marketing</span>
           <span>Leonardo Web Services</span>
         </div>
       </div>
