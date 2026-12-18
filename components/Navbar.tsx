@@ -100,9 +100,12 @@ export default function Navbar() {
             ))}
           </nav>
 
-          <BauhausButton href="#contacto" accent="#2896a4" arrow="→" className="hidden min-h-12 shrink-0 px-6 text-sm font-medium lg:inline-flex">
-            Contacto
-          </BauhausButton>
+          {/* Solo escritorio: en móvil el acceso a Contacto queda dentro del menú desplegable. */}
+          <div className="hidden lg:block">
+            <BauhausButton href="#contacto" accent="#2896a4" arrow="→" className="min-h-12 shrink-0 px-6 text-sm font-medium">
+              Contacto
+            </BauhausButton>
+          </div>
 
           <button
             type="button"
