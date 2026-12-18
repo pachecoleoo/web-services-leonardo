@@ -1,5 +1,6 @@
 "use client";
 import BauhausButton from "./BauhausButton";
+import ArrowIcon from "./ArrowIcon";
 
 import { useState, type FormEvent } from "react";
 
@@ -58,7 +59,7 @@ export default function Contact() {
               <span className="skew-x-12 text-xs font-black uppercase tracking-[0.18em]">Contacto</span>
             </div>
           </div>
-          <span className="text-[10px] font-bold uppercase tracking-[.18em] text-white/55">Tu próximo proyecto empieza acá ↗</span>
+          <span className="text-[10px] font-bold uppercase tracking-[.18em] text-white/55">Tu próximo proyecto empieza acá <ArrowIcon className="inline-block align-[-2px]" width={12} height={12} /></span>
         </div>
 
         <div data-premium-reveal="rise" className="pt-14 md:pt-20">
@@ -91,7 +92,7 @@ export default function Contact() {
                     rel="noopener noreferrer"
                     className="mt-2 inline-flex items-center gap-3 text-lg font-semibold text-white transition-colors hover:text-[#65c3ce]"
                   >
-                    Instagram <span aria-hidden="true">↗</span>
+                    Instagram <ArrowIcon width={18} height={18} />
                   </a>
                 </div>
                 <div>
@@ -128,7 +129,7 @@ export default function Contact() {
                 }}
                 className="mt-9 inline-flex items-center gap-3 border-b border-white/50 pb-2 text-sm font-semibold text-white transition-colors hover:border-[#78d3dc] hover:text-[#78d3dc]"
               >
-                Enviar otra consulta <span aria-hidden="true">↗</span>
+                Enviar otra consulta <ArrowIcon width={17} height={17} />
               </button>
             </div>
           ) : (
