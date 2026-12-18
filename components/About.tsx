@@ -22,10 +22,10 @@ const qualities = [
   },
   {
     number: "03",
-    title: "Estrategia",
-    description: "Cada decisión tiene un propósito. Analizamos, planificamos y construimos para generar resultados.",
+    title: "Marketing",
+    description: "Comunicación clara, experiencia de usuario, SEO y recorridos pensados para conectar con cada público y convertir visitas en oportunidades.",
     color: "#ea743c",
-    eyebrow: "VISIÓN / RESULTADOS",
+    eyebrow: "COMUNICACIÓN / UX / SEO",
     images: ["/Fotos/estrategia.png", "/Fotos/estrategia.webp", "/Fotos/estrategia.jpeg", "/Fotos/estrategia.jpg", "/Fotos/estrategia.JPG"],
   },
 ];
@@ -138,7 +138,7 @@ export default function About() {
           </h2>
           <p className="mt-12 max-w-5xl text-2xl font-semibold leading-[1.15] tracking-[-0.035em] sm:text-3xl md:text-4xl lg:text-5xl">
             Diseño y desarrollo soluciones digitales que combinan{" "}
-            <span className="text-[#2896a4]">estrategia</span>, identidad y{" "}
+            <span className="text-[#2896a4]">marketing</span>, identidad y{" "}
             <span className="text-[#d13439]">tecnología</span>.
           </p>
           <p className="mt-8 max-w-2xl text-base leading-relaxed text-white/80 md:text-lg">
