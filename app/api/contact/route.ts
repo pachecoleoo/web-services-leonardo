@@ -55,7 +55,7 @@ export async function POST(request: Request) {
   const port = Number(process.env.SMTP_PORT || "465");
   const user = process.env.SMTP_USER?.trim();
   // Las contraseñas de aplicación de Google pueden mostrarse agrupadas con espacios.
-  const password = process.env.SMTP_PASSWORD?.replace(/\\s/g, "");
+  const password = process.env.SMTP_PASSWORD?.replaceAll(" ", "");
   const to = process.env.CONTACT_TO_EMAIL?.trim() || "leonardoandrespacheco1998@gmail.com";
 
   if (!user || !password || !Number.isInteger(port) || port < 1 || port > 65535) {
@@ -92,7 +92,7 @@ export async function POST(request: Request) {
       from: `Leonardo Web Services <${user}>`,
       to,
       replyTo: { name, address: email },
-      subject: `[Leonardo Web Services] Consulta de ${name.replace(/[\\r\\n]/g, " ")}`,
+      subject: `[Leonardo Web Services] Consulta de ${name.replaceAll(String.fromCharCode(10), " ").replaceAll(String.fromCharCode(13), " ")}`,
       text,
     });
 
